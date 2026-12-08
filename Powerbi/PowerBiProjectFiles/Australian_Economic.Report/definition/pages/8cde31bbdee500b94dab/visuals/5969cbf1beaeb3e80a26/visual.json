@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5969cbf1beaeb3e80a26",
   "position": {
     "x": 1008.0000000000001,
@@ -60,11 +60,11 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Employment (M)"
+                  "Property": "Employment by Sex (M)"
                 }
               },
-              "queryRef": "Labour Force.Employment (M)",
-              "nativeQueryRef": "Employment (M)"
+              "queryRef": "Labour Force.Employment by Sex (M)",
+              "nativeQueryRef": "Employment by Sex (M)"
             }
           ]
         }

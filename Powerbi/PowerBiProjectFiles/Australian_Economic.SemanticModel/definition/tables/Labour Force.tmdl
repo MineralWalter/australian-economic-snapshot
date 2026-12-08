@@ -13,30 +13,43 @@ table 'Labour Force'
 
 	measure 'Unemployment Rate %' =
 			
-			DIVIDE(
-			    CALCULATE(
-			        MAX('Labour Force'[Value]),
-			        'Labour Force'[Measure] = "Unemployment rate"
-			    ),
-			    100
-			)
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			RETURN
+			    DIVIDE(
+			        CALCULATE(
+			            MAX('Labour Force'[Value]),
+			            'Labour Force'[Measure] = "Unemployment rate",
+			            'Labour Force'[Sex] = SelectedSex
+			        ),
+			        100
+			    )
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 72d3b20b-9760-4f23-933f-1b12a757b72b
 
 	measure 'Latest Unemployment Rate %' =
 			
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX('Labour Force'[Date]),
 			        REMOVEFILTERS('DimDate'),
-			        'Labour Force'[Measure] = "Unemployment rate"
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Unemployment rate",
+			        'Labour Force'[Sex] = SelectedSex
 			    )
+			
 			RETURN
 			    CALCULATE(
-			        MAX('Labour Force'[Value]),
+			        MAX('Labour Force'[Value]) / 100,
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
 			        'Labour Force'[Measure] = "Unemployment rate",
+			        'Labour Force'[Sex] = SelectedSex,
 			        'Labour Force'[Date] = LatestDate
-			    ) / 100
+			    )
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a6e6639a-199b-47f5-bd28-b1b83837c222
 
@@ -73,6 +86,73 @@ table 'Labour Force'
 			    'Labour Force'[Sex] = "Persons"
 			)
 		lineageTag: 363e3247-b01d-4dab-bff1-03f3a5c9b8bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Employment by Sex (M)' =
+			
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			RETURN
+			    DIVIDE(
+			        CALCULATE(
+			            SUM('Labour Force'[Value]),
+			            'Labour Force'[Measure] = "Employed total",
+			            'Labour Force'[Sex] = SelectedSex
+			        ),
+			        1000
+			    )
+		lineageTag: 8accef7d-bf05-46ab-8360-53705679fd6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Employment by Sex (M)' =
+			
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Labour Force'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Employed total",
+			        'Labour Force'[Sex] = SelectedSex
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        DIVIDE(MAX('Labour Force'[Value]), 1000),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Employed total",
+			        'Labour Force'[Sex] = SelectedSex,
+			        'Labour Force'[Date] = LatestDate
+			    )
+		lineageTag: 9fb263ed-3fbb-45ef-a9f8-7a6d9e64ffa5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Employment Persons (M)' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Labour Force'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Employed total",
+			        'Labour Force'[Sex] = "Persons"
+			    )
+			RETURN
+			    CALCULATE(
+			        DIVIDE(MAX('Labour Force'[Value]), 1000),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Employed total",
+			        'Labour Force'[Sex] = "Persons",
+			        'Labour Force'[Date] = LatestDate
+			    )
+		lineageTag: fbb157a1-01ee-4223-8003-87dd8a21d287
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 

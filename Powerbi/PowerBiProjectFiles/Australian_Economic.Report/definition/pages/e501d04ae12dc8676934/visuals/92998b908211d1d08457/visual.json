@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "92998b908211d1d08457",
   "position": {
     "x": 791.12193186690183,
@@ -23,31 +23,16 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Employment"
+                  "Property": "Latest Employment Persons (M)"
                 }
               },
-              "queryRef": "Labour Force.Latest Employment (M)",
-              "nativeQueryRef": "Employment"
+              "queryRef": "Labour Force.Latest Employment Persons (M)",
+              "nativeQueryRef": "Latest Employment Persons (M)"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Labour Force"
-                  }
-                },
-                "Property": "Employment"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },
@@ -70,5 +55,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "30d90bb6725afb6f4ff2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Labour Force"
+              }
+            },
+            "Property": "Latest Employment Persons (M)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
