@@ -1,0 +1,28 @@
+relationship b98b7941-66de-3f79-6602-3700300598b0
+	fromColumn: 'Labour Force'.Date
+	toColumn: DimDate.Date
+
+relationship 037cadcb-dfb2-e00f-8009-369a6b53e502
+	fromColumn: CPI.Date
+	toColumn: DimDate.Date
+
+relationship 54b3a08a-4b9f-9bd3-4e78-6680add2c058
+	fromColumn: Dwellings.Date
+	toColumn: DimDate.Date
+
+relationship c8ae372b-7230-1ddc-2a1d-4fbb1add7962
+	fromColumn: WPI.Date
+	toColumn: DimDate.Date
+
+relationship 1f8216c7-f02f-02ff-e94d-8df0906d8ba3
+	fromColumn: Population.Date
+	toColumn: DimDate.Date
+
+relationship e74aa1eb-4d26-0353-0ac7-5aa4859f5e60
+	fromColumn: 'Cash Rate'.Date
+	toColumn: DimDate.Date
+
+relationship 55df8bbf-f90a-1306-0c70-29e47365472f
+	fromColumn: CPI_from2016.Date
+	toColumn: DimDate.Date
+

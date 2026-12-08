@@ -1,0 +1,107 @@
+table WPI
+	lineageTag: 1aab7311-c450-4d2b-b354-87ad23f3e4c2
+
+	measure 'WPI QoQ Change' =
+			
+			AVERAGE('WPI'[QoQ Change %])
+		lineageTag: 502f7fea-189c-480d-9ea4-f5408debb0d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WPI Private QoQ %' =
+			
+			CALCULATE(
+			    MAX('WPI'[QoQ Change %]),
+			    'WPI'[Sector] = "Private"
+			)
+		lineageTag: 5c65b7b2-72aa-41fa-89e6-db8a605498b1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WPI Public QoQ %' =
+			
+			CALCULATE(
+			    MAX('WPI'[QoQ Change %]),
+			    'WPI'[Sector] = "Public"
+			)
+		lineageTag: a40960de-f318-4ebf-b25b-51c5706f2b6f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quarter
+		dataType: string
+		lineageTag: a794ff59-124f-40c2-9df9-653259b695f3
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Index Value'
+		dataType: double
+		lineageTag: 33d12fc3-bc1f-4718-ae97-26f2e37639d8
+		summarizeBy: sum
+		sourceColumn: Index Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'QoQ Change %'
+		dataType: double
+		lineageTag: 9f693642-c351-42bf-992e-7bf9f3d43386
+		summarizeBy: sum
+		sourceColumn: QoQ Change %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Sector
+		dataType: string
+		lineageTag: e4879898-9935-4302-9a52-27c4f7147367
+		summarizeBy: none
+		sourceColumn: Sector
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 82d91d5e-a274-4af7-b4c4-06b485de80f7
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition WPI = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\WPI.xlsx"), null, true),
+				    Table_Sheet = Source{[Item="Table",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Table_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Measure", type text}, {"Measure_1", type text}, {"Quarterly Index IN", type number}, {"Percentage change from previous quarter PCT", type number}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Measure_1"}),
+				    #"Removed Top Rows" = Table.Skip(#"Removed Columns",1),
+				    #"Added Custom" = Table.AddColumn(#"Removed Top Rows", "Sector", each if Text.StartsWith([Measure], "Sector:")
+				then Text.Trim(Text.AfterDelimiter([Measure], ":"))
+				else null),
+				    #"Filled Down" = Table.FillDown(#"Added Custom",{"Sector"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Filled Down", each ([Measure] <> "Sector: Private" and [Measure] <> "Sector: Public")),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Measure", "Quarter"}, {"Quarterly Index IN", "Index Value"}, {"Percentage change from previous quarter PCT", "QoQ Change %"}}),
+				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "Date", each let
+				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
+				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				    Month = (QuarterNumber - 1) * 3 + 1
+				in
+				    #date(Year, Month, 1)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom1",{{"Date", type date}, {"Sector", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

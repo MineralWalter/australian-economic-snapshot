@@ -1,0 +1,110 @@
+table Dwellings
+	lineageTag: 5df18e44-1125-457a-b8b5-5e6c77f050d9
+
+	measure 'Mean Dwelling Price' =
+			
+			CALCULATE(
+			    MAX('Dwellings'[Value]),
+			    'Dwellings'[Measure] = "Mean price of residential dwellings"
+			)
+		lineageTag: 386e3ec3-5a5e-4a89-9890-208e66eb54d0
+
+	column Quarter
+		dataType: string
+		lineageTag: 1b50186b-3c93-476d-ae4a-5dcc9d704a3b
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		lineageTag: 082896d7-9c65-4d9b-b8cc-194af2dc7e31
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Measure
+		dataType: string
+		lineageTag: c8dec585-23f9-4132-8941-e0fec9b6e571
+		summarizeBy: none
+		sourceColumn: Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: dc71213a-55f5-480c-acb6-5227344e2f1c
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4c69a363-06e6-4087-b362-0960bf9a514e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Dwellings = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Dwellings.xlsx"), null, true),
+				    Table1 = Source{[Name="Table"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Table1, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Time Period", type text}, {"", type text}, {"_1", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type", "Measure", each if Text.StartsWith([Time Period], "Measure:")
+				then Text.Trim(Text.AfterDelimiter([Time Period], "Measure:"))
+				else null),
+				    #"Filled Down" = Table.FillDown(#"Added Custom",{"Measure"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filled Down",{{"Measure", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type1", each ([Time Period] <> "Measure: Mean price of residential dwellings 3,AUD" and [Time Period] <> "Measure: Number of residential dwellings 3,NUM" and [Time Period] <> "Measure: Value of dwelling stock: Owned by all sectors 6,AUD")),
+				    #"Added Custom1" = Table.AddColumn(#"Filtered Rows", "Unit", each if Text.EndsWith([Measure], "6,AUD") then "AUD millions"
+				else if Text.EndsWith([Measure], "3,NUM") then "Number (000s)"
+				else if Text.EndsWith([Measure], "3,AUD") then "AUD (000s)"
+				else null),
+				    #"Replaced Value" = Table.ReplaceValue(#"Added Custom1","Value of dwelling stock: Owned by all sectors 6,AUD","Value of dwelling stock: Owned by all sectors",Replacer.ReplaceText,{"Measure"}),
+				    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Number of residential dwellings 3,NUM","Number of residential dwellings ",Replacer.ReplaceText,{"Measure"}),
+				    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Mean price of residential dwellings 3,AUD","Mean price of residential dwellings",Replacer.ReplaceText,{"Measure"}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Replaced Value2",{""}),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Removed Columns",{{"Unit", type text}}),
+				    #"Added Custom2" = Table.AddColumn(#"Changed Type2", "Date", each let
+				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
+				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				    Month = (QuarterNumber - 1) * 3 + 1
+				in
+				    #date(Year, Month, 1)),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Added Custom2",{"Date"}),
+				    #"Added Custom3" = Table.AddColumn(#"Removed Columns1", "Date", each let
+				    Year = Number.FromText(Text.BeforeDelimiter([Time Period], "-")),
+				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				    Month = (QuarterNumber - 1) * 3 + 1
+				in
+				    #date(Year, Month, 1)),
+				    #"Removed Columns2" = Table.RemoveColumns(#"Added Custom3",{"Date"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Removed Columns2",{{"Time Period", "Quarter"}, {"_1", "Value"}}),
+				    #"Added Custom4" = Table.AddColumn(#"Renamed Columns", "Date", each let
+				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
+				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				    Month = (QuarterNumber - 1) * 3 + 1
+				in
+				    #date(Year, Month, 1)),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Added Custom4",{{"Date", type date}})
+				in
+				    #"Changed Type3"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

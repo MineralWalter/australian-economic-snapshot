@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Australian_Economic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ca7044cc-10fa-4eac-97b9-20d9a21e2e85"
+  }
+}

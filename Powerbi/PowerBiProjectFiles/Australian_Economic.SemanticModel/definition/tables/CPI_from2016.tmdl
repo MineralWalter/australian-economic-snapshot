@@ -1,0 +1,114 @@
+table CPI_from2016
+	lineageTag: 61eedbd6-eb2e-4a15-90ee-d8bfa8847fc4
+
+	measure 'CPI Quarterly Index' =
+			
+			MAX('CPI_from2016'[CPI Index])
+		lineageTag: 2a57ebdc-566b-4cbe-a0c3-992e09394722
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CPI Quarterly Change' =
+			
+			MAX('CPI_from2016'[CPI QoQ %])
+		lineageTag: bdc9f80a-77bf-4c19-a146-5dce621dd5c0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CPI YoY %' =
+			
+			VAR CurrentCPI = [CPI Quarterly Index]
+			VAR PreviousYearCPI =
+			    CALCULATE(
+			        [CPI Quarterly Index],
+			        DATEADD('DimDate'[Date], -1, YEAR)
+			    )
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentCPI) &&
+			        NOT ISBLANK(PreviousYearCPI),
+			        DIVIDE(
+			            CurrentCPI - PreviousYearCPI,
+			            PreviousYearCPI
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: acd3cbac-6ad9-4171-8532-a30dcdd3f028
+
+	measure 'CPI Inflation' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('CPI_from2016'[Date]),
+			        REMOVEFILTERS('CPI_from2016'),
+			        REMOVEFILTERS('DimDate')
+			    )
+			VAR CurrentCPI =
+			    CALCULATE(
+			        MAX('CPI_from2016'[CPI Index]),
+			        REMOVEFILTERS('CPI_from2016'),
+			        REMOVEFILTERS('DimDate'),
+			        'CPI_from2016'[Date] = LatestDate
+			    )
+			VAR PreviousYearCPI =
+			    CALCULATE(
+			        MAX('CPI_from2016'[CPI Index]),
+			        REMOVEFILTERS('CPI_from2016'),
+			        REMOVEFILTERS('DimDate'),
+			        'CPI_from2016'[Date] = EDATE(LatestDate, -12)
+			    )
+			RETURN
+			    DIVIDE(CurrentCPI - PreviousYearCPI, PreviousYearCPI)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 92f74f3b-29b0-4b43-8e72-ceb2a5dc9c4c
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fdd8c825-47d8-4c0b-b18a-0f1a8313a97e
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'CPI Index'
+		dataType: double
+		lineageTag: 396931eb-db5b-4fd9-a5ee-7b908dc11f3d
+		summarizeBy: none
+		sourceColumn: CPI Index
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'CPI QoQ %'
+		dataType: double
+		lineageTag: 04eef11c-faf1-424a-8e40-30ae87591add
+		summarizeBy: sum
+		sourceColumn: CPI QoQ %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition CPI_from2016 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\CPIolder.xlsx"), null, true),
+				    Data1_Sheet = Source{[Item="Data1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Data1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type date}, {"Index Numbers ;  All groups CPI ;  Australia ;", type number}, {"Percentage Change from Previous Period ;  All groups CPI ;  Australia ;", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Date"}, {"Index Numbers ;  All groups CPI ;  Australia ;", "CPI Index"}, {"Percentage Change from Previous Period ;  All groups CPI ;  Australia ;", "CPI QoQ %"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [Date] > #date(2016, 1, 1)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Date", type date}}),
+				    #"Calculated Start of Quarter" = Table.TransformColumns(#"Changed Type1",{{"Date", Date.StartOfQuarter, type date}})
+				in
+				    #"Calculated Start of Quarter"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Australian_Economic"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e371694-7eb9-4b25-a6f9-37c0aedc4ad5"
+  }
+}

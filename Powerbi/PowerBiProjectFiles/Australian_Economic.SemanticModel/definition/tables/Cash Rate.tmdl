@@ -1,0 +1,86 @@
+table 'Cash Rate'
+	lineageTag: c97cf9f3-d8f4-4ad5-b1fa-c9eab1c61c2f
+
+	measure 'Cash Rate Target' =
+			
+			VAR AsOfDate =
+			    MAX('DimDate'[Date])
+			VAR LatestRateDate =
+			    CALCULATE(
+			        MAX('Cash Rate'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        FILTER(
+			            ALL('Cash Rate'[Date]),
+			            'Cash Rate'[Date] <= AsOfDate
+			        )
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('Cash Rate'[Cash Rate Target (%)]),
+			        REMOVEFILTERS('DimDate'),
+			        'Cash Rate'[Date] = LatestRateDate
+			    )
+		formatString: 0.00"%"
+		lineageTag: 35f03d2c-3b91-4f9d-a9ca-448dc92042d0
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Cash Rate Target Measure' =
+			
+			MAX('Cash Rate'[Cash Rate Target (%)])
+		lineageTag: dee68598-6b63-4c61-bf9b-edc93fa12178
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14b74a73-c5b3-4def-8658-2395a832bce3
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Rate Change (pp)'
+		dataType: double
+		lineageTag: fd1e7f4b-e93b-453a-9c38-cebe625c523b
+		summarizeBy: sum
+		sourceColumn: Rate Change (pp)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Cash Rate Target (%)'
+		dataType: double
+		lineageTag: 476fc77a-405d-4898-9aa0-cb084ec2ff68
+		summarizeBy: none
+		sourceColumn: Cash Rate Target (%)
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Cash Rate' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Cashflow.xlsx"), null, true),
+				    Data_Sheet = Source{[Item="Data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Data_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Title", type any}, {"Change in Cash Rate Target", type any}, {"New Cash Rate Target", type any}}),
+				    #"Removed Top Rows" = Table.Skip(#"Changed Type",9),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Top Rows", each [Title] > #date(2016, 1, 1)),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Change in Cash Rate Target", "Rate Change (pp)"}, {"New Cash Rate Target", "Cash Rate Target (%)"}, {"Title", "Date"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}, {"Rate Change (pp)", type number}, {"Cash Rate Target (%)", type number}})
+				in
+				    #"Changed Type1"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

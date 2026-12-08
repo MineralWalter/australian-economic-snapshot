@@ -1,0 +1,150 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 55.272704551593769
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 328.63952207503377,
+            "y": 832.75680706408662
+          },
+          "nodeIndex": "CPI",
+          "nodeLineageTag": "7a424c6f-11cb-4d5f-ab8a-fd064b4bb4a7",
+          "size": {
+            "height": 261,
+            "width": 285
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1207.0423291259976,
+            "y": 798.13911345389647
+          },
+          "nodeIndex": "WPI",
+          "nodeLineageTag": "1aab7311-c450-4d2b-b354-87ad23f3e4c2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 605.096460560656,
+            "y": 431.57259086139334
+          },
+          "nodeIndex": "Labour Force",
+          "nodeLineageTag": "021ff6ec-6e70-4fcd-80ea-bcdaf2296ae1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1279.1522216071207,
+            "y": 524.3490261041311
+          },
+          "nodeIndex": "Population",
+          "nodeLineageTag": "689d26dd-b6f5-4fc8-821e-e3aee474337f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 823.61744388945044,
+            "y": 799.790217252491
+          },
+          "nodeIndex": "DimDate",
+          "nodeLineageTag": "2ccecb2b-cd2b-4ece-9d50-9eaacea8d9a5",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1144.8993556243502,
+            "y": 1054.9043795293048
+          },
+          "nodeIndex": "Dwellings",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 323.84958444382107,
+            "y": 610.45167146874655
+          },
+          "nodeIndex": "CPI_from2016",
+          "nodeLineageTag": "61eedbd6-eb2e-4a15-90ee-d8bfa8847fc4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 444.32146282670737,
+            "y": 1137.2105225363332
+          },
+          "nodeIndex": "Cash Rate",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 1296.289456038659,
+            "y": 340.73024677237811
+          },
+          "nodeIndex": "Economic Metric",
+          "nodeLineageTag": "416c584a-e153-46e8-860b-d6651a1bd13f",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1027.6687631055256,
+            "y": 329.24771393167686
+          },
+          "nodeIndex": "CPI levelmaper",
+          "nodeLineageTag": "4818e01c-a956-46c3-8cd7-dbe64faa8594",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 10
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377755,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

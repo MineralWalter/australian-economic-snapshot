@@ -1,0 +1,81 @@
+table 'Economic Metric'
+	lineageTag: 416c584a-e153-46e8-860b-d6651a1bd13f
+
+	measure 'Selected Metric Value' =
+			
+			VAR Metric =
+			    SELECTEDVALUE(
+			        'Economic Metric'[Economic Metric]
+			    )
+			RETURN
+			    SWITCH(
+			        Metric,
+			        "Population (M)", [Population],
+			        "CPI Quarterly Index", [CPI Quarterly Index],
+			        "Cash Rate Target Measure", [Cash Rate Target Measure],
+			        BLANK()
+			    )
+		lineageTag: 25f97fb9-f8be-40a4-9d29-ec8bbdf151e3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Economic Metric Unit' =
+			
+			VAR MetricOrder =
+			    MAX('Economic Metric'[Economic Metric Order])
+			RETURN
+			    SWITCH(
+			        MetricOrder,
+			        0, "Unit: Millions of people",
+			        1, "Unit: Index points",
+			        2, "Unit: %",
+			        BLANK()
+			    )
+		lineageTag: c1531618-168f-47aa-9c19-c1f2646fa2d1
+
+	column 'Economic Metric'
+		lineageTag: ca9da522-dba0-4f16-9cb4-5217275b1253
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Economic Metric Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Economic Metric Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Economic Metric Fields'
+		isHidden
+		lineageTag: 0b966950-8e0a-41d1-ab9a-02390b64fbf5
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Economic Metric Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Economic Metric Order'
+		isHidden
+		formatString: 0
+		lineageTag: 4ee6518e-9619-433e-abd7-4422596aef4f
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Economic Metric' = calculated
+		mode: import
+		source =
+				{
+				    ("Population Over Time", NAMEOF('Population'[Population]), 0),
+				    ("CPI Index Over Time", NAMEOF('CPI_from2016'[CPI Quarterly Index]), 1),
+				    ("Cash Rate Target Over Time", NAMEOF('Cash Rate'[Cash Rate Target Measure]), 2)
+				}
+
+	annotation PBI_Id = cc41989ac2164060aa287878115899f1
+

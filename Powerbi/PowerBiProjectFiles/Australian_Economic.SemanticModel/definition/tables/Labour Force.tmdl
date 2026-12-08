@@ -1,0 +1,195 @@
+table 'Labour Force'
+	lineageTag: 021ff6ec-6e70-4fcd-80ea-bcdaf2296ae1
+
+	measure 'Total Employment (000s)' =
+			
+			CALCULATE(
+			    SUM('Labour Force'[Value]),
+			    'Labour Force'[Measure] = "Employed total"
+			)
+		lineageTag: 7b20c7a1-ac3e-4e5e-b7a1-dfe6fe26c45a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unemployment Rate %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        MAX('Labour Force'[Value]),
+			        'Labour Force'[Measure] = "Unemployment rate"
+			    ),
+			    100
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 72d3b20b-9760-4f23-933f-1b12a757b72b
+
+	measure 'Latest Unemployment Rate %' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Labour Force'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        'Labour Force'[Measure] = "Unemployment rate"
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('Labour Force'[Value]),
+			        'Labour Force'[Measure] = "Unemployment rate",
+			        'Labour Force'[Date] = LatestDate
+			    ) / 100
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: a6e6639a-199b-47f5-bd28-b1b83837c222
+
+	measure Employment =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Labour Force'[Date]),
+			        REMOVEFILTERS('DimDate')
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('Labour Force'[Value]),
+			        'Labour Force'[Measure] = "Employed total",
+			        'Labour Force'[Date] = LatestDate
+			    ) / 1000
+		formatString: 0.0"M"
+		lineageTag: fcf501c9-62c8-4cf5-9ccc-7a74189583a8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Employment (M)' =
+			
+			[Total Employment Persons] / 1000
+		lineageTag: cbd19508-5a9e-4c63-b577-6d470d6cc84a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Employment Persons' =
+			
+			CALCULATE(
+			    SUM('Labour Force'[Value]),
+			    'Labour Force'[Measure] = "Employed total",
+			    'Labour Force'[Sex] = "Persons"
+			)
+		lineageTag: 363e3247-b01d-4dab-bff1-03f3a5c9b8bc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Measure
+		dataType: string
+		lineageTag: 572e01e8-148a-4564-b453-4f385d3ab3dd
+		summarizeBy: none
+		sourceColumn: Measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sex
+		dataType: string
+		lineageTag: fa8af657-e680-4063-bc27-ee931449a624
+		summarizeBy: none
+		sourceColumn: Sex
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Series Type'
+		dataType: string
+		lineageTag: c6ae82ae-baa8-44e4-ae80-29d476527ab0
+		summarizeBy: none
+		sourceColumn: Series Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 1d2ff41e-8956-46a4-996c-b6ff5b64cb17
+		summarizeBy: none
+		sourceColumn: Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Type'
+		dataType: string
+		lineageTag: b6cbe225-bb78-4a4a-9dd9-e520f938df4b
+		summarizeBy: none
+		sourceColumn: Data Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency
+		dataType: string
+		lineageTag: a1524297-6c81-46e9-a238-f29a93c66840
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Series ID'
+		dataType: string
+		lineageTag: 8a94fb9c-e1af-468f-8a6e-3b6502ac7179
+		summarizeBy: none
+		sourceColumn: Series ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 19d64653-6613-4d7d-b139-ab8c6789a40c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Value
+		dataType: double
+		lineageTag: 54428125-340f-4aec-9399-b8c4f433db0d
+		summarizeBy: none
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Labour Force' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Labour force .xlsx"), null, true),
+				    Data1_Sheet = Source{[Item="Data1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Data1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type any}, {"Employed total ;  Persons ;", type any}, {"Employed total ;  Persons ;_1", type any}, {"Employed total ;  Persons ;_2", type any}, {"Employed total ;  > Males ;", type any}, {"Employed total ;  > Males ;_3", type any}, {"Employed total ;  > Males ;_4", type any}, {"Employed total ;  > Females ;", type any}, {"Employed total ;  > Females ;_5", type any}, {"Employed total ;  > Females ;_6", type any}, {"> Employed full-time ;  Persons ;", type any}, {"> Employed full-time ;  Persons ;_7", type any}, {"> Employed full-time ;  Persons ;_8", type any}, {"> Employed full-time ;  > Males ;", type any}, {"> Employed full-time ;  > Males ;_9", type any}, {"> Employed full-time ;  > Males ;_10", type any}, {"> Employed full-time ;  > Females ;", type any}, {"> Employed full-time ;  > Females ;_11", type any}, {"> Employed full-time ;  > Females ;_12", type any}, {"> Employed part-time ;  Persons ;", type any}, {"> Employed part-time ;  Persons ;_13", type any}, {"> Employed part-time ;  Persons ;_14", type any}, {"> Employed part-time ;  > Males ;", type any}, {"> Employed part-time ;  > Males ;_15", type any}, {"> Employed part-time ;  > Males ;_16", type any}, {"> Employed part-time ;  > Females ;", type any}, {"> Employed part-time ;  > Females ;_17", type any}, {"> Employed part-time ;  > Females ;_18", type any}, {"Employment to population ratio ;  Persons ;", type any}, {"Employment to population ratio ;  Persons ;_19", type any}, {"Employment to population ratio ;  Persons ;_20", type any}, {"Employment to population ratio ;  > Males ;", type any}, {"Employment to population ratio ;  > Males ;_21", type any}, {"Employment to population ratio ;  > Males ;_22", type any}, {"Employment to population ratio ;  > Females ;", type any}, {"Employment to population ratio ;  > Females ;_23", type any}, {"Employment to population ratio ;  > Females ;_24", type any}, {"Unemployed total ;  Persons ;", type any}, {"Unemployed total ;  Persons ;_25", type any}, {"Unemployed total ;  Persons ;_26", type any}, {"Unemployed total ;  > Males ;", type any}, {"Unemployed total ;  > Males ;_27", type any}, {"Unemployed total ;  > Males ;_28", type any}, {"Unemployed total ;  > Females ;", type any}, {"Unemployed total ;  > Females ;_29", type any}, {"Unemployed total ;  > Females ;_30", type any}, {"> Unemployed looked for full-time work ;  Persons ;", type any}, {"> Unemployed looked for full-time work ;  Persons ;_31", type any}, {"> Unemployed looked for full-time work ;  Persons ;_32", type any}, {"> Unemployed looked for full-time work ;  > Males ;", type any}, {"> Unemployed looked for full-time work ;  > Males ;_33", type any}, {"> Unemployed looked for full-time work ;  > Males ;_34", type any}, {"> Unemployed looked for full-time work ;  > Females ;", type any}, {"> Unemployed looked for full-time work ;  > Females ;_35", type any}, {"> Unemployed looked for full-time work ;  > Females ;_36", type any}, {"> Unemployed looked for only part-time work ;  Persons ;", type any}, {"> Unemployed looked for only part-time work ;  Persons ;_37", type any}, {"> Unemployed looked for only part-time work ;  Persons ;_38", type any}, {"> Unemployed looked for only part-time work ;  > Males ;", type any}, {"> Unemployed looked for only part-time work ;  > Males ;_39", type any}, {"> Unemployed looked for only part-time work ;  > Males ;_40", type any}, {"> Unemployed looked for only part-time work ;  > Females ;", type any}, {"> Unemployed looked for only part-time work ;  > Females ;_41", type any}, {"> Unemployed looked for only part-time work ;  > Females ;_42", type any}, {"Unemployment rate ;  Persons ;", type any}, {"Unemployment rate ;  Persons ;_43", type any}, {"Unemployment rate ;  Persons ;_44", type any}, {"Unemployment rate ;  > Males ;", type any}, {"Unemployment rate ;  > Males ;_45", type any}, {"Unemployment rate ;  > Males ;_46", type any}, {"Unemployment rate ;  > Females ;", type any}, {"Unemployment rate ;  > Females ;_47", type any}, {"Unemployment rate ;  > Females ;_48", type any}, {"> Unemployment rate looked for full-time work ;  Persons ;", type any}, {"> Unemployment rate looked for full-time work ;  Persons ;_49", type any}, {"> Unemployment rate looked for full-time work ;  Persons ;_50", type any}, {"> Unemployment rate looked for full-time work ;  > Males ;", type any}, {"> Unemployment rate looked for full-time work ;  > Males ;_51", type any}, {"> Unemployment rate looked for full-time work ;  > Males ;_52", type any}, {"> Unemployment rate looked for full-time work ;  > Females ;", type any}, {"> Unemployment rate looked for full-time work ;  > Females ;_53", type any}, {"> Unemployment rate looked for full-time work ;  > Females ;_54", type any}, {"> Unemployment rate looked for only part-time work ;  Persons ;", type any}, {"> Unemployment rate looked for only part-time work ;  Persons ;_55", type any}, {"> Unemployment rate looked for only part-time work ;  Persons ;_56", type any}, {"> Unemployment rate looked for only part-time work ;  > Males ;", type any}, {"> Unemployment rate looked for only part-time work ;  > Males ;_57", type any}, {"> Unemployment rate looked for only part-time work ;  > Males ;_58", type any}, {"> Unemployment rate looked for only part-time work ;  > Females ;", type any}, {"> Unemployment rate looked for only part-time work ;  > Females ;_59", type any}, {"> Unemployment rate looked for only part-time work ;  > Females ;_60", type any}, {"Labour force total ;  Persons ;", type any}, {"Labour force total ;  Persons ;_61", type any}, {"Labour force total ;  Persons ;_62", type any}, {"Labour force total ;  > Males ;", type any}, {"Labour force total ;  > Males ;_63", type any}, {"Labour force total ;  > Males ;_64", type any}, {"Labour force total ;  > Females ;", type any}, {"Labour force total ;  > Females ;_65", type any}, {"Labour force total ;  > Females ;_66", type any}, {"Participation rate ;  Persons ;", type any}, {"Participation rate ;  Persons ;_67", type any}, {"Participation rate ;  Persons ;_68", type any}, {"Participation rate ;  > Males ;", type any}, {"Participation rate ;  > Males ;_69", type any}, {"Participation rate ;  > Males ;_70", type any}, {"Participation rate ;  > Females ;", type any}, {"Participation rate ;  > Females ;_71", type any}, {"Participation rate ;  > Females ;_72", type any}, {"Not in the labour force (NILF) ;  Persons ;", type any}, {"Not in the labour force (NILF) ;  > Males ;", type any}, {"Not in the labour force (NILF) ;  > Females ;", type any}, {"Civilian population aged 15 years and over ;  Persons ;", type any}, {"Civilian population aged 15 years and over ;  > Males ;", type any}, {"Civilian population aged 15 years and over ;  > Females ;", type any}}),
+				    #"Demoted Headers" = Table.DemoteHeaders(#"Changed Type"),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Demoted Headers",{{"Column1", type any}, {"Column2", type any}, {"Column3", type any}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}, {"Column27", type any}, {"Column28", type any}, {"Column29", type any}, {"Column30", type any}, {"Column31", type any}, {"Column32", type any}, {"Column33", type any}, {"Column34", type any}, {"Column35", type any}, {"Column36", type any}, {"Column37", type any}, {"Column38", type any}, {"Column39", type any}, {"Column40", type any}, {"Column41", type any}, {"Column42", type any}, {"Column43", type any}, {"Column44", type any}, {"Column45", type any}, {"Column46", type any}, {"Column47", type any}, {"Column48", type any}, {"Column49", type any}, {"Column50", type any}, {"Column51", type any}, {"Column52", type any}, {"Column53", type any}, {"Column54", type any}, {"Column55", type any}, {"Column56", type any}, {"Column57", type any}, {"Column58", type any}, {"Column59", type any}, {"Column60", type any}, {"Column61", type any}, {"Column62", type any}, {"Column63", type any}, {"Column64", type any}, {"Column65", type any}, {"Column66", type any}, {"Column67", type any}, {"Column68", type any}, {"Column69", type any}, {"Column70", type any}, {"Column71", type any}, {"Column72", type any}, {"Column73", type any}, {"Column74", type any}, {"Column75", type any}, {"Column76", type any}, {"Column77", type any}, {"Column78", type any}, {"Column79", type any}, {"Column80", type any}, {"Column81", type any}, {"Column82", type any}, {"Column83", type any}, {"Column84", type any}, {"Column85", type any}, {"Column86", type any}, {"Column87", type any}, {"Column88", type any}, {"Column89", type any}, {"Column90", type any}, {"Column91", type any}, {"Column92", type any}, {"Column93", type any}, {"Column94", type any}, {"Column95", type any}, {"Column96", type any}, {"Column97", type any}, {"Column98", type any}, {"Column99", type any}, {"Column100", type any}, {"Column101", type any}, {"Column102", type any}, {"Column103", type any}, {"Column104", type any}, {"Column105", type any}, {"Column106", type any}, {"Column107", type any}, {"Column108", type any}, {"Column109", type any}, {"Column110", type any}, {"Column111", type any}, {"Column112", type any}, {"Column113", type any}, {"Column114", type any}, {"Column115", type any}}),
+				    #"Transposed Table" = Table.Transpose(#"Changed Type1"),
+				    #"Promoted Headers1" = Table.PromoteHeaders(#"Transposed Table", [PromoteAllScalars=true]),
+				    #"Changed Type2" = Table.TransformColumnTypes(#"Promoted Headers1",{{"Column1", type text}, {"Unit", type text}, {"Series Type", type text}, {"Data Type", type text}, {"Frequency", type text}, {"Collection Month", Int64.Type}, {"Series Start", type date}, {"Series End", type date}, {"No. Obs", Int64.Type}, {"Series ID", type text}, {"2/1/1978", type number}, {"3/1/1978", type number}, {"4/1/1978", type number}, {"5/1/1978", type number}, {"6/1/1978", type number}, {"7/1/1978", type number}, {"8/1/1978", type number}, {"9/1/1978", type number}, {"10/1/1978", type number}, {"11/1/1978", type number}, {"12/1/1978", type number}, {"1/1/1979", type number}, {"2/1/1979", type number}, {"3/1/1979", type number}, {"4/1/1979", type number}, {"5/1/1979", type number}, {"6/1/1979", type number}, {"7/1/1979", type number}, {"8/1/1979", type number}, {"9/1/1979", type number}, {"10/1/1979", type number}, {"11/1/1979", type number}, {"12/1/1979", type number}, {"1/1/1980", type number}, {"2/1/1980", type number}, {"3/1/1980", type number}, {"4/1/1980", type number}, {"5/1/1980", type number}, {"6/1/1980", type number}, {"7/1/1980", type number}, {"8/1/1980", type number}, {"9/1/1980", type number}, {"10/1/1980", type number}, {"11/1/1980", type number}, {"12/1/1980", type number}, {"1/1/1981", type number}, {"2/1/1981", type number}, {"3/1/1981", type number}, {"4/1/1981", type number}, {"5/1/1981", type number}, {"6/1/1981", type number}, {"7/1/1981", type number}, {"8/1/1981", type number}, {"9/1/1981", type number}, {"10/1/1981", type number}, {"11/1/1981", type number}, {"12/1/1981", type number}, {"1/1/1982", type number}, {"2/1/1982", type number}, {"3/1/1982", type number}, {"4/1/1982", type number}, {"5/1/1982", type number}, {"6/1/1982", type number}, {"7/1/1982", type number}, {"8/1/1982", type number}, {"9/1/1982", type number}, {"10/1/1982", type number}, {"11/1/1982", type number}, {"12/1/1982", type number}, {"1/1/1983", type number}, {"2/1/1983", type number}, {"3/1/1983", type number}, {"4/1/1983", type number}, {"5/1/1983", type number}, {"6/1/1983", type number}, {"7/1/1983", type number}, {"8/1/1983", type number}, {"9/1/1983", type number}, {"10/1/1983", type number}, {"11/1/1983", type number}, {"12/1/1983", type number}, {"1/1/1984", type number}, {"2/1/1984", type number}, {"3/1/1984", type number}, {"4/1/1984", type number}, {"5/1/1984", type number}, {"6/1/1984", type number}, {"7/1/1984", type number}, {"8/1/1984", type number}, {"9/1/1984", type number}, {"10/1/1984", type number}, {"11/1/1984", type number}, {"12/1/1984", type number}, {"1/1/1985", type number}, {"2/1/1985", type number}, {"3/1/1985", type number}, {"4/1/1985", type number}, {"5/1/1985", type number}, {"6/1/1985", type number}, {"7/1/1985", type number}, {"8/1/1985", type number}, {"9/1/1985", type number}, {"10/1/1985", type number}, {"11/1/1985", type number}, {"12/1/1985", type number}, {"1/1/1986", type number}, {"2/1/1986", type number}, {"3/1/1986", type number}, {"4/1/1986", type number}, {"5/1/1986", type number}, {"6/1/1986", type number}, {"7/1/1986", type number}, {"8/1/1986", type number}, {"9/1/1986", type number}, {"10/1/1986", type number}, {"11/1/1986", type number}, {"12/1/1986", type number}, {"1/1/1987", type number}, {"2/1/1987", type number}, {"3/1/1987", type number}, {"4/1/1987", type number}, {"5/1/1987", type number}, {"6/1/1987", type number}, {"7/1/1987", type number}, {"8/1/1987", type number}, {"9/1/1987", type number}, {"10/1/1987", type number}, {"11/1/1987", type number}, {"12/1/1987", type number}, {"1/1/1988", type number}, {"2/1/1988", type number}, {"3/1/1988", type number}, {"4/1/1988", type number}, {"5/1/1988", type number}, {"6/1/1988", type number}, {"7/1/1988", type number}, {"8/1/1988", type number}, {"9/1/1988", type number}, {"10/1/1988", type number}, {"11/1/1988", type number}, {"12/1/1988", type number}, {"1/1/1989", type number}, {"2/1/1989", type number}, {"3/1/1989", type number}, {"4/1/1989", type number}, {"5/1/1989", type number}, {"6/1/1989", type number}, {"7/1/1989", type number}, {"8/1/1989", type number}, {"9/1/1989", type number}, {"10/1/1989", type number}, {"11/1/1989", type number}, {"12/1/1989", type number}, {"1/1/1990", type number}, {"2/1/1990", type number}, {"3/1/1990", type number}, {"4/1/1990", type number}, {"5/1/1990", type number}, {"6/1/1990", type number}, {"7/1/1990", type number}, {"8/1/1990", type number}, {"9/1/1990", type number}, {"10/1/1990", type number}, {"11/1/1990", type number}, {"12/1/1990", type number}, {"1/1/1991", type number}, {"2/1/1991", type number}, {"3/1/1991", type number}, {"4/1/1991", type number}, {"5/1/1991", type number}, {"6/1/1991", type number}, {"7/1/1991", type number}, {"8/1/1991", type number}, {"9/1/1991", type number}, {"10/1/1991", type number}, {"11/1/1991", type number}, {"12/1/1991", type number}, {"1/1/1992", type number}, {"2/1/1992", type number}, {"3/1/1992", type number}, {"4/1/1992", type number}, {"5/1/1992", type number}, {"6/1/1992", type number}, {"7/1/1992", type number}, {"8/1/1992", type number}, {"9/1/1992", type number}, {"10/1/1992", type number}, {"11/1/1992", type number}, {"12/1/1992", type number}, {"1/1/1993", type number}, {"2/1/1993", type number}, {"3/1/1993", type number}, {"4/1/1993", type number}, {"5/1/1993", type number}, {"6/1/1993", type number}, {"7/1/1993", type number}, {"8/1/1993", type number}, {"9/1/1993", type number}, {"10/1/1993", type number}, {"11/1/1993", type number}, {"12/1/1993", type number}, {"1/1/1994", type number}, {"2/1/1994", type number}, {"3/1/1994", type number}, {"4/1/1994", type number}, {"5/1/1994", type number}, {"6/1/1994", type number}, {"7/1/1994", type number}, {"8/1/1994", type number}, {"9/1/1994", type number}, {"10/1/1994", type number}, {"11/1/1994", type number}, {"12/1/1994", type number}, {"1/1/1995", type number}, {"2/1/1995", type number}, {"3/1/1995", type number}, {"4/1/1995", type number}, {"5/1/1995", type number}, {"6/1/1995", type number}, {"7/1/1995", type number}, {"8/1/1995", type number}, {"9/1/1995", type number}, {"10/1/1995", type number}, {"11/1/1995", type number}, {"12/1/1995", type number}, {"1/1/1996", type number}, {"2/1/1996", type number}, {"3/1/1996", type number}, {"4/1/1996", type number}, {"5/1/1996", type number}, {"6/1/1996", type number}, {"7/1/1996", type number}, {"8/1/1996", type number}, {"9/1/1996", type number}, {"10/1/1996", type number}, {"11/1/1996", type number}, {"12/1/1996", type number}, {"1/1/1997", type number}, {"2/1/1997", type number}, {"3/1/1997", type number}, {"4/1/1997", type number}, {"5/1/1997", type number}, {"6/1/1997", type number}, {"7/1/1997", type number}, {"8/1/1997", type number}, {"9/1/1997", type number}, {"10/1/1997", type number}, {"11/1/1997", type number}, {"12/1/1997", type number}, {"1/1/1998", type number}, {"2/1/1998", type number}, {"3/1/1998", type number}, {"4/1/1998", type number}, {"5/1/1998", type number}, {"6/1/1998", type number}, {"7/1/1998", type number}, {"8/1/1998", type number}, {"9/1/1998", type number}, {"10/1/1998", type number}, {"11/1/1998", type number}, {"12/1/1998", type number}, {"1/1/1999", type number}, {"2/1/1999", type number}, {"3/1/1999", type number}, {"4/1/1999", type number}, {"5/1/1999", type number}, {"6/1/1999", type number}, {"7/1/1999", type number}, {"8/1/1999", type number}, {"9/1/1999", type number}, {"10/1/1999", type number}, {"11/1/1999", type number}, {"12/1/1999", type number}, {"1/1/2000", type number}, {"2/1/2000", type number}, {"3/1/2000", type number}, {"4/1/2000", type number}, {"5/1/2000", type number}, {"6/1/2000", type number}, {"7/1/2000", type number}, {"8/1/2000", type number}, {"9/1/2000", type number}, {"10/1/2000", type number}, {"11/1/2000", type number}, {"12/1/2000", type number}, {"1/1/2001", type number}, {"2/1/2001", type number}, {"3/1/2001", type number}, {"4/1/2001", type number}, {"5/1/2001", type number}, {"6/1/2001", type number}, {"7/1/2001", type number}, {"8/1/2001", type number}, {"9/1/2001", type number}, {"10/1/2001", type number}, {"11/1/2001", type number}, {"12/1/2001", type number}, {"1/1/2002", type number}, {"2/1/2002", type number}, {"3/1/2002", type number}, {"4/1/2002", type number}, {"5/1/2002", type number}, {"6/1/2002", type number}, {"7/1/2002", type number}, {"8/1/2002", type number}, {"9/1/2002", type number}, {"10/1/2002", type number}, {"11/1/2002", type number}, {"12/1/2002", type number}, {"1/1/2003", type number}, {"2/1/2003", type number}, {"3/1/2003", type number}, {"4/1/2003", type number}, {"5/1/2003", type number}, {"6/1/2003", type number}, {"7/1/2003", type number}, {"8/1/2003", type number}, {"9/1/2003", type number}, {"10/1/2003", type number}, {"11/1/2003", type number}, {"12/1/2003", type number}, {"1/1/2004", type number}, {"2/1/2004", type number}, {"3/1/2004", type number}, {"4/1/2004", type number}, {"5/1/2004", type number}, {"6/1/2004", type number}, {"7/1/2004", type number}, {"8/1/2004", type number}, {"9/1/2004", type number}, {"10/1/2004", type number}, {"11/1/2004", type number}, {"12/1/2004", type number}, {"1/1/2005", type number}, {"2/1/2005", type number}, {"3/1/2005", type number}, {"4/1/2005", type number}, {"5/1/2005", type number}, {"6/1/2005", type number}, {"7/1/2005", type number}, {"8/1/2005", type number}, {"9/1/2005", type number}, {"10/1/2005", type number}, {"11/1/2005", type number}, {"12/1/2005", type number}, {"1/1/2006", type number}, {"2/1/2006", type number}, {"3/1/2006", type number}, {"4/1/2006", type number}, {"5/1/2006", type number}, {"6/1/2006", type number}, {"7/1/2006", type number}, {"8/1/2006", type number}, {"9/1/2006", type number}, {"10/1/2006", type number}, {"11/1/2006", type number}, {"12/1/2006", type number}, {"1/1/2007", type number}, {"2/1/2007", type number}, {"3/1/2007", type number}, {"4/1/2007", type number}, {"5/1/2007", type number}, {"6/1/2007", type number}, {"7/1/2007", type number}, {"8/1/2007", type number}, {"9/1/2007", type number}, {"10/1/2007", type number}, {"11/1/2007", type number}, {"12/1/2007", type number}, {"1/1/2008", type number}, {"2/1/2008", type number}, {"3/1/2008", type number}, {"4/1/2008", type number}, {"5/1/2008", type number}, {"6/1/2008", type number}, {"7/1/2008", type number}, {"8/1/2008", type number}, {"9/1/2008", type number}, {"10/1/2008", type number}, {"11/1/2008", type number}, {"12/1/2008", type number}, {"1/1/2009", type number}, {"2/1/2009", type number}, {"3/1/2009", type number}, {"4/1/2009", type number}, {"5/1/2009", type number}, {"6/1/2009", type number}, {"7/1/2009", type number}, {"8/1/2009", type number}, {"9/1/2009", type number}, {"10/1/2009", type number}, {"11/1/2009", type number}, {"12/1/2009", type number}, {"1/1/2010", type number}, {"2/1/2010", type number}, {"3/1/2010", type number}, {"4/1/2010", type number}, {"5/1/2010", type number}, {"6/1/2010", type number}, {"7/1/2010", type number}, {"8/1/2010", type number}, {"9/1/2010", type number}, {"10/1/2010", type number}, {"11/1/2010", type number}, {"12/1/2010", type number}, {"1/1/2011", type number}, {"2/1/2011", type number}, {"3/1/2011", type number}, {"4/1/2011", type number}, {"5/1/2011", type number}, {"6/1/2011", type number}, {"7/1/2011", type number}, {"8/1/2011", type number}, {"9/1/2011", type number}, {"10/1/2011", type number}, {"11/1/2011", type number}, {"12/1/2011", type number}, {"1/1/2012", type number}, {"2/1/2012", type number}, {"3/1/2012", type number}, {"4/1/2012", type number}, {"5/1/2012", type number}, {"6/1/2012", type number}, {"7/1/2012", type number}, {"8/1/2012", type number}, {"9/1/2012", type number}, {"10/1/2012", type number}, {"11/1/2012", type number}, {"12/1/2012", type number}, {"1/1/2013", type number}, {"2/1/2013", type number}, {"3/1/2013", type number}, {"4/1/2013", type number}, {"5/1/2013", type number}, {"6/1/2013", type number}, {"7/1/2013", type number}, {"8/1/2013", type number}, {"9/1/2013", type number}, {"10/1/2013", type number}, {"11/1/2013", type number}, {"12/1/2013", type number}, {"1/1/2014", type number}, {"2/1/2014", type number}, {"3/1/2014", type number}, {"4/1/2014", type number}, {"5/1/2014", type number}, {"6/1/2014", type number}, {"7/1/2014", type number}, {"8/1/2014", type number}, {"9/1/2014", type number}, {"10/1/2014", type number}, {"11/1/2014", type number}, {"12/1/2014", type number}, {"1/1/2015", type number}, {"2/1/2015", type number}, {"3/1/2015", type number}, {"4/1/2015", type number}, {"5/1/2015", type number}, {"6/1/2015", type number}, {"7/1/2015", type number}, {"8/1/2015", type number}, {"9/1/2015", type number}, {"10/1/2015", type number}, {"11/1/2015", type number}, {"12/1/2015", type number}, {"1/1/2016", type number}, {"2/1/2016", type number}, {"3/1/2016", type number}, {"4/1/2016", type number}, {"5/1/2016", type number}, {"6/1/2016", type number}, {"7/1/2016", type number}, {"8/1/2016", type number}, {"9/1/2016", type number}, {"10/1/2016", type number}, {"11/1/2016", type number}, {"12/1/2016", type number}, {"1/1/2017", type number}, {"2/1/2017", type number}, {"3/1/2017", type number}, {"4/1/2017", type number}, {"5/1/2017", type number}, {"6/1/2017", type number}, {"7/1/2017", type number}, {"8/1/2017", type number}, {"9/1/2017", type number}, {"10/1/2017", type number}, {"11/1/2017", type number}, {"12/1/2017", type number}, {"1/1/2018", type number}, {"2/1/2018", type number}, {"3/1/2018", type number}, {"4/1/2018", type number}, {"5/1/2018", type number}, {"6/1/2018", type number}, {"7/1/2018", type number}, {"8/1/2018", type number}, {"9/1/2018", type number}, {"10/1/2018", type number}, {"11/1/2018", type number}, {"12/1/2018", type number}, {"1/1/2019", type number}, {"2/1/2019", type number}, {"3/1/2019", type number}, {"4/1/2019", type number}, {"5/1/2019", type number}, {"6/1/2019", type number}, {"7/1/2019", type number}, {"8/1/2019", type number}, {"9/1/2019", type number}, {"10/1/2019", type number}, {"11/1/2019", type number}, {"12/1/2019", type number}, {"1/1/2020", type number}, {"2/1/2020", type number}, {"3/1/2020", type number}, {"4/1/2020", type number}, {"5/1/2020", type number}, {"6/1/2020", type number}, {"7/1/2020", type number}, {"8/1/2020", type number}, {"9/1/2020", type number}, {"10/1/2020", type number}, {"11/1/2020", type number}, {"12/1/2020", type number}, {"1/1/2021", type number}, {"2/1/2021", type number}, {"3/1/2021", type number}, {"4/1/2021", type number}, {"5/1/2021", type number}, {"6/1/2021", type number}, {"7/1/2021", type number}, {"8/1/2021", type number}, {"9/1/2021", type number}, {"10/1/2021", type number}, {"11/1/2021", type number}, {"12/1/2021", type number}, {"1/1/2022", type number}, {"2/1/2022", type number}, {"3/1/2022", type number}, {"4/1/2022", type number}, {"5/1/2022", type number}, {"6/1/2022", type number}, {"7/1/2022", type number}, {"8/1/2022", type number}, {"9/1/2022", type number}, {"10/1/2022", type number}, {"11/1/2022", type number}, {"12/1/2022", type number}, {"1/1/2023", type number}, {"2/1/2023", type number}, {"3/1/2023", type number}, {"4/1/2023", type number}, {"5/1/2023", type number}, {"6/1/2023", type number}, {"7/1/2023", type number}, {"8/1/2023", type number}, {"9/1/2023", type number}, {"10/1/2023", type number}, {"11/1/2023", type number}, {"12/1/2023", type number}, {"1/1/2024", type number}, {"2/1/2024", type number}, {"3/1/2024", type number}, {"4/1/2024", type number}, {"5/1/2024", type number}, {"6/1/2024", type number}, {"7/1/2024", type number}, {"8/1/2024", type number}, {"9/1/2024", type number}, {"10/1/2024", type number}, {"11/1/2024", type number}, {"12/1/2024", type number}, {"1/1/2025", type number}, {"2/1/2025", type number}, {"3/1/2025", type number}, {"4/1/2025", type number}, {"5/1/2025", type number}, {"6/1/2025", type number}, {"7/1/2025", type number}, {"8/1/2025", type number}, {"9/1/2025", type number}, {"10/1/2025", type number}, {"11/1/2025", type number}, {"12/1/2025", type number}, {"1/1/2026", type number}, {"2/1/2026", type number}, {"3/1/2026", type number}, {"4/1/2026", type number}, {"5/1/2026", type number}, {"6/1/2026", type number}, {"7/1/2026", type number}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type2", "Measure", each Text.Trim(
+				    Text.Replace(
+				        Text.BeforeDelimiter([Column1], ";"),
+				        ">",
+				        ""
+				    )
+				)),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "Sex", each if Text.Contains([Column1], "Males") then "Males"
+				else if Text.Contains([Column1], "Females") then "Females"
+				else "Persons"),
+				    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom1",{{"Sex", type text}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Changed Type5", each ([Series Type] = "Seasonally Adjusted")),
+				    #"Removed Columns" = Table.RemoveColumns(#"Filtered Rows",{"Collection Month", "Series Start", "Series End", "No. Obs"}),
+				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Removed Columns", {"Column1", "Unit", "Series Type", "Data Type", "Frequency", "Series ID", "Measure", "Sex"}, "Attribute", "Value"),
+				    #"Reordered Columns" = Table.ReorderColumns(#"Unpivoted Other Columns",{"Measure", "Sex", "Column1", "Series Type", "Unit", "Data Type", "Frequency", "Series ID", "Attribute", "Value"}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Attribute", "Date"}}),
+				    #"Changed Type3" = Table.TransformColumnTypes(#"Renamed Columns",{{"Measure", type text}, {"Sex", type text}}),
+				    #"Filtered Rows1" = Table.SelectRows(#"Changed Type3", each ([Measure] <> "Unemployed looked for full-time work" and [Measure] <> "Unemployed looked for only part-time work" and [Measure] <> "Unemployment rate looked for full-time work" and [Measure] <> "Unemployment rate looked for only part-time work")),
+				    #"Changed Type4" = Table.TransformColumnTypes(#"Filtered Rows1",{{"Date", type date}}),
+				    #"Removed Columns1" = Table.RemoveColumns(#"Changed Type4",{"Column1"})
+				in
+				    #"Removed Columns1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

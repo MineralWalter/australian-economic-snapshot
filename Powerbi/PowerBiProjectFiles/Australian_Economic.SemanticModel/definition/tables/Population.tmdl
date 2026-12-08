@@ -1,0 +1,64 @@
+table Population
+	lineageTag: 689d26dd-b6f5-4fc8-821e-e3aee474337f
+
+	measure Population =
+			
+			MAX('Population'[Population (000s)]) / 1000
+		formatString: 0.0"M"
+		lineageTag: fbaa0b13-3ae6-487e-931a-03c1913c2636
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Quarter
+		dataType: string
+		lineageTag: db17f852-867b-43a6-b43d-e52d2879f71a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Population (000s)'
+		dataType: double
+		lineageTag: 13b5654d-10e6-4789-b3aa-f9190433d429
+		summarizeBy: sum
+		sourceColumn: Population (000s)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3419d116-f29f-4e7f-9967-e79f475a7d78
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Population = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Population.xlsx"), null, true),
+				    Table_Sheet = Source{[Item="Table",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Table_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Time Period", type text}, {"", type text}, {"_1", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Time Period", "Quarter"}, {"_1", "Population (000s)"}}),
+				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Date", each let
+				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
+				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				    Month = (QuarterNumber - 1) * 3 + 1
+				in
+				    #date(Year, Month, 1)),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Date", type date}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{""})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

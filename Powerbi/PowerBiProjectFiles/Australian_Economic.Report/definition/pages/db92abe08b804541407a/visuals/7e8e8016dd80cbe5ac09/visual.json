@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "7e8e8016dd80cbe5ac09",
+  "position": {
+    "x": 96.000000000000014,
+    "y": 96.000000000000014,
+    "z": 4000,
+    "height": 96.000000000000014,
+    "width": 384.00000000000006,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Selected CPI Category"
+                }
+              },
+              "queryRef": "CPI.Selected CPI Category",
+              "nativeQueryRef": "Selected CPI Category"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

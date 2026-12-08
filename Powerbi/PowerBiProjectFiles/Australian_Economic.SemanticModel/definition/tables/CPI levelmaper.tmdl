@@ -1,0 +1,39 @@
+table 'CPI levelmaper'
+	lineageTag: 4818e01c-a956-46c3-8cd7-dbe64faa8594
+
+	column 'CPI Category'
+		dataType: string
+		lineageTag: cc79c702-3c20-4bc9-a2cc-e5b8bb2e5f0d
+		summarizeBy: none
+		sourceColumn: CPI Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Level
+		dataType: int64
+		formatString: 0
+		lineageTag: d2564025-2b10-464c-a8b7-5d9c6da81f97
+		summarizeBy: sum
+		sourceColumn: Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parent Category'
+		dataType: string
+		lineageTag: da573a8f-1d7d-4061-9b6a-98ce9ffba063
+		summarizeBy: none
+		sourceColumn: Parent Category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'CPI levelmaper' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("rVRNb9swDP0rQs4usOUfFNmC9LCuKNZT0IMssbEwWdQoyVn+/SRb/krdpg12MGDy8T1SFMX9fnWrNTsQBuvY5uFuVay+xO/M+VzsV1tEybiRzKC54VpghVoJVkIDxA/gIutr/C6GJa3bzt/GeSy5EJjpS0hibDT6SplDC7wg+iNwypxlLLF2GFwEclxvJeQRjE8lr8/893Bk8ghaJz0bSFTcAStPDI8G6AaFCFYBLVF/+gqIVUPKc/zJK628giXuNpBRLh3CFa0ExCZIBn+CsnUstT2aA2qUGDv9Kc6QxQeCrlMjP1f0ecXdEOThbzwf/A8pbq1W3ESgYMGDcUq7PBCor09wHwdSBuKlhgnBEsog/PWy37AG5+OIJ2RkTC7ryn4A177qR7czkv8HSCW4HgovJv1qVQbNfs5ecQsmI8x1LtlZlYyziie0X8SNs0g+VzPaCX0g1XAPrEaPNI7+POiJSm6Y733shdOQaR65wboOJpbpFZr+hc98S1HrxahHEASt2R5VBJ2mP4u+Abb7KUiFBWuUC7lLAmsbfFoKb77J9fuacbM4y23cHQUrEX93l+V8Gw10uqywi5tU8lPqYgNdWWk/1jXKaRveUehWFA0BBetuY96cCyLf49hNL2e0z9H1K/TOuPgC46h2G0iZ+K/ms5ckL4bNtHKmD5G2Syk/xn7+Bw==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"CPI Category" = _t, Level = _t, #"Parent Category" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"CPI Category", type text}, {"Level", Int64.Type}, {"Parent Category", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
