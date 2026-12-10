@@ -272,20 +272,6 @@
         },
         "type": "Categorical",
         "howCreated": "User"
-      },
-      {
-        "name": "1c9986372eb7a7d7f038",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Labour Force"
-              }
-            },
-            "Property": "Latest Employment by Sex (M)"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

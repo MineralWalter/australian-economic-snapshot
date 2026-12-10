@@ -55,23 +55,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "30d90bb6725afb6f4ff2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Labour Force"
-              }
-            },
-            "Property": "Latest Employment Persons (M)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

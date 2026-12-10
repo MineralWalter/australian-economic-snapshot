@@ -250,20 +250,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "76887a273d8ce5bb80b6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Labour Force"
-              }
-            },
-            "Property": "Latest Unemployment Rate %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

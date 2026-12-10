@@ -22,7 +22,7 @@ relationship e74aa1eb-4d26-0353-0ac7-5aa4859f5e60
 	fromColumn: 'Cash Rate'.Date
 	toColumn: DimDate.Date
 
-relationship 55df8bbf-f90a-1306-0c70-29e47365472f
+relationship 9dab557e-1c73-6fc8-3614-400c6108625e
 	fromColumn: CPI_from2016.Date
 	toColumn: DimDate.Date
 

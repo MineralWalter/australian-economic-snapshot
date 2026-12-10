@@ -17,12 +17,21 @@ table CPI_from2016
 
 	measure 'CPI YoY %' =
 			
-			VAR CurrentCPI = [CPI Quarterly Index]
+			VAR CurrentDate =
+			    MAX('CPI_from2016'[Date])
+			
+			VAR CurrentCPI =
+			    MAX('CPI_from2016'[CPI Index])
+			
+			VAR PreviousYearDate =
+			    EDATE(CurrentDate, -12)
+			
 			VAR PreviousYearCPI =
-			    CALCULATE(
-			        [CPI Quarterly Index],
-			        DATEADD('DimDate'[Date], -1, YEAR)
+			    LOOKUPVALUE(
+			        'CPI_from2016'[CPI Index],
+			        'CPI_from2016'[Date], PreviousYearDate
 			    )
+			
 			RETURN
 			    IF(
 			        NOT ISBLANK(CurrentCPI) &&
@@ -65,7 +74,7 @@ table CPI_from2016
 	column Date
 		dataType: dateTime
 		formatString: Long Date
-		lineageTag: fdd8c825-47d8-4c0b-b18a-0f1a8313a97e
+		lineageTag: 31578288-2717-4a7b-92a3-c5a20509635e
 		summarizeBy: none
 		sourceColumn: Date
 
@@ -75,17 +84,17 @@ table CPI_from2016
 
 	column 'CPI Index'
 		dataType: double
-		lineageTag: 396931eb-db5b-4fd9-a5ee-7b908dc11f3d
-		summarizeBy: none
+		lineageTag: 61478e5e-c79e-41a2-a5b7-cb1cf63f102b
+		summarizeBy: sum
 		sourceColumn: CPI Index
 
-		annotation SummarizationSetBy = User
+		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column 'CPI QoQ %'
 		dataType: double
-		lineageTag: 04eef11c-faf1-424a-8e40-30ae87591add
+		lineageTag: 5eed5f42-75e6-41b0-ab39-7b3c0d3ccae8
 		summarizeBy: sum
 		sourceColumn: CPI QoQ %
 
@@ -97,14 +106,82 @@ table CPI_from2016
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\CPIolder.xlsx"), null, true),
-				    Data1_Sheet = Source{[Item="Data1",Kind="Sheet"]}[Data],
-				    #"Promoted Headers" = Table.PromoteHeaders(Data1_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Column1", type date}, {"Index Numbers ;  All groups CPI ;  Australia ;", type number}, {"Percentage Change from Previous Period ;  All groups CPI ;  Australia ;", type number}}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Column1", "Date"}, {"Index Numbers ;  All groups CPI ;  Australia ;", "CPI Index"}, {"Percentage Change from Previous Period ;  All groups CPI ;  Australia ;", "CPI QoQ %"}}),
-				    #"Filtered Rows" = Table.SelectRows(#"Renamed Columns", each [Date] > #date(2016, 1, 1)),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Filtered Rows",{{"Date", type date}}),
-				    #"Calculated Start of Quarter" = Table.TransformColumns(#"Changed Type1",{{"Date", Date.StartOfQuarter, type date}})
+				    Source = Excel.Workbook(
+				        File.Contents("C:\Users\L\Documents\PowerBI\Australia\CPIolder_latest.xlsx"),
+				        null,
+				        true
+				    ),
+				
+				    Data1_Sheet = Source{[Item="Data1", Kind="Sheet"]}[Data],
+				
+				    // Promote the series names into column headers
+				    #"Promoted Headers" = Table.PromoteHeaders(
+				        Data1_Sheet,
+				        [PromoteAllScalars=true]
+				    ),
+				
+				    // Remove the nine metadata rows
+				    #"Skipped Metadata" = Table.Skip(#"Promoted Headers", 9),
+				
+				    // Identify the required columns by position
+				    ColumnNames = Table.ColumnNames(#"Skipped Metadata"),
+				    DateColumn = ColumnNames{0},
+				    AustraliaIndexColumn = ColumnNames{9},
+				    AustraliaQoQColumn = ColumnNames{18},
+				
+				    // Keep only national quarterly CPI data
+				    #"Selected Columns" = Table.SelectColumns(
+				        #"Skipped Metadata",
+				        {DateColumn, AustraliaIndexColumn, AustraliaQoQColumn}
+				    ),
+				
+				    #"Renamed Columns" = Table.RenameColumns(
+				        #"Selected Columns",
+				        {
+				            {DateColumn, "Date"},
+				            {AustraliaIndexColumn, "CPI Index"},
+				            {AustraliaQoQColumn, "CPI QoQ %"}
+				        }
+				    ),
+				
+				    // Remove blank rows
+				    #"Filtered Nonblank Dates" = Table.SelectRows(
+				        #"Renamed Columns",
+				        each [Date] <> null and Text.Trim(Text.From([Date])) <> ""
+				    ),
+				
+				    // Convert dates and numeric values
+				    #"Changed Type" = Table.TransformColumns(
+				        #"Filtered Nonblank Dates",
+				        {
+				            {
+				                "Date",
+				                each
+				                    if Value.Is(_, type date) or Value.Is(_, type datetime)
+				                    then Date.From(_)
+				                    else Date.FromText(
+				                        "01-" & Text.From(_),
+				                        [Format="dd-MMM-yyyy", Culture="en-AU"]
+				                    ),
+				                type date
+				            },
+				            {"CPI Index", each if _ = null then null else Number.From(_), type number},
+				            {"CPI QoQ %", each if _ = null then null else Number.From(_), type number}
+				        }
+				    ),
+				
+				    // Keep data from 2016 onwards
+				    #"Filtered Rows" = Table.SelectRows(
+				        #"Changed Type",
+				        each [Date] > #date(2016, 1, 1)
+				    ),
+				
+				    // Align each observation to the start of its quarter
+				    #"Calculated Start of Quarter" = Table.TransformColumns(
+				        #"Filtered Rows",
+				        {{"Date", Date.StartOfQuarter, type date}}
+				    )
+				
 				in
 				    #"Calculated Start of Quarter"
 
