@@ -167,5 +167,37 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9e48b749ce69e856a1c2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "0e97e02793642743e309",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Labour Force"
+              }
+            },
+            "Property": "Unemployment Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

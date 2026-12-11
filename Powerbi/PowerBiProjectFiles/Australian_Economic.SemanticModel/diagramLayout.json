@@ -5,7 +5,7 @@
       "ordinal": 0,
       "scrollPosition": {
         "x": 0,
-        "y": 325.96722399999993
+        "y": 148.81112399999998
       },
       "nodes": [
         {
@@ -19,12 +19,12 @@
             "height": 261,
             "width": 285
           },
-          "zIndex": 4
+          "zIndex": 10
         },
         {
           "location": {
-            "x": 1207.0423291259976,
-            "y": 798.13911345389647
+            "x": 1253.1029151259977,
+            "y": 755.62164945389645
           },
           "nodeIndex": "WPI",
           "nodeLineageTag": "1aab7311-c450-4d2b-b354-87ad23f3e4c2",
@@ -32,12 +32,12 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 4
         },
         {
           "location": {
-            "x": 605.096460560656,
-            "y": 431.57259086139334
+            "x": 633.441436560656,
+            "y": 332.36517486139337
           },
           "nodeIndex": "Labour Force",
           "nodeLineageTag": "021ff6ec-6e70-4fcd-80ea-bcdaf2296ae1",
@@ -45,7 +45,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 5
         },
         {
           "location": {
@@ -58,7 +58,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 6
         },
         {
           "location": {
@@ -71,14 +71,15 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 8
+          "zIndex": 7
         },
         {
           "location": {
-            "x": 1144.8993556243502,
-            "y": 1054.9043795293048
+            "x": 1118.3259406243503,
+            "y": 1069.076867529305
           },
           "nodeIndex": "Dwellings",
+          "nodeLineageTag": "5df18e44-1125-457a-b8b5-5e6c77f050d9",
           "size": {
             "height": 200,
             "width": 234
@@ -87,8 +88,8 @@
         },
         {
           "location": {
-            "x": 263.61651044382108,
-            "y": 575.02045146874661
+            "x": 196.29719244382113,
+            "y": 578.56357346874654
           },
           "nodeIndex": "CPI_from2016",
           "nodeLineageTag": "61eedbd6-eb2e-4a15-90ee-d8bfa8847fc4",
@@ -96,7 +97,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 10
+          "zIndex": 9
         },
         {
           "location": {
@@ -112,8 +113,8 @@
         },
         {
           "location": {
-            "x": 1296.289456038659,
-            "y": 340.73024677237811
+            "x": 1294.5178950386589,
+            "y": 214.94941577237813
           },
           "nodeIndex": "Economic Metric",
           "nodeLineageTag": "416c584a-e153-46e8-860b-d6651a1bd13f",
@@ -125,8 +126,8 @@
         },
         {
           "location": {
-            "x": 1027.6687631055256,
-            "y": 329.24771393167686
+            "x": 985.1512991055256,
+            "y": 242.44122493167691
           },
           "nodeIndex": "CPI levelmaper",
           "nodeLineageTag": "4818e01c-a956-46c3-8cd7-dbe64faa8594",
@@ -134,7 +135,7 @@
             "height": 152,
             "width": 234
           },
-          "zIndex": 9
+          "zIndex": 8
         }
       ],
       "name": "All tables",

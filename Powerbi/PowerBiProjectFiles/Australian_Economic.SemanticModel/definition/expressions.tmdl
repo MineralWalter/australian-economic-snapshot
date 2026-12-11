@@ -1,0 +1,7 @@
+expression ProjectRoot = "C:\Users\L\Documents\PowerBI\AustraliaProject\australian-economic-snapshot" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9a179dad-859b-49a6-89aa-8a33fffe2836
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+

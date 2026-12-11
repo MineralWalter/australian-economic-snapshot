@@ -107,7 +107,9 @@ table CPI_from2016
 		source =
 				let
 				    Source = Excel.Workbook(
-				        File.Contents("C:\Users\L\Documents\PowerBI\Australia\CPIolder_latest.xlsx"),
+				        File.Contents(
+				    ProjectRoot & "\data\raw\ABS\2026-10\CPIolder_latest.xlsx"
+				),
 				        null,
 				        true
 				    ),

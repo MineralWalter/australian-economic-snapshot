@@ -67,18 +67,65 @@ table 'Cash Rate'
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Cashflow.xlsx"), null, true),
-				    Data_Sheet = Source{[Item="Data",Kind="Sheet"]}[Data],
-				    #"Promoted Headers" = Table.PromoteHeaders(Data_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Title", type any}, {"Change in Cash Rate Target", type any}, {"New Cash Rate Target", type any}}),
-				    #"Removed Top Rows" = Table.Skip(#"Changed Type",9),
-				    #"Filtered Rows" = Table.SelectRows(#"Removed Top Rows", each [Title] > #date(2016, 1, 1)),
-				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Change in Cash Rate Target", "Rate Change (pp)"}, {"New Cash Rate Target", "Cash Rate Target (%)"}, {"Title", "Date"}}),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Date", type date}, {"Rate Change (pp)", type number}, {"Cash Rate Target (%)", type number}})
+				    Source = Excel.Workbook(
+				        File.Contents(
+				            ProjectRoot & "\data\raw\ABS\2026-10\Cashflow.xlsx"
+				        ),
+				        null,
+				        true
+				    ),
+				
+				    DataSheet = Source{[Item = "Data", Kind = "Sheet"]}[Data],
+				
+				    // Remove the RBA title banner before promoting headers.
+				    RemovedTitle = Table.Skip(DataSheet, 1),
+				
+				    PromotedHeaders = Table.PromoteHeaders(
+				        RemovedTitle,
+				        [PromoteAllScalars = true]
+				    ),
+				
+				    // Keep only the two cash-rate series and announcement date.
+				    SelectedColumns = Table.SelectColumns(
+				        PromotedHeaders,
+				        {
+				            "Title",
+				            "Change in Cash Rate Target",
+				            "New Cash Rate Target"
+				        }
+				    ),
+				
+				    // Remove the metadata rows.
+				    RemovedMetadata = Table.Skip(SelectedColumns, 9),
+				
+				    // Keep observations from 2016 onwards.
+				    FilteredRows = Table.SelectRows(
+				        RemovedMetadata,
+				        each
+				            [Title] <> null and
+				            (try Date.From([Title]) otherwise #date(1900, 1, 1))
+				                > #date(2016, 1, 1)
+				    ),
+				
+				    RenamedColumns = Table.RenameColumns(
+				        FilteredRows,
+				        {
+				            {"Title", "Date"},
+				            {"Change in Cash Rate Target", "Rate Change (pp)"},
+				            {"New Cash Rate Target", "Cash Rate Target (%)"}
+				        }
+				    ),
+				
+				    ChangedTypes = Table.TransformColumnTypes(
+				        RenamedColumns,
+				        {
+				            {"Date", type date},
+				            {"Rate Change (pp)", type number},
+				            {"Cash Rate Target (%)", type number}
+				        }
+				    )
 				in
-				    #"Changed Type1"
-
-	changedProperty = Name
+				    ChangedTypes
 
 	annotation PBI_NavigationStepName = Navigation
 

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2fa6d0516475b0408530",
   "position": {
     "x": 96.000000000000014,
@@ -182,5 +182,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "de4eb828139481d832de",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "33f8793225d40a23b479",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "WPI"
+              }
+            },
+            "Property": "WPI Public QoQ %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "638da27a63cdea3a3445",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "WPI"
+              }
+            },
+            "Property": "WPI Private QoQ %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["CPI","WPI","Labour Force","Population","Dwellings","Cash Rate","CPI_from2016","CPI levelmaper"]
+annotation PBI_QueryOrder = ["CPI","WPI","Labour Force","Population","Dwellings","Cash Rate","CPI_from2016","CPI levelmaper","ProjectRoot"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

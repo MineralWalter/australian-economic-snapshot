@@ -75,31 +75,160 @@ table WPI
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	column 'Adjustment Type'
+		dataType: string
+		lineageTag: 55bb729d-4cd3-4cd9-9c40-383b3bf2ab33
+		summarizeBy: none
+		sourceColumn: Adjustment Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'YoY Change %'
+		dataType: double
+		lineageTag: b614a603-aa2e-46de-8910-5d39653aa15f
+		summarizeBy: sum
+		sourceColumn: YoY Change %
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition WPI = m
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\WPI.xlsx"), null, true),
-				    Table_Sheet = Source{[Item="Table",Kind="Sheet"]}[Data],
-				    #"Promoted Headers" = Table.PromoteHeaders(Table_Sheet, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Measure", type text}, {"Measure_1", type text}, {"Quarterly Index IN", type number}, {"Percentage change from previous quarter PCT", type number}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Measure_1"}),
-				    #"Removed Top Rows" = Table.Skip(#"Removed Columns",1),
-				    #"Added Custom" = Table.AddColumn(#"Removed Top Rows", "Sector", each if Text.StartsWith([Measure], "Sector:")
-				then Text.Trim(Text.AfterDelimiter([Measure], ":"))
-				else null),
-				    #"Filled Down" = Table.FillDown(#"Added Custom",{"Sector"}),
-				    #"Filtered Rows" = Table.SelectRows(#"Filled Down", each ([Measure] <> "Sector: Private" and [Measure] <> "Sector: Public")),
-				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"Measure", "Quarter"}, {"Quarterly Index IN", "Index Value"}, {"Percentage change from previous quarter PCT", "QoQ Change %"}}),
-				    #"Added Custom1" = Table.AddColumn(#"Renamed Columns", "Date", each let
-				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
-				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
-				    Month = (QuarterNumber - 1) * 3 + 1
+				    Source = Excel.Workbook(
+				        File.Contents(
+				            ProjectRoot & "\data\raw\ABS\2026-10\WPI.xlsx"
+				        ),
+				        null,
+				        true
+				    ),
+				
+				    TableSheet = Source{[Item = "Table", Kind = "Sheet"]}[Data],
+				
+				    PromotedHeaders = Table.PromoteHeaders(
+				        TableSheet,
+				        [PromoteAllScalars = true]
+				    ),
+				
+				    SelectedColumns = Table.SelectColumns(
+				        PromotedHeaders,
+				        {
+				            "Measure",
+				            "Measure_1",
+				            "Quarterly Index IN",
+				            "Percentage change from previous quarter PCT",
+				            "Percentage change from corresponding quarter of previous year PCT"
+				        }
+				    ),
+				
+				    RenamedHeaders = Table.RenameColumns(
+				        SelectedColumns,
+				        {
+				            {"Measure", "Time Period"},
+				            {"Measure_1", "Unused"},
+				            {"Quarterly Index IN", "Index Value"},
+				            {"Percentage change from previous quarter PCT", "QoQ Change %"},
+				            {"Percentage change from corresponding quarter of previous year PCT", "YoY Change %"}
+				        }
+				    ),
+				
+				    AddedAdjustmentType = Table.AddColumn(
+				        RenamedHeaders,
+				        "Adjustment Type",
+				        each
+				            if [Time Period] <> null and
+				                Text.StartsWith(Text.From([Time Period]), "Adjustment Type:")
+				            then Text.Trim(Text.AfterDelimiter(Text.From([Time Period]), ":"))
+				            else null,
+				        type text
+				    ),
+				
+				    FilledAdjustmentType = Table.FillDown(
+				        AddedAdjustmentType,
+				        {"Adjustment Type"}
+				    ),
+				
+				    AddedSector = Table.AddColumn(
+				        FilledAdjustmentType,
+				        "Sector",
+				        each
+				            if [Time Period] <> null and
+				                Text.StartsWith(Text.From([Time Period]), "Sector:")
+				            then Text.Trim(Text.AfterDelimiter(Text.From([Time Period]), ":"))
+				            else null,
+				        type text
+				    ),
+				
+				    FilledSector = Table.FillDown(
+				        AddedSector,
+				        {"Sector"}
+				    ),
+				
+				    FilteredQuarters = Table.SelectRows(
+				        FilledSector,
+				        each
+				            [Time Period] <> null and
+				            Text.Length(Text.From([Time Period])) = 7 and
+				            Text.Middle(Text.From([Time Period]), 4, 2) = "-Q"
+				    ),
+				
+				    FilteredSeasonallyAdjusted = Table.SelectRows(
+				        FilteredQuarters,
+				        each [Adjustment Type] = "Seasonally Adjusted"
+				    ),
+				
+				    RenamedQuarter = Table.RenameColumns(
+				        FilteredSeasonallyAdjusted,
+				        {{"Time Period", "Quarter"}}
+				    ),
+				
+				    AddedDate = Table.AddColumn(
+				        RenamedQuarter,
+				        "Date",
+				        each
+				            let
+				                Year = Number.FromText(Text.Start([Quarter], 4)),
+				                QuarterNumber = Number.FromText(Text.End([Quarter], 1)),
+				                Month = (QuarterNumber - 1) * 3 + 1
+				            in
+				                #date(Year, Month, 1),
+				        type date
+				    ),
+				
+				    ChangedTypes = Table.TransformColumnTypes(
+				        AddedDate,
+				        {
+				            {"Quarter", type text},
+				            {"Adjustment Type", type text},
+				            {"Sector", type text},
+				            {"Index Value", type number},
+				            {"QoQ Change %", type number},
+				            {"YoY Change %", type number},
+				            {"Date", type date}
+				        }
+				    ),
+				
+				    RemovedUnused = Table.RemoveColumns(
+				        ChangedTypes,
+				        {"Unused"}
+				    ),
+				
+				    ReorderedColumns = Table.ReorderColumns(
+				        RemovedUnused,
+				        {
+				            "Quarter",
+				            "Adjustment Type",
+				            "Sector",
+				            "Index Value",
+				            "QoQ Change %",
+				            "YoY Change %",
+				            "Date"
+				        }
+				    )
 				in
-				    #date(Year, Month, 1)),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom1",{{"Date", type date}, {"Sector", type text}})
-				in
-				    #"Changed Type1"
+				    ReorderedColumns
 
 	annotation PBI_NavigationStepName = Navigation
 

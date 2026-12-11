@@ -1,0 +1,444 @@
+EXCEL WORKBOOK STRUCTURE AUDIT
+Repository folder: C:\Users\L\Documents\PowerBI\AustraliaProject\australian-economic-snapshot
+Scanned folder: C:\Users\L\Documents\PowerBI\AustraliaProject\australian-economic-snapshot\data\raw
+Workbooks found: 9
+Note: this report contains workbook structure and a small cell preview, not full worksheet exports.
+====================================================================================================
+
+WORKBOOK: data\raw\ABS\2026-10\Cashflow.xlsx
+File size: 20,154 bytes
+Worksheets: Data, Notes
+  Sheet: 'Data' | visibility: visible | reported size: A1:G271
+  Rows: 271 | Columns: 7
+  Populated rows: 109 | Non-empty cells: 687
+  Date-like values detected: earliest 1990-01-23 | latest 2026-12-08
+  Examples: B10=2026-12-08T00:00:00; C10=2026-12-08T00:00:00; D10=2026-12-08T00:00:00; E10=2026-12-08T00:00:00; F10=2026-12-08T00:00:00; G10=2026-12-08T00:00:00; A12=1990-01-23T00:00:00; A13=1990-02-15T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: A=A2 RESERVE BANK OF AUSTRALIA – CHANGES IN MONETARY POLICY AND...
+    Row 2: A=Title | B=Change in Cash Rate Target | C=New Cash Rate Target | D=Change in ES Rate | E=New ES Rate | F=Change in Overnight Repo Rate | G=New Overnight Repo Rate
+    Row 3: A=Description | B=Change in Cash Rate Target (in percentage points) | C=The Cash Rate Target As Announced | D=Change in Rate Paid on Exchange Settlement Balances (in perce... | E=The New Rate Paid on Exchange Settlement Balances | F=Change in Pricing Rate on RBA Overnight Standing Facility Rep... | G=The New Pricing Rate on RBA Overnight Standing Facility Repos
+    Row 4: A=Frequency | B=As announced | C=As announced | D=As announced | E=As announced | F=As announced | G=As announced
+    Row 5: A=Type | B=Original | C=Original | D=Original | E=Original | F=Original | G=Original
+    Row 6: A=Units | B=Per cent | C=Per cent | D=Per cent | E=Per cent | F=Per cent | G=Per cent
+    Row 9: A=Source | B=RBA | C=RBA | D=RBA | E=RBA | F=RBA | G=RBA
+    Row 10: A=Publication date | B=2026-12-08T00:00:00 | C=2026-12-08T00:00:00 | D=2026-12-08T00:00:00 | E=2026-12-08T00:00:00 | F=2026-12-08T00:00:00 | G=2026-12-08T00:00:00
+    Row 11: A=Series ID | B=ARBAMPCCCR | C=ARBAMPCNCRT | D=ARBAMPCRPESB | E=ARBAMPNRPESB | F=ARBAMPCORR | G=ARBAMPNORR
+    Row 12: A=1990-01-23T00:00:00 | B=-0.50 to -1.00 | C=17.00 to 17.50
+    Row 13: A=1990-02-15T00:00:00 | B=-0.5 | C=16.50 to 17.00
+    Row 14: A=1990-04-04T00:00:00 | B=-1.00 to -1.50 | C=15.00 to 15.50
+    Row 15: A=1990-08-02T00:00:00 | B=-1 | C=14
+  Sheet: 'Notes' | visibility: visible | reported size: A1:A2
+  Rows: 2 | Columns: 1
+  Populated rows: 2 | Non-empty cells: 2
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: A=A2 RESERVE BANK OF AUSTRALIA – CHANGES IN MONETARY POLICY AND...
+    Row 2: A=Monetary policy changes are expressed in terms of a target fo...
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\CPI.xlsx
+File size: 161,251 bytes
+Worksheets: Table, Overview
+  Sheet: 'Table' | visibility: visible | reported size: A1:DF72
+  Rows: 72 | Columns: 110
+  Preview columns: A:N and DC:DF (middle columns omitted; total columns = 110).
+  Populated rows: 71 | Non-empty cells: 2,306
+  Date-like values detected: earliest 2017-09-01 | latest 2026-07-01
+  Examples: C1=Sep 2017; D1=Oct 2017; E1=Nov 2017; F1=Dec 2017; G1=Jan 2018; H1=Feb 2018; I1=Mar 2018; J1=Apr 2018
+  First 15 rows (non-empty cells only):
+    Row 1: A=Time Period | B=Time Period | C=Sep 2017 | D=Oct 2017 | E=Nov 2017 | F=Dec 2017 | G=Jan 2018 | H=Feb 2018 | I=Mar 2018 | J=Apr 2018 | K=May 2018 | L=Jun 2018 | M=Jul 2018 | N=Aug 2018 | DC=May 2026 | DD=Jun 2026 | DE=Jul 2026
+    Row 2: A=Index
+    Row 3: A=Measure: Index numbers IN
+    Row 4: A=All groups CPI | DC=102.09 | DD=102.03 | DE=103.07
+    Row 5: A=·  Food and non-alcoholic beverages | DC=102.63 | DD=103.06 | DE=103.34
+    Row 6: A=·  Alcohol and tobacco | DC=102.36 | DD=101.85 | DE=103.05
+    Row 7: A=·  Clothing and footwear | DC=102.57 | DD=101.54 | DE=104.15
+    Row 8: A=·  Housing | DC=103.8 | DD=104.27 | DE=104.71
+    Row 9: A=·  ·  Rents | DC=102.33 | DD=102.64 | DE=103
+    Row 10: A=·  ·  New dwelling purchase by owner-occupiers | C=69.2 | D=68.92 | E=69.3 | F=69.72 | G=69.63 | H=69.65 | I=69.81 | J=69.97 | K=70.15 | L=70.52 | M=70.37 | N=70.13 | DC=103.74 | DD=104.13 | DE=104.52
+    Row 11: A=·  ·  Other housing | DC=101.44 | DD=101.67 | DE=101.93
+    Row 12: A=·  ·  Utilities | DC=108.19 | DD=109.23 | DE=110.05
+    Row 13: A=·  Furnishings, household equipment and services | DC=100.3 | DD=99.09 | DE=101.09
+    Row 14: A=·  ·  Furniture and furnishings | DC=99.46 | DD=95.31 | DE=99.47
+    Row 15: A=·  ·  Household textiles | DC=95.36 | DD=92.57 | DE=103.25
+  Sheet: 'Overview' | visibility: visible | reported size: B1:B11
+  Rows: 11 | Columns: 2
+  Populated rows: 7 | Non-empty cells: 7
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: B=Consumer Price Index (CPI)
+    Row 2: B=Dataset: CPI. The Consumer Price Index (CPI) measures changes...
+    Row 5: B=Economy: Price indexes and inflation
+    Row 7: B=Number of unfiltered data points: 344,521
+    Row 8: B=Last updated: August 26, 2026 at 12:00:00 PM
+    Row 10: B=Related files
+    Row 11: B=Methodology
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\CPI_latest.xlsx
+File size: 318,120 bytes
+Worksheets: Index, Data1, Data2, Data3, Enquiries
+  Sheet: 'Index' | visibility: visible | reported size: A2:M673
+  Rows: 673 | Columns: 13
+  Populated rows: 666 | Non-empty cells: 6,615
+  Date-like values detected: earliest 2017-09-01 | latest 2026-10-01
+  Examples: F12=2024-04-01T00:00:00; G12=2026-10-01T00:00:00; F13=2024-04-01T00:00:00; G13=2026-10-01T00:00:00; F14=2017-09-01T00:00:00; G14=2026-10-01T00:00:00; F15=2017-09-01T00:00:00; G15=2026-10-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 3. CPI: Group, Sub-group and Expenditure Class, Weighte...
+    Row 8: D=Enquiries
+    Row 10: A=Data Item Description | D=Series Type | E=Series ID | F=Series Start | G=Series End | H=No. Obs. | I=Unit | J=Data Type | K=Freq. | L=Collection Month
+    Row 12: A=Index Numbers ;  All groups CPI ;  Australia ; | D=Original | E=A130393720C | F=2024-04-01T00:00:00 | G=2026-10-01T00:00:00 | H=31 | I=Index Numbers | J=INDEX | K=Month | L=1
+    Row 13: A=Index Numbers ;  Food and non-alcoholic beverages ;  Australia ; | D=Original | E=A130395477A | F=2024-04-01T00:00:00 | G=2026-10-01T00:00:00 | H=31 | I=Index Numbers | J=INDEX | K=Month | L=1
+    Row 14: A=Index Numbers ;  Bread and cereal products ;  Australia ; | D=Original | E=A130391704T | F=2017-09-01T00:00:00 | G=2026-10-01T00:00:00 | H=110 | I=Index Numbers | J=INDEX | K=Month | L=1
+    Row 15: A=Index Numbers ;  Bread ;  Australia ; | D=Original | E=A130393202C | F=2017-09-01T00:00:00 | G=2026-10-01T00:00:00 | H=110 | I=Index Numbers | J=INDEX | K=Month | L=1
+  Sheet: 'Data1' | visibility: visible | reported size: A1:IQ120
+  Rows: 120 | Columns: 251
+  Preview columns: A:N and IN:IQ (middle columns omitted; total columns = 251).
+  Populated rows: 120 | Non-empty cells: 16,704
+  Date-like values detected: earliest 2017-09-01 | latest 2026-10-01
+  Examples: B7=2024-04-01T00:00:00; C7=2024-04-01T00:00:00; D7=2017-09-01T00:00:00; E7=2017-09-01T00:00:00; F7=2017-09-01T00:00:00; G7=2017-09-01T00:00:00; H7=2017-09-01T00:00:00; I7=2017-09-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Index Numbers ;  All groups CPI ;  Australia ; | C=Index Numbers ;  Food and non-alcoholic beverages ;  Australia ; | D=Index Numbers ;  Bread and cereal products ;  Australia ; | E=Index Numbers ;  Bread ;  Australia ; | F=Index Numbers ;  Cakes and biscuits ;  Australia ; | G=Index Numbers ;  Breakfast cereals ;  Australia ; | H=Index Numbers ;  Other cereal products ;  Australia ; | I=Index Numbers ;  Meat and seafoods ;  Australia ; | J=Index Numbers ;  Beef and veal ;  Australia ; | K=Index Numbers ;  Pork ;  Australia ; | L=Index Numbers ;  Lamb and goat ;  Australia ; | M=Index Numbers ;  Poultry ;  Australia ; | N=Index Numbers ;  Other meats ;  Australia ; | IN=Percentage Change from Corresponding Month of Previous Year ;... | IO=Percentage Change from Corresponding Month of Previous Year ;... | IP=Percentage Change from Corresponding Month of Previous Year ;... | IQ=Percentage Change from Corresponding Month of Previous Year ;...
+    Row 2: A=Unit | B=Index Numbers | C=Index Numbers | D=Index Numbers | E=Index Numbers | F=Index Numbers | G=Index Numbers | H=Index Numbers | I=Index Numbers | J=Index Numbers | K=Index Numbers | L=Index Numbers | M=Index Numbers | N=Index Numbers | IN=Percent | IO=Percent | IP=Percent | IQ=Percent
+    Row 3: A=Series Type | B=Original | C=Original | D=Original | E=Original | F=Original | G=Original | H=Original | I=Original | J=Original | K=Original | L=Original | M=Original | N=Original | IN=Original | IO=Original | IP=Original | IQ=Original
+    Row 4: A=Data Type | B=INDEX | C=INDEX | D=INDEX | E=INDEX | F=INDEX | G=INDEX | H=INDEX | I=INDEX | J=INDEX | K=INDEX | L=INDEX | M=INDEX | N=INDEX | IN=PERCENT | IO=PERCENT | IP=PERCENT | IQ=PERCENT
+    Row 5: A=Frequency | B=Month | C=Month | D=Month | E=Month | F=Month | G=Month | H=Month | I=Month | J=Month | K=Month | L=Month | M=Month | N=Month | IN=Month | IO=Month | IP=Month | IQ=Month
+    Row 6: A=Collection Month | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=1 | J=1 | K=1 | L=1 | M=1 | N=1 | IN=1 | IO=1 | IP=1 | IQ=1
+    Row 7: A=Series Start | B=2024-04-01T00:00:00 | C=2024-04-01T00:00:00 | D=2017-09-01T00:00:00 | E=2017-09-01T00:00:00 | F=2017-09-01T00:00:00 | G=2017-09-01T00:00:00 | H=2017-09-01T00:00:00 | I=2017-09-01T00:00:00 | J=2017-09-01T00:00:00 | K=2017-09-01T00:00:00 | L=2017-09-01T00:00:00 | M=2017-09-01T00:00:00 | N=2017-09-01T00:00:00 | IN=2025-04-01T00:00:00 | IO=2025-04-01T00:00:00 | IP=2025-04-01T00:00:00 | IQ=2018-09-01T00:00:00
+    Row 8: A=Series End | B=2026-10-01T00:00:00 | C=2026-10-01T00:00:00 | D=2026-10-01T00:00:00 | E=2026-10-01T00:00:00 | F=2026-10-01T00:00:00 | G=2026-10-01T00:00:00 | H=2026-10-01T00:00:00 | I=2026-10-01T00:00:00 | J=2026-10-01T00:00:00 | K=2026-10-01T00:00:00 | L=2026-10-01T00:00:00 | M=2026-10-01T00:00:00 | N=2026-10-01T00:00:00 | IN=2026-10-01T00:00:00 | IO=2026-10-01T00:00:00 | IP=2026-10-01T00:00:00 | IQ=2026-10-01T00:00:00
+    Row 9: A=No. Obs | B=31 | C=31 | D=110 | E=110 | F=110 | G=110 | H=110 | I=110 | J=110 | K=110 | L=110 | M=110 | N=110 | IN=19 | IO=19 | IP=19 | IQ=98
+    Row 10: A=Series ID | B=A130393720C | C=A130395477A | D=A130391704T | E=A130393202C | F=A130399324K | G=A130393223R | H=A130398061A | I=A130394364L | J=A130393244A | K=A130395337X | L=A130399373F | M=A130391921L | N=A130391928C | IN=A130395149R | IO=A130397361K | IP=A130392335R | IQ=A130390809V
+    Row 11: A=2017-09-01T00:00:00 | D=73.41 | E=72.18 | F=74.05 | G=72.89 | H=75.98 | I=75.65 | J=69.06 | K=77.81 | L=68.53 | M=81.37 | N=77.63
+    Row 12: A=2017-10-01T00:00:00 | D=73.94 | E=73.09 | F=74.52 | G=71.86 | H=76.78 | I=76 | J=69.41 | K=77.84 | L=69.19 | M=81.65 | N=77.43
+    Row 13: A=2017-11-01T00:00:00 | D=74.32 | E=73.36 | F=74.87 | G=73.61 | H=76.52 | I=76.27 | J=69.22 | K=77.69 | L=69.69 | M=82.25 | N=78.26
+    Row 14: A=2017-12-01T00:00:00 | D=74.96 | E=74.11 | F=74.56 | G=76.47 | H=78.81 | I=75.82 | J=68.88 | K=77.92 | L=68.81 | M=81.67 | N=77.83
+    Row 15: A=2018-01-01T00:00:00 | D=74.81 | E=73.69 | F=75.66 | G=73.46 | H=76.83 | I=76.38 | J=69.73 | K=77.97 | L=69.05 | M=82.45 | N=77.42
+  Sheet: 'Data2' | visibility: visible | reported size: A1:IQ120
+  Rows: 120 | Columns: 251
+  Preview columns: A:N and IN:IQ (middle columns omitted; total columns = 251).
+  Populated rows: 120 | Non-empty cells: 13,705
+  Date-like values detected: earliest 2017-09-01 | latest 2026-10-01
+  Examples: B7=2025-04-01T00:00:00; C7=2025-04-01T00:00:00; D7=2025-04-01T00:00:00; E7=2025-04-01T00:00:00; F7=2025-04-01T00:00:00; G7=2025-04-01T00:00:00; H7=2018-09-01T00:00:00; I7=2018-09-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Percentage Change from Corresponding Month of Previous Year ;... | C=Percentage Change from Corresponding Month of Previous Year ;... | D=Percentage Change from Corresponding Month of Previous Year ;... | E=Percentage Change from Corresponding Month of Previous Year ;... | F=Percentage Change from Corresponding Month of Previous Year ;... | G=Percentage Change from Corresponding Month of Previous Year ;... | H=Percentage Change from Corresponding Month of Previous Year ;... | I=Percentage Change from Corresponding Month of Previous Year ;... | J=Percentage Change from Corresponding Month of Previous Year ;... | K=Percentage Change from Corresponding Month of Previous Year ;... | L=Percentage Change from Corresponding Month of Previous Year ;... | M=Percentage Change from Corresponding Month of Previous Year ;... | N=Percentage Change from Corresponding Month of Previous Year ;... | IN=Contribution to All groups CPI Index Number ;  Communication ... | IO=Contribution to All groups CPI Index Number ;  Communication ... | IP=Contribution to All groups CPI Index Number ;  Postal service... | IQ=Contribution to All groups CPI Index Number ;  Telecommunicat...
+    Row 2: A=Unit | B=Percent | C=Percent | D=Percent | E=Percent | F=Percent | G=Percent | H=Percent | I=Percent | J=Percent | K=Percent | L=Percent | M=Percent | N=Percent | IN=Index Points | IO=Index Points | IP=Index Points | IQ=Index Points
+    Row 3: A=Series Type | B=Original | C=Original | D=Original | E=Original | F=Original | G=Original | H=Original | I=Original | J=Original | K=Original | L=Original | M=Original | N=Original | IN=Original | IO=Original | IP=Original | IQ=Original
+    Row 4: A=Data Type | B=PERCENT | C=PERCENT | D=PERCENT | E=PERCENT | F=PERCENT | G=PERCENT | H=PERCENT | I=PERCENT | J=PERCENT | K=PERCENT | L=PERCENT | M=PERCENT | N=PERCENT | IN=INDEX | IO=INDEX | IP=INDEX | IQ=INDEX
+    Row 5: A=Frequency | B=Month | C=Month | D=Month | E=Month | F=Month | G=Month | H=Month | I=Month | J=Month | K=Month | L=Month | M=Month | N=Month | IN=Month | IO=Month | IP=Month | IQ=Month
+    Row 6: A=Collection Month | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=1 | J=1 | K=1 | L=1 | M=1 | N=1 | IN=1 | IO=1 | IP=1 | IQ=1
+    Row 7: A=Series Start | B=2025-04-01T00:00:00 | C=2025-04-01T00:00:00 | D=2025-04-01T00:00:00 | E=2025-04-01T00:00:00 | F=2025-04-01T00:00:00 | G=2025-04-01T00:00:00 | H=2018-09-01T00:00:00 | I=2018-09-01T00:00:00 | J=2025-04-01T00:00:00 | K=2025-04-01T00:00:00 | L=2025-04-01T00:00:00 | M=2018-09-01T00:00:00 | N=2018-09-01T00:00:00 | IN=2024-12-01T00:00:00 | IO=2024-12-01T00:00:00 | IP=2024-12-01T00:00:00 | IQ=2024-12-01T00:00:00
+    Row 8: A=Series End | B=2026-10-01T00:00:00 | C=2026-10-01T00:00:00 | D=2026-10-01T00:00:00 | E=2026-10-01T00:00:00 | F=2026-10-01T00:00:00 | G=2026-10-01T00:00:00 | H=2026-10-01T00:00:00 | I=2026-10-01T00:00:00 | J=2026-10-01T00:00:00 | K=2026-10-01T00:00:00 | L=2026-10-01T00:00:00 | M=2026-10-01T00:00:00 | N=2026-10-01T00:00:00 | IN=2026-10-01T00:00:00 | IO=2026-10-01T00:00:00 | IP=2026-10-01T00:00:00 | IQ=2026-10-01T00:00:00
+    Row 9: A=No. Obs | B=19 | C=19 | D=19 | E=19 | F=19 | G=19 | H=98 | I=98 | J=19 | K=19 | L=19 | M=98 | N=98 | IN=23 | IO=23 | IP=23 | IQ=23
+    Row 10: A=Series ID | B=A130392055W | C=A130399822A | D=A130398636C | E=A130390025W | F=A130393574T | G=A130398758A | H=A130390053F | I=A130396241X | J=A130392762J | K=A130393945T | L=A130392636V | M=A130399115R | N=A130399101A | IN=A130391294L | IO=A130390482C | IP=A130399551K | IQ=A130398295T
+    Row 11: A=2017-09-01T00:00:00
+    Row 12: A=2017-10-01T00:00:00
+    Row 13: A=2017-11-01T00:00:00
+    Row 14: A=2017-12-01T00:00:00
+    Row 15: A=2018-01-01T00:00:00
+  Sheet: 'Data3' | visibility: visible | reported size: A1:FE120
+  Rows: 120 | Columns: 161
+  Preview columns: A:N and FB:FE (middle columns omitted; total columns = 161).
+  Populated rows: 120 | Non-empty cells: 5,267
+  Date-like values detected: earliest 2017-09-01 | latest 2026-10-01
+  Examples: B7=2024-12-01T00:00:00; C7=2024-12-01T00:00:00; D7=2024-12-01T00:00:00; E7=2024-12-01T00:00:00; F7=2024-12-01T00:00:00; G7=2024-12-01T00:00:00; H7=2024-12-01T00:00:00; I7=2024-12-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Contribution to All groups CPI Index Number ;  Recreation and... | C=Contribution to All groups CPI Index Number ;  Audio, visual ... | D=Contribution to All groups CPI Index Number ;  Audio, visual ... | E=Contribution to All groups CPI Index Number ;  Audio, visual ... | F=Contribution to All groups CPI Index Number ;  Newspapers, bo... | G=Contribution to All groups CPI Index Number ;  Books ;  Austr... | H=Contribution to All groups CPI Index Number ;  Newspapers, ma... | I=Contribution to All groups CPI Index Number ;  Holiday travel... | J=Contribution to All groups CPI Index Number ;  Domestic holid... | K=Contribution to All groups CPI Index Number ;  International ... | L=Contribution to All groups CPI Index Number ;  Other recreati... | M=Contribution to All groups CPI Index Number ;  Equipment for ... | N=Contribution to All groups CPI Index Number ;  Games, toys an... | FB=Change in Contribution to All groups CPI Index Number ;  Insu... | FC=Change in Contribution to All groups CPI Index Number ;  Fina... | FD=Change in Contribution to All groups CPI Index Number ;  Depo... | FE=Change in Contribution to All groups CPI Index Number ;  Othe...
+    Row 2: A=Unit | B=Index Points | C=Index Points | D=Index Points | E=Index Points | F=Index Points | G=Index Points | H=Index Points | I=Index Points | J=Index Points | K=Index Points | L=Index Points | M=Index Points | N=Index Points | FB=Index Points | FC=Index Points | FD=Index Points | FE=Index Points
+    Row 3: A=Series Type | B=Original | C=Original | D=Original | E=Original | F=Original | G=Original | H=Original | I=Original | J=Original | K=Original | L=Original | M=Original | N=Original | FB=Original | FC=Original | FD=Original | FE=Original
+    Row 4: A=Data Type | B=INDEX | C=INDEX | D=INDEX | E=INDEX | F=INDEX | G=INDEX | H=INDEX | I=INDEX | J=INDEX | K=INDEX | L=INDEX | M=INDEX | N=INDEX | FB=DERIVED | FC=DERIVED | FD=DERIVED | FE=DERIVED
+    Row 5: A=Frequency | B=Month | C=Month | D=Month | E=Month | F=Month | G=Month | H=Month | I=Month | J=Month | K=Month | L=Month | M=Month | N=Month | FB=Month | FC=Month | FD=Month | FE=Month
+    Row 6: A=Collection Month | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=1 | J=1 | K=1 | L=1 | M=1 | N=1 | FB=1 | FC=1 | FD=1 | FE=1
+    Row 7: A=Series Start | B=2024-12-01T00:00:00 | C=2024-12-01T00:00:00 | D=2024-12-01T00:00:00 | E=2024-12-01T00:00:00 | F=2024-12-01T00:00:00 | G=2024-12-01T00:00:00 | H=2024-12-01T00:00:00 | I=2024-12-01T00:00:00 | J=2024-12-01T00:00:00 | K=2024-12-01T00:00:00 | L=2024-12-01T00:00:00 | M=2024-12-01T00:00:00 | N=2024-12-01T00:00:00 | FB=2025-01-01T00:00:00 | FC=2025-01-01T00:00:00 | FD=2025-01-01T00:00:00 | FE=2025-01-01T00:00:00
+    Row 8: A=Series End | B=2026-10-01T00:00:00 | C=2026-10-01T00:00:00 | D=2026-10-01T00:00:00 | E=2026-10-01T00:00:00 | F=2026-10-01T00:00:00 | G=2026-10-01T00:00:00 | H=2026-10-01T00:00:00 | I=2026-10-01T00:00:00 | J=2026-10-01T00:00:00 | K=2026-10-01T00:00:00 | L=2026-10-01T00:00:00 | M=2026-10-01T00:00:00 | N=2026-10-01T00:00:00 | FB=2026-10-01T00:00:00 | FC=2026-10-01T00:00:00 | FD=2026-10-01T00:00:00 | FE=2026-10-01T00:00:00
+    Row 9: A=No. Obs | B=23 | C=23 | D=23 | E=23 | F=23 | G=23 | H=23 | I=23 | J=23 | K=23 | L=23 | M=23 | N=23 | FB=22 | FC=22 | FD=22 | FE=22
+    Row 10: A=Series ID | B=A130393835C | C=A130399082F | D=A130397188T | E=A130397868W | F=A130394199V | G=A130394955R | H=A130392883C | I=A130391833L | J=A130392197C | K=A130394801X | L=A130395151A | M=A130397363R | N=A130392337V | FB=A130392639A | FC=A130399118W | FD=A130399104J | FE=A130392478X
+    Row 11: A=2017-09-01T00:00:00
+    Row 12: A=2017-10-01T00:00:00
+    Row 13: A=2017-11-01T00:00:00
+    Row 14: A=2017-12-01T00:00:00
+    Row 15: A=2018-01-01T00:00:00
+  Sheet: 'Enquiries' | visibility: visible | reported size: B1:Z11
+  Rows: 11 | Columns: 26
+  Preview columns: A:N and W:Z (middle columns omitted; total columns = 26).
+  Populated rows: 5 | Non-empty cells: 5
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 3. CPI: Group, Sub-group and Expenditure Class, Weighte...
+    Row 10: B=E N Q U I R I E S
+    Row 11: B=For further information about these and related statistics vi...
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\CPIolder.xlsx
+File size: 56,325 bytes
+Worksheets: Index, Data1, Enquiries
+  Sheet: 'Index' | visibility: visible | reported size: A2:M31
+  Rows: 31 | Columns: 13
+  Populated rows: 24 | Non-empty cells: 195
+  Date-like values detected: earliest 1948-09-01 | latest 2026-06-01
+  Examples: F12=1948-09-01T00:00:00; G12=2026-06-01T00:00:00; F13=1948-09-01T00:00:00; G13=2026-06-01T00:00:00; F14=1948-09-01T00:00:00; G14=2026-06-01T00:00:00; F15=1948-09-01T00:00:00; G15=2026-06-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 17. CPI: Quarterly All Groups, Index numbers and Percen...
+    Row 8: D=Enquiries
+    Row 10: A=Data Item Description | D=Series Type | E=Series ID | F=Series Start | G=Series End | H=No. Obs. | I=Unit | J=Data Type | K=Freq. | L=Collection Month
+    Row 12: A=Index Numbers ;  All groups CPI ;  Sydney ; | D=Original | E=A2325806K | F=1948-09-01T00:00:00 | G=2026-06-01T00:00:00 | H=312 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 13: A=Index Numbers ;  All groups CPI ;  Melbourne ; | D=Original | E=A2325811C | F=1948-09-01T00:00:00 | G=2026-06-01T00:00:00 | H=312 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 14: A=Index Numbers ;  All groups CPI ;  Brisbane ; | D=Original | E=A2325816R | F=1948-09-01T00:00:00 | G=2026-06-01T00:00:00 | H=312 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 15: A=Index Numbers ;  All groups CPI ;  Adelaide ; | D=Original | E=A2325821J | F=1948-09-01T00:00:00 | G=2026-06-01T00:00:00 | H=312 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+  Sheet: 'Data1' | visibility: visible | reported size: A1:C313
+  Rows: 313 | Columns: 3
+  Populated rows: 313 | Non-empty cells: 937
+  Date-like values detected: earliest 1948-09-01 | latest 2026-06-01
+  Examples: A2=1948-09-01T00:00:00; A3=1948-12-01T00:00:00; A4=1949-03-01T00:00:00; A5=1949-06-01T00:00:00; A6=1949-09-01T00:00:00; A7=1949-12-01T00:00:00; A8=1950-03-01T00:00:00; A9=1950-06-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Index Numbers ;  All groups CPI ;  Australia ; | C=Percentage Change from Previous Period ;  All groups CPI ;  A...
+    Row 2: A=1948-09-01T00:00:00 | B=2.59
+    Row 3: A=1948-12-01T00:00:00 | B=2.63 | C=1.5
+    Row 4: A=1949-03-01T00:00:00 | B=2.71 | C=3
+    Row 5: A=1949-06-01T00:00:00 | B=2.74 | C=1.1
+    Row 6: A=1949-09-01T00:00:00 | B=2.82 | C=2.9
+    Row 7: A=1949-12-01T00:00:00 | B=2.86 | C=1.4
+    Row 8: A=1950-03-01T00:00:00 | B=2.9 | C=1.4
+    Row 9: A=1950-06-01T00:00:00 | B=3.02 | C=4.1
+    Row 10: A=1950-09-01T00:00:00 | B=3.05 | C=1
+    Row 11: A=1950-12-01T00:00:00 | B=3.17 | C=3.9
+    Row 12: A=1951-03-01T00:00:00 | B=3.32 | C=4.7
+    Row 13: A=1951-06-01T00:00:00 | B=3.52 | C=6
+    Row 14: A=1951-09-01T00:00:00 | B=3.71 | C=5.4
+    Row 15: A=1951-12-01T00:00:00 | B=3.98 | C=7.3
+  Sheet: 'Enquiries' | visibility: visible | reported size: B1:Z11
+  Rows: 11 | Columns: 26
+  Preview columns: A:N and W:Z (middle columns omitted; total columns = 26).
+  Populated rows: 5 | Non-empty cells: 5
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 17. CPI: Quarterly All Groups, Index numbers and Percen...
+    Row 10: B=E N Q U I R I E S
+    Row 11: B=For further information about these and related statistics vi...
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\CPIolder_latest.xlsx
+File size: 80,463 bytes
+Worksheets: Index, Data1, Enquiries
+  Sheet: 'Index' | visibility: visible | reported size: A2:M31
+  Rows: 31 | Columns: 13
+  Populated rows: 24 | Non-empty cells: 195
+  Date-like values detected: earliest 1948-09-01 | latest 2026-09-01
+  Examples: F12=1948-09-01T00:00:00; G12=2026-09-01T00:00:00; F13=1948-09-01T00:00:00; G13=2026-09-01T00:00:00; F14=1948-09-01T00:00:00; G14=2026-09-01T00:00:00; F15=1948-09-01T00:00:00; G15=2026-09-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 17. CPI: Quarterly All Groups, Index numbers and Percen...
+    Row 8: D=Enquiries
+    Row 10: A=Data Item Description | D=Series Type | E=Series ID | F=Series Start | G=Series End | H=No. Obs. | I=Unit | J=Data Type | K=Freq. | L=Collection Month
+    Row 12: A=Index Numbers ;  All groups CPI ;  Sydney ; | D=Original | E=A2325806K | F=1948-09-01T00:00:00 | G=2026-09-01T00:00:00 | H=313 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 13: A=Index Numbers ;  All groups CPI ;  Melbourne ; | D=Original | E=A2325811C | F=1948-09-01T00:00:00 | G=2026-09-01T00:00:00 | H=313 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 14: A=Index Numbers ;  All groups CPI ;  Brisbane ; | D=Original | E=A2325816R | F=1948-09-01T00:00:00 | G=2026-09-01T00:00:00 | H=313 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+    Row 15: A=Index Numbers ;  All groups CPI ;  Adelaide ; | D=Original | E=A2325821J | F=1948-09-01T00:00:00 | G=2026-09-01T00:00:00 | H=313 | I=Index Numbers | J=INDEX | K=Quarter | L=3
+  Sheet: 'Data1' | visibility: visible | reported size: A1:S323
+  Rows: 323 | Columns: 19
+  Preview columns: A:N and P:S (middle columns omitted; total columns = 19).
+  Populated rows: 323 | Non-empty cells: 5,871
+  Date-like values detected: earliest 1948-09-01 | latest 2026-09-01
+  Examples: B7=1948-09-01T00:00:00; C7=1948-09-01T00:00:00; D7=1948-09-01T00:00:00; E7=1948-09-01T00:00:00; F7=1948-09-01T00:00:00; G7=1948-09-01T00:00:00; H7=1980-09-01T00:00:00; I7=1948-09-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Index Numbers ;  All groups CPI ;  Sydney ; | C=Index Numbers ;  All groups CPI ;  Melbourne ; | D=Index Numbers ;  All groups CPI ;  Brisbane ; | E=Index Numbers ;  All groups CPI ;  Adelaide ; | F=Index Numbers ;  All groups CPI ;  Perth ; | G=Index Numbers ;  All groups CPI ;  Hobart ; | H=Index Numbers ;  All groups CPI ;  Darwin ; | I=Index Numbers ;  All groups CPI ;  Canberra ; | J=Index Numbers ;  All groups CPI ;  Australia ; | K=Percentage Change from Previous Period ;  All groups CPI ;  S... | L=Percentage Change from Previous Period ;  All groups CPI ;  M... | M=Percentage Change from Previous Period ;  All groups CPI ;  B... | N=Percentage Change from Previous Period ;  All groups CPI ;  A... | P=Percentage Change from Previous Period ;  All groups CPI ;  H... | Q=Percentage Change from Previous Period ;  All groups CPI ;  D... | R=Percentage Change from Previous Period ;  All groups CPI ;  C... | S=Percentage Change from Previous Period ;  All groups CPI ;  A...
+    Row 2: A=Unit | B=Index Numbers | C=Index Numbers | D=Index Numbers | E=Index Numbers | F=Index Numbers | G=Index Numbers | H=Index Numbers | I=Index Numbers | J=Index Numbers | K=Percent | L=Percent | M=Percent | N=Percent | P=Percent | Q=Percent | R=Percent | S=Percent
+    Row 3: A=Series Type | B=Original | C=Original | D=Original | E=Original | F=Original | G=Original | H=Original | I=Original | J=Original | K=Original | L=Original | M=Original | N=Original | P=Original | Q=Original | R=Original | S=Original
+    Row 4: A=Data Type | B=INDEX | C=INDEX | D=INDEX | E=INDEX | F=INDEX | G=INDEX | H=INDEX | I=INDEX | J=INDEX | K=PERCENT | L=PERCENT | M=PERCENT | N=PERCENT | P=PERCENT | Q=PERCENT | R=PERCENT | S=PERCENT
+    Row 5: A=Frequency | B=Quarter | C=Quarter | D=Quarter | E=Quarter | F=Quarter | G=Quarter | H=Quarter | I=Quarter | J=Quarter | K=Quarter | L=Quarter | M=Quarter | N=Quarter | P=Quarter | Q=Quarter | R=Quarter | S=Quarter
+    Row 6: A=Collection Month | B=3 | C=3 | D=3 | E=3 | F=3 | G=3 | H=3 | I=3 | J=3 | K=3 | L=3 | M=3 | N=3 | P=3 | Q=3 | R=3 | S=3
+    Row 7: A=Series Start | B=1948-09-01T00:00:00 | C=1948-09-01T00:00:00 | D=1948-09-01T00:00:00 | E=1948-09-01T00:00:00 | F=1948-09-01T00:00:00 | G=1948-09-01T00:00:00 | H=1980-09-01T00:00:00 | I=1948-09-01T00:00:00 | J=1948-09-01T00:00:00 | K=1948-12-01T00:00:00 | L=1948-12-01T00:00:00 | M=1948-12-01T00:00:00 | N=1948-12-01T00:00:00 | P=1948-12-01T00:00:00 | Q=1980-12-01T00:00:00 | R=1948-12-01T00:00:00 | S=1948-12-01T00:00:00
+    Row 8: A=Series End | B=2026-09-01T00:00:00 | C=2026-09-01T00:00:00 | D=2026-09-01T00:00:00 | E=2026-09-01T00:00:00 | F=2026-09-01T00:00:00 | G=2026-09-01T00:00:00 | H=2026-09-01T00:00:00 | I=2026-09-01T00:00:00 | J=2026-09-01T00:00:00 | K=2026-09-01T00:00:00 | L=2026-09-01T00:00:00 | M=2026-09-01T00:00:00 | N=2026-09-01T00:00:00 | P=2026-09-01T00:00:00 | Q=2026-09-01T00:00:00 | R=2026-09-01T00:00:00 | S=2026-09-01T00:00:00
+    Row 9: A=No. Obs | B=313 | C=313 | D=313 | E=313 | F=313 | G=313 | H=185 | I=313 | J=313 | K=312 | L=312 | M=312 | N=312 | P=312 | Q=184 | R=312 | S=312
+    Row 10: A=Series ID | B=A2325806K | C=A2325811C | D=A2325816R | E=A2325821J | F=A2325826V | G=A2325831L | H=A2325836X | I=A2325841T | J=A2325846C | K=A2325810A | L=A2325815L | M=A2325820F | N=A2325825T | P=A2325835W | Q=A2325840R | R=A2325845A | S=A2325850V
+    Row 11: A=1948-09-01T00:00:00 | B=2.56 | C=2.64 | D=2.51 | E=2.64 | F=2.6 | G=2.66 | I=2.79 | J=2.59
+    Row 12: A=1948-12-01T00:00:00 | B=2.6 | C=2.68 | D=2.54 | E=2.68 | F=2.64 | G=2.7 | I=2.87 | J=2.63 | K=1.6 | L=1.5 | M=1.2 | N=1.5 | P=1.5 | R=2.9 | S=1.5
+    Row 13: A=1949-03-01T00:00:00 | B=2.68 | C=2.72 | D=2.58 | E=2.75 | F=2.72 | G=2.78 | I=2.91 | J=2.71 | K=3.1 | L=1.5 | M=1.6 | N=2.6 | P=3 | R=1.4 | S=3
+    Row 14: A=1949-06-01T00:00:00 | B=2.71 | C=2.8 | D=2.65 | E=2.79 | F=2.8 | G=2.86 | I=2.98 | J=2.74 | K=1.1 | L=2.9 | M=2.7 | N=1.5 | P=2.9 | R=2.4 | S=1.1
+    Row 15: A=1949-09-01T00:00:00 | B=2.79 | C=2.84 | D=2.73 | E=2.83 | F=2.87 | G=2.86 | I=3.02 | J=2.82 | K=3 | L=1.4 | M=3 | N=1.4 | P=0 | R=1.3 | S=2.9
+  Sheet: 'Enquiries' | visibility: visible | reported size: B1:Z11
+  Rows: 11 | Columns: 26
+  Preview columns: A:N and W:Z (middle columns omitted; total columns = 26).
+  Populated rows: 5 | Non-empty cells: 5
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6401.0 Consumer Price Index, Australia
+    Row 6: B=TABLE 17. CPI: Quarterly All Groups, Index numbers and Percen...
+    Row 10: B=E N Q U I R I E S
+    Row 11: B=For further information about these and related statistics vi...
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\Dwellings.xlsx
+File size: 75,871 bytes
+Worksheets: Table, Overview
+  Sheet: 'Table' | visibility: visible | reported size: A1:L224
+  Rows: 224 | Columns: 12
+  Populated rows: 223 | Non-empty cells: 2,169
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: A=Region | B=Region | C=Australia | D=·  New South Wales | E=·  Victoria | F=·  Queensland | G=·  South Australia | H=·  Western Australia | I=·  Tasmania | J=·  Northern Territory | K=·  Australian Capital Territory
+    Row 2: A=Time Period
+    Row 3: A=Measure: Value of dwelling stock: Owned by all sectors 6,AUD
+    Row 4: A=2016-Q1 | C=5919674.3 | D=2346108.7 | E=1556026.9 | F=915598.5 | G=322220.3 | H=565776.5 | I=77128.4 | J=40213.7 | K=96601.4
+    Row 5: A=2016-Q2 | C=6055430.4 | D=2428389.6 | E=1590352.3 | F=936745.7 | G=321739.8 | H=558710.3 | I=80115.2 | J=39764.6 | K=99612.9
+    Row 6: A=2016-Q3 | C=6178718.9 | D=2507849 | E=1630319.9 | F=944955.3 | G=323063.3 | H=552496.2 | I=81307.2 | J=38585.8 | K=100142.2
+    Row 7: A=2016-Q4 | C=6441224.4 | D=2627484.9 | E=1711000.8 | F=970800 | G=330978.4 | H=572713.6 | I=84373.4 | J=38007.4 | K=105866
+    Row 8: A=2017-Q1 | C=6601671.7 | D=2721769.7 | E=1774098.3 | F=978251.6 | G=336102.6 | H=560850.9 | I=85858.1 | J=37979.6 | K=106760.9
+    Row 9: A=2017-Q2 | C=6771343.5 | D=2798625.2 | E=1856490.1 | F=988773.9 | G=335643.4 | H=558263.5 | I=87275.6 | J=37963.2 | K=108308.5
+    Row 10: A=2017-Q3 | C=6779347.8 | D=2782951.9 | E=1852064.6 | F=1005392.2 | G=340265.8 | H=561439.3 | I=90686.1 | J=37931 | K=108616.9
+    Row 11: A=2017-Q4 | C=6946229.3 | D=2822996.3 | E=1938459.4 | F=1020872.9 | G=346940.6 | H=573443.3 | I=93260.1 | J=37077.5 | K=113179.3
+    Row 12: A=2018-Q1 | C=6957246.1 | D=2814244.2 | E=1937786.8 | F=1031092.3 | G=349872.7 | H=575091.8 | I=96875.2 | J=37818.6 | K=114464.6
+    Row 13: A=2018-Q2 | C=6920978.3 | D=2784582 | E=1934114.9 | F=1040827.8 | G=348291.8 | H=562114.1 | I=97816.1 | J=37248.9 | K=115982.7
+    Row 14: A=2018-Q3 | C=6860065.3 | D=2744459.4 | E=1891614.2 | F=1056311.9 | G=351126.1 | H=565413.5 | I=100287.2 | J=35281.8 | K=115571.3
+    Row 15: A=2018-Q4 | C=6788971.4 | D=2686297.1 | E=1878430 | F=1049734.1 | G=358597.8 | H=559319.6 | I=101881.7 | J=37943.2 | K=116767.9
+  Sheet: 'Overview' | visibility: visible | reported size: B1:B12
+  Rows: 12 | Columns: 2
+  Populated rows: 8 | Non-empty cells: 8
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: B=Residential Dwellings: Values, Mean Price and Number by State...
+    Row 2: B=Dataset: RES_DWELL_ST. Price indexes for established houses a...
+    Row 4: B=undefined: undefined
+    Row 6: B=Economy: Price indexes and inflation
+    Row 8: B=Number of unfiltered data points: 2,745
+    Row 9: B=Last updated: December 01, 2026 at 12:00:00 PM
+    Row 11: B=Related files
+    Row 12: B=Methodology
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\Labour force .xlsx
+File size: 774,862 bytes
+Worksheets: Index, Data1, Enquiries
+  Sheet: 'Index' | visibility: visible | reported size: A2:M127
+  Rows: 127 | Columns: 13
+  Populated rows: 120 | Non-empty cells: 1,155
+  Date-like values detected: earliest 1978-02-01 | latest 2026-10-01
+  Examples: F12=1978-02-01T00:00:00; G12=2026-10-01T00:00:00; F13=1978-02-01T00:00:00; G13=2026-10-01T00:00:00; F14=1978-02-01T00:00:00; G14=2026-10-01T00:00:00; F15=1978-02-01T00:00:00; G15=2026-10-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6202.0 Labour Force, Australia
+    Row 6: B=Table 001. Labour force status by Sex, Australia - Trend, Sea...
+    Row 8: D=Enquiries
+    Row 10: A=Data Item Description | D=Series Type | E=Series ID | F=Series Start | G=Series End | H=No. Obs. | I=Unit | J=Data Type | K=Freq. | L=Collection Month
+    Row 12: A=Employed total ;  Persons ; | D=Trend | E=A84423127L | F=1978-02-01T00:00:00 | G=2026-10-01T00:00:00 | H=585 | I=000 | J=STOCK | K=Month | L=1
+    Row 13: A=Employed total ;  Persons ; | D=Seasonally Adjusted | E=A84423043C | F=1978-02-01T00:00:00 | G=2026-10-01T00:00:00 | H=585 | I=000 | J=STOCK | K=Month | L=1
+    Row 14: A=Employed total ;  Persons ; | D=Original | E=A84423085A | F=1978-02-01T00:00:00 | G=2026-10-01T00:00:00 | H=585 | I=000 | J=STOCK | K=Month | L=1
+    Row 15: A=Employed total ;  > Males ; | D=Trend | E=A84423113X | F=1978-02-01T00:00:00 | G=2026-10-01T00:00:00 | H=585 | I=000 | J=STOCK | K=Month | L=1
+  Sheet: 'Data1' | visibility: visible | reported size: A1:DK595
+  Rows: 595 | Columns: 115
+  Preview columns: A:N and DH:DK (middle columns omitted; total columns = 115).
+  Populated rows: 595 | Non-empty cells: 68,424
+  Date-like values detected: earliest 1978-02-01 | latest 2026-10-01
+  Examples: B7=1978-02-01T00:00:00; C7=1978-02-01T00:00:00; D7=1978-02-01T00:00:00; E7=1978-02-01T00:00:00; F7=1978-02-01T00:00:00; G7=1978-02-01T00:00:00; H7=1978-02-01T00:00:00; I7=1978-02-01T00:00:00
+  First 15 rows (non-empty cells only):
+    Row 1: B=Employed total ;  Persons ; | C=Employed total ;  Persons ; | D=Employed total ;  Persons ; | E=Employed total ;  > Males ; | F=Employed total ;  > Males ; | G=Employed total ;  > Males ; | H=Employed total ;  > Females ; | I=Employed total ;  > Females ; | J=Employed total ;  > Females ; | K=> Employed full-time ;  Persons ; | L=> Employed full-time ;  Persons ; | M=> Employed full-time ;  Persons ; | N=> Employed full-time ;  > Males ; | DH=Not in the labour force (NILF) ;  > Females ; | DI=Civilian population aged 15 years and over ;  Persons ; | DJ=Civilian population aged 15 years and over ;  > Males ; | DK=Civilian population aged 15 years and over ;  > Females ;
+    Row 2: A=Unit | B=000 | C=000 | D=000 | E=000 | F=000 | G=000 | H=000 | I=000 | J=000 | K=000 | L=000 | M=000 | N=000 | DH=000 | DI=000 | DJ=000 | DK=000
+    Row 3: A=Series Type | B=Trend | C=Seasonally Adjusted | D=Original | E=Trend | F=Seasonally Adjusted | G=Original | H=Trend | I=Seasonally Adjusted | J=Original | K=Trend | L=Seasonally Adjusted | M=Original | N=Trend | DH=Original | DI=Original | DJ=Original | DK=Original
+    Row 4: A=Data Type | B=STOCK | C=STOCK | D=STOCK | E=STOCK | F=STOCK | G=STOCK | H=STOCK | I=STOCK | J=STOCK | K=STOCK | L=STOCK | M=STOCK | N=STOCK | DH=STOCK | DI=STOCK | DJ=STOCK | DK=STOCK
+    Row 5: A=Frequency | B=Month | C=Month | D=Month | E=Month | F=Month | G=Month | H=Month | I=Month | J=Month | K=Month | L=Month | M=Month | N=Month | DH=Month | DI=Month | DJ=Month | DK=Month
+    Row 6: A=Collection Month | B=1 | C=1 | D=1 | E=1 | F=1 | G=1 | H=1 | I=1 | J=1 | K=1 | L=1 | M=1 | N=1 | DH=1 | DI=1 | DJ=1 | DK=1
+    Row 7: A=Series Start | B=1978-02-01T00:00:00 | C=1978-02-01T00:00:00 | D=1978-02-01T00:00:00 | E=1978-02-01T00:00:00 | F=1978-02-01T00:00:00 | G=1978-02-01T00:00:00 | H=1978-02-01T00:00:00 | I=1978-02-01T00:00:00 | J=1978-02-01T00:00:00 | K=1978-02-01T00:00:00 | L=1978-02-01T00:00:00 | M=1978-02-01T00:00:00 | N=1978-02-01T00:00:00 | DH=1978-02-01T00:00:00 | DI=1978-02-01T00:00:00 | DJ=1978-02-01T00:00:00 | DK=1978-02-01T00:00:00
+    Row 8: A=Series End | B=2026-10-01T00:00:00 | C=2026-10-01T00:00:00 | D=2026-10-01T00:00:00 | E=2026-10-01T00:00:00 | F=2026-10-01T00:00:00 | G=2026-10-01T00:00:00 | H=2026-10-01T00:00:00 | I=2026-10-01T00:00:00 | J=2026-10-01T00:00:00 | K=2026-10-01T00:00:00 | L=2026-10-01T00:00:00 | M=2026-10-01T00:00:00 | N=2026-10-01T00:00:00 | DH=2026-10-01T00:00:00 | DI=2026-10-01T00:00:00 | DJ=2026-10-01T00:00:00 | DK=2026-10-01T00:00:00
+    Row 9: A=No. Obs | B=585 | C=585 | D=585 | E=585 | F=585 | G=585 | H=585 | I=585 | J=585 | K=585 | L=585 | M=585 | N=585 | DH=585 | DI=585 | DJ=585 | DK=585
+    Row 10: A=Series ID | B=A84423127L | C=A84423043C | D=A84423085A | E=A84423113X | F=A84423029J | G=A84423071L | H=A84423141J | I=A84423057T | J=A84423099R | K=A84423125J | L=A84423041X | M=A84423083W | N=A84423111V | DH=A84423104W | DI=A84423091W | DJ=A84423077A | DK=A84423105X
+    Row 11: A=1978-02-01T00:00:00 | B=6007.7238533 | C=5997.2266517 | D=5985.6597158 | E=3889.1424479 | F=3880.8975221 | G=3887.3879822 | H=2118.5814055 | I=2116.3291296 | J=2098.2717336 | K=5102.9540273 | L=5079.1522731 | M=5099.920902 | N=3698.5084887 | DH=2991.0618743 | DI=10489.3299655 | DJ=5173.6019642 | DK=5315.7280013
+    Row 12: A=1978-03-01T00:00:00 | B=6014.6946617 | C=6002.6829582 | D=6040.560795 | E=3887.2621361 | F=3884.4122077 | G=3900.648274 | H=2127.4325256 | I=2118.2707505 | J=2139.912522 | K=5104.790615 | L=5094.9061585 | M=5118.051614 | N=3694.4699026 | DH=2980.841254 | DI=10508.64091 | DJ=5182.8469 | DK=5325.794013
+    Row 13: A=1978-04-01T00:00:00 | B=6021.1516784 | C=6030.3079466 | D=6054.2138586 | E=3885.2178486 | F=3888.3629057 | G=3899.119729 | H=2135.9338298 | I=2141.9450409 | J=2155.0941296 | K=5106.4884676 | L=5119.1159625 | M=5128.3115214 | N=3690.4310005 | DH=2984.6139614 | DI=10518.666207 | DJ=5187.4940001 | DK=5331.1722069
+    Row 14: A=1978-05-01T00:00:00 | B=6026.8711681 | C=6033.0507296 | D=6038.2647505 | E=3882.8084178 | F=3885.6137053 | G=3888.6004915 | H=2144.0627503 | I=2147.4370244 | J=2149.664259 | K=5106.9368585 | L=5118.7596056 | M=5117.4811954 | N=3685.7265486 | DH=3000.0499588 | DI=10530.6706989 | DJ=5193.2080849 | DK=5337.462614
+    Row 15: A=1978-06-01T00:00:00 | B=6030.9560712 | C=6033.4600568 | D=6031.3422994 | E=3879.650587 | F=3882.6139535 | G=3883.5501257 | H=2151.3054842 | I=2150.8461034 | J=2147.7921737 | K=5105.9561903 | L=5103.8136322 | M=5092.5752651 | N=3680.27936 | DH=3020.7410305 | DI=10543.3740212 | DJ=5198.0890509 | DK=5345.2849703
+  Sheet: 'Enquiries' | visibility: visible | reported size: B1:Z11
+  Rows: 11 | Columns: 26
+  Preview columns: A:N and W:Z (middle columns omitted; total columns = 26).
+  Populated rows: 5 | Non-empty cells: 5
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 2: B=Time Series Workbook
+    Row 5: B=6202.0 Labour Force, Australia
+    Row 6: B=Table 001. Labour force status by Sex, Australia - Trend, Sea...
+    Row 10: B=E N Q U I R I E S
+    Row 11: B=For further information about these and related statistics vi...
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\Population.xlsx
+File size: 13,519 bytes
+Worksheets: Table, Overview
+  Sheet: 'Table' | visibility: visible | reported size: A1:C42
+  Rows: 42 | Columns: 3
+  Populated rows: 42 | Non-empty cells: 83
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: A=Time Period
+    Row 2: A=2016-Q1 | C=24103.4
+    Row 3: A=2016-Q2 | C=24190.9
+    Row 4: A=2016-Q3 | C=24297.5
+    Row 5: A=2016-Q4 | C=24385.1
+    Row 6: A=2017-Q1 | C=24511.4
+    Row 7: A=2017-Q2 | C=24592.6
+    Row 8: A=2017-Q3 | C=24690.1
+    Row 9: A=2017-Q4 | C=24759
+    Row 10: A=2018-Q1 | C=24881.8
+    Row 11: A=2018-Q2 | C=24963.3
+    Row 12: A=2018-Q3 | C=25067.4
+    Row 13: A=2018-Q4 | C=25146.1
+    Row 14: A=2019-Q1 | C=25264.9
+    Row 15: A=2019-Q2 | C=25334.8
+  Sheet: 'Overview' | visibility: visible | reported size: B1:B11
+  Rows: 11 | Columns: 2
+  Populated rows: 7 | Non-empty cells: 7
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: B=Population and components of change - national, states and te...
+    Row 2: B=Dataset: ERP_COMP_Q. Quarterly population and components esti...
+    Row 5: B=People: Population > Estimated Resident Population
+    Row 7: B=Number of unfiltered data points: 20,879
+    Row 8: B=Last updated: September 17, 2026 at 12:00:00 PM
+    Row 10: B=Related files
+    Row 11: B=Methodology
+----------------------------------------------------------------------------------------------------
+
+WORKBOOK: data\raw\ABS\2026-10\WPI.xlsx
+File size: 56,861 bytes
+Worksheets: Table, Overview
+  Sheet: 'Table' | visibility: visible | reported size: A1:F409
+  Rows: 409 | Columns: 6
+  Populated rows: 408 | Non-empty cells: 1,574
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: A=Measure | B=Measure | C=Quarterly Index IN | D=Percentage change from previous quarter PCT | E=Percentage change from corresponding quarter of previous year...
+    Row 2: A=Time Period
+    Row 3: A=Adjustment Type: Original
+    Row 4: A=Sector: Private and Public
+    Row 5: A=2016-Q1 | C=123.2 | D=0.4 | E=2.1
+    Row 6: A=2016-Q2 | C=123.7 | D=0.4 | E=2.1
+    Row 7: A=2016-Q3 | C=124.6 | D=0.7 | E=2
+    Row 8: A=2016-Q4 | C=125.1 | D=0.4 | E=2
+    Row 9: A=2017-Q1 | C=125.6 | D=0.4 | E=1.9
+    Row 10: A=2017-Q2 | C=126.1 | D=0.4 | E=1.9
+    Row 11: A=2017-Q3 | C=127.1 | D=0.8 | E=2
+    Row 12: A=2017-Q4 | C=127.7 | D=0.5 | E=2.1
+    Row 13: A=2018-Q1 | C=128.2 | D=0.4 | E=2.1
+    Row 14: A=2018-Q2 | C=128.7 | D=0.4 | E=2.1
+    Row 15: A=2018-Q3 | C=130 | D=1 | E=2.3
+  Sheet: 'Overview' | visibility: visible | reported size: B1:B12
+  Rows: 12 | Columns: 2
+  Populated rows: 8 | Non-empty cells: 8
+  Date-like values: none confidently recognised (check the preview if dates are stored as text or numeric codes).
+  First 15 rows (non-empty cells only):
+    Row 1: B=Wage Price Index
+    Row 2: B=Dataset: WPI. The WPI measures changes in the price of labour...
+    Row 4: B=undefined: undefined
+    Row 6: B=Economy: Price indexes and inflation
+    Row 8: B=Number of unfiltered data points: 46,332
+    Row 9: B=Last updated: November 18, 2026 at 12:00:00 PM
+    Row 11: B=Related files
+    Row 12: B=Methodology
+----------------------------------------------------------------------------------------------------

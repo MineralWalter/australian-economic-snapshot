@@ -1,11 +1,3 @@
-relationship b98b7941-66de-3f79-6602-3700300598b0
-	fromColumn: 'Labour Force'.Date
-	toColumn: DimDate.Date
-
-relationship 037cadcb-dfb2-e00f-8009-369a6b53e502
-	fromColumn: CPI.Date
-	toColumn: DimDate.Date
-
 relationship 54b3a08a-4b9f-9bd3-4e78-6680add2c058
 	fromColumn: Dwellings.Date
 	toColumn: DimDate.Date
@@ -24,5 +16,13 @@ relationship e74aa1eb-4d26-0353-0ac7-5aa4859f5e60
 
 relationship 9dab557e-1c73-6fc8-3614-400c6108625e
 	fromColumn: CPI_from2016.Date
+	toColumn: DimDate.Date
+
+relationship 7160e3bb-5d5d-e720-cd26-ab426a966fd0
+	fromColumn: 'Labour Force'.Date
+	toColumn: DimDate.Date
+
+relationship a207e85b-80a5-5118-185d-175d420e8b9f
+	fromColumn: CPI.Date
 	toColumn: DimDate.Date
 

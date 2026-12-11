@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bfb0a8336a981d01ba26",
   "position": {
     "x": 960,
@@ -197,6 +197,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "e3570e0d197202253e4b",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimDate"
+              }
+            },
+            "Property": "Date"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b26d1ce50de8a7f80e1d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Labour Force"
+              }
+            },
+            "Property": "Employment (M)"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

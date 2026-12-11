@@ -141,17 +141,6 @@ table CPI
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	column Date
-		dataType: dateTime
-		formatString: Long Date
-		lineageTag: 8a0f40b2-fcd6-4524-88da-5587a990a558
-		summarizeBy: none
-		sourceColumn: Date
-
-		annotation SummarizationSetBy = Automatic
-
-		annotation UnderlyingDateTimeDataType = Date
-
 	column Value
 		dataType: double
 		lineageTag: b71d9a7f-ade9-4b97-a806-1503fc3bcd9e
@@ -171,14 +160,6 @@ table CPI
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'CPI Category'
-		dataType: string
-		lineageTag: bff4f954-7330-46c3-9f65-ceda477b2d42
-		summarizeBy: none
-		sourceColumn: CPI Category
-
-		annotation SummarizationSetBy = Automatic
-
 	column Measure
 		dataType: string
 		lineageTag: acb764be-8bc2-4177-82dc-f42eba3b815f
@@ -187,9 +168,28 @@ table CPI
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'CPI Category'
+		dataType: string
+		lineageTag: dc6eebac-4df8-4a2d-9a6a-84459ba1e65b
+		summarizeBy: none
+		sourceColumn: CPI Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cddc0c3e-e637-4cbf-84d8-b8460725fd6c
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column 'Parent Category'
 		dataType: string
-		lineageTag: 13fc4a36-6b2a-4871-9584-75368fb33650
+		lineageTag: 258e2baf-99d7-4462-873b-d0d0b4c8bd94
 		summarizeBy: none
 		sourceColumn: Parent Category
 
@@ -199,34 +199,235 @@ table CPI
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\CPI.xlsx"), null, true),
-				    Table_Sheet = Source{[Item="Table",Kind="Sheet"]}[Data],
-				    #"Changed Type" = Table.TransformColumnTypes(Table_Sheet,{{"Column1", type text}, {"Column2", type text}, {"Column3", type any}, {"Column4", type any}, {"Column5", type any}, {"Column6", type any}, {"Column7", type any}, {"Column8", type any}, {"Column9", type any}, {"Column10", type any}, {"Column11", type any}, {"Column12", type any}, {"Column13", type any}, {"Column14", type any}, {"Column15", type any}, {"Column16", type any}, {"Column17", type any}, {"Column18", type any}, {"Column19", type any}, {"Column20", type any}, {"Column21", type any}, {"Column22", type any}, {"Column23", type any}, {"Column24", type any}, {"Column25", type any}, {"Column26", type any}, {"Column27", type any}, {"Column28", type any}, {"Column29", type any}, {"Column30", type any}, {"Column31", type any}, {"Column32", type any}, {"Column33", type any}, {"Column34", type any}, {"Column35", type any}, {"Column36", type any}, {"Column37", type any}, {"Column38", type any}, {"Column39", type any}, {"Column40", type any}, {"Column41", type any}, {"Column42", type any}, {"Column43", type any}, {"Column44", type any}, {"Column45", type any}, {"Column46", type any}, {"Column47", type any}, {"Column48", type any}, {"Column49", type any}, {"Column50", type any}, {"Column51", type any}, {"Column52", type any}, {"Column53", type any}, {"Column54", type any}, {"Column55", type any}, {"Column56", type any}, {"Column57", type any}, {"Column58", type any}, {"Column59", type any}, {"Column60", type any}, {"Column61", type any}, {"Column62", type any}, {"Column63", type any}, {"Column64", type any}, {"Column65", type any}, {"Column66", type any}, {"Column67", type any}, {"Column68", type any}, {"Column69", type any}, {"Column70", type any}, {"Column71", type any}, {"Column72", type any}, {"Column73", type any}, {"Column74", type any}, {"Column75", type any}, {"Column76", type any}, {"Column77", type any}, {"Column78", type any}, {"Column79", type any}, {"Column80", type any}, {"Column81", type any}, {"Column82", type any}, {"Column83", type any}, {"Column84", type any}, {"Column85", type any}, {"Column86", type any}, {"Column87", type any}, {"Column88", type any}, {"Column89", type any}, {"Column90", type any}, {"Column91", type any}, {"Column92", type any}, {"Column93", type any}, {"Column94", type any}, {"Column95", type any}, {"Column96", type any}, {"Column97", type any}, {"Column98", type any}, {"Column99", type any}, {"Column100", type any}, {"Column101", type any}, {"Column102", type any}, {"Column103", type any}, {"Column104", type any}, {"Column105", type any}, {"Column106", type any}, {"Column107", type any}, {"Column108", type any}, {"Column109", type any}, {"Column110", type text}}),
-				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column2"}),
-				    #"Removed Bottom Rows" = Table.RemoveLastN(#"Removed Columns",2),
-				    #"Removed Columns1" = Table.RemoveColumns(#"Removed Bottom Rows",{"Column110"}),
-				    #"Promoted Headers" = Table.PromoteHeaders(#"Removed Columns1", [PromoteAllScalars=true]),
-				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Time Period", type text}, {"Sep 2017", type number}, {"Oct 2017", type number}, {"Nov 2017", type number}, {"Dec 2017", type number}, {"Jan 2018", type number}, {"Feb 2018", type number}, {"Mar 2018", type number}, {"Apr 2018", type number}, {"May 2018", type number}, {"Jun 2018", type number}, {"Jul 2018", type number}, {"Aug 2018", type number}, {"Sep 2018", type number}, {"Oct 2018", type number}, {"Nov 2018", type number}, {"Dec 2018", type number}, {"Jan 2019", type number}, {"Feb 2019", type number}, {"Mar 2019", type number}, {"Apr 2019", type number}, {"May 2019", type number}, {"Jun 2019", type number}, {"Jul 2019", type number}, {"Aug 2019", type number}, {"Sep 2019", type number}, {"Oct 2019", type number}, {"Nov 2019", type number}, {"Dec 2019", type number}, {"Jan 2020", type number}, {"Feb 2020", type number}, {"Mar 2020", type number}, {"Apr 2020", type number}, {"May 2020", type number}, {"Jun 2020", type number}, {"Jul 2020", type number}, {"Aug 2020", type number}, {"Sep 2020", type number}, {"Oct 2020", type number}, {"Nov 2020", type number}, {"Dec 2020", type number}, {"Jan 2021", type number}, {"Feb 2021", type number}, {"Mar 2021", type number}, {"Apr 2021", type number}, {"May 2021", type number}, {"Jun 2021", type number}, {"Jul 2021", type number}, {"Aug 2021", type number}, {"Sep 2021", type number}, {"Oct 2021", type number}, {"Nov 2021", type number}, {"Dec 2021", type number}, {"Jan 2022", type number}, {"Feb 2022", type number}, {"Mar 2022", type number}, {"Apr 2022", type number}, {"May 2022", type number}, {"Jun 2022", type number}, {"Jul 2022", type number}, {"Aug 2022", type number}, {"Sep 2022", type number}, {"Oct 2022", type number}, {"Nov 2022", type number}, {"Dec 2022", type number}, {"Jan 2023", type number}, {"Feb 2023", type number}, {"Mar 2023", type number}, {"Apr 2023", type number}, {"May 2023", type number}, {"Jun 2023", type number}, {"Jul 2023", type number}, {"Aug 2023", type number}, {"Sep 2023", type number}, {"Oct 2023", type number}, {"Nov 2023", type number}, {"Dec 2023", type number}, {"Jan 2024", type number}, {"Feb 2024", type number}, {"Mar 2024", type number}, {"Apr 2024", type number}, {"May 2024", type number}, {"Jun 2024", type number}, {"Jul 2024", type number}, {"Aug 2024", type number}, {"Sep 2024", type number}, {"Oct 2024", type number}, {"Nov 2024", type number}, {"Dec 2024", type number}, {"Jan 2025", type number}, {"Feb 2025", type number}, {"Mar 2025", type number}, {"Apr 2025", type number}, {"May 2025", type number}, {"Jun 2025", type number}, {"Jul 2025", type number}, {"Aug 2025", type number}, {"Sep 2025", type number}, {"Oct 2025", type number}, {"Nov 2025", type number}, {"Dec 2025", type number}, {"Jan 2026", type number}, {"Feb 2026", type number}, {"Mar 2026", type number}, {"Apr 2026", type number}, {"May 2026", type number}, {"Jun 2026", type number}, {"Jul 2026", type number}}),
-				    #"Added Custom2" = Table.AddColumn(#"Changed Type1", "Measure", each if Text.StartsWith([Time Period], "Measure:")
-				then Text.Trim(Text.AfterDelimiter([Time Period], "Measure:"))
-				else null),
-				    #"Filled Down" = Table.FillDown(#"Added Custom2",{"Measure"}),
-				    #"Renamed Columns" = Table.RenameColumns(#"Filled Down",{{"Time Period", "CPI Category"}}),
-				    #"Filtered Rows1" = Table.SelectRows(#"Renamed Columns", each ([CPI Category] <> "Index" and [CPI Category] <> "Measure: Index numbers IN" and [CPI Category] <> "Measure: Percentage change from previous year PCT")),
-				    #"Added Custom" = Table.AddColumn(#"Filtered Rows1", "Level", each Text.Length([CPI Category]) - Text.Length(Text.Replace([CPI Category], "·", ""))),
-				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "CPI Category Cleaned", each Text.Trim(Text.Replace([CPI Category], "·", ""))),
-				    #"Unpivoted Other Columns" = Table.UnpivotOtherColumns(#"Added Custom1", {"CPI Category Cleaned", "Level", "CPI Category", "Measure"}, "Attribute", "Value"),
-				    #"Reordered Columns" = Table.ReorderColumns(#"Unpivoted Other Columns",{"CPI Category", "Level", "Measure", "Attribute", "CPI Category Cleaned", "Value"}),
-				    #"Removed Columns2" = Table.RemoveColumns(#"Reordered Columns",{"CPI Category"}),
-				    #"Reordered Columns1" = Table.ReorderColumns(#"Removed Columns2",{"CPI Category Cleaned", "Level", "Measure", "Attribute", "Value"}),
-				    #"Renamed Columns1" = Table.RenameColumns(#"Reordered Columns1",{{"CPI Category Cleaned", "CPI Category"}}),
-				    #"Changed Type2" = Table.TransformColumnTypes(#"Renamed Columns1",{{"CPI Category", type text}, {"Level", Int64.Type}, {"Measure", type text}, {"Attribute", type date}, {"Value", type number}}),
-				    #"Renamed Columns2" = Table.RenameColumns(#"Changed Type2",{{"Attribute", "Date"}}),
-				    #"Merged Queries" = Table.NestedJoin(#"Renamed Columns2", {"CPI Category", "Level"}, #"CPI levelmaper", {"CPI Category", "Level"}, "CPI levelmaper", JoinKind.LeftOuter),
-				    #"Expanded CPI levelmaper" = Table.ExpandTableColumn(#"Merged Queries", "CPI levelmaper", {"Parent Category"}, {"CPI levelmaper.Parent Category"}),
-				    #"Renamed Columns3" = Table.RenameColumns(#"Expanded CPI levelmaper",{{"CPI levelmaper.Parent Category", "Parent Category"}})
+				    Source = Excel.Workbook(
+				        File.Contents(
+				            ProjectRoot & "\data\raw\ABS\2026-10\CPI_latest.xlsx"
+				        ),
+				        null,
+				        true
+				    ),
+				
+				    // Extract relevant series from a CPI worksheet.
+				    TransformCPI = (SheetName as text, IncludeIndex as logical) as table =>
+				        let
+				            Raw = Source{[Item = SheetName, Kind = "Sheet"]}[Data],
+				            Columns = Table.ColumnNames(Raw),
+				            DateColumn = Columns{0},
+				            SeriesColumns = List.Skip(Columns, 1),
+				
+				            // Read the series descriptions from the first row.
+				            Metadata = Table.FromRecords(
+				                List.Transform(
+				                    SeriesColumns,
+				                    (ColumnName) =>
+				                        [
+				                            SeriesColumn = ColumnName,
+				                            SeriesDescription =
+				                                try Text.Trim(
+				                                    Text.From(
+				                                        Record.Field(Raw{0}, ColumnName)
+				                                    )
+				                                )
+				                                otherwise null
+				                        ]
+				                )
+				            ),
+				
+				            // Keep index numbers from Data1 and official annual changes.
+				            SelectedMetadata = Table.SelectRows(
+				                Metadata,
+				                each
+				                    [SeriesDescription] <> null and
+				                    (
+				                        (
+				                            IncludeIndex and
+				                            Text.StartsWith(
+				                                [SeriesDescription],
+				                                "Index Numbers"
+				                            )
+				                        )
+				                        or
+				                        Text.StartsWith(
+				                            [SeriesDescription],
+				                            "Percentage Change from Corresponding Month of Previous Year"
+				                        )
+				                    )
+				            ),
+				
+				            SelectedSeries = SelectedMetadata[SeriesColumn],
+				
+				            // Observations start after the ten metadata rows.
+				            ObservationRows = Table.Skip(Raw, 10),
+				
+				            SelectedData = Table.SelectColumns(
+				                ObservationRows,
+				                {DateColumn} & SelectedSeries
+				            ),
+				
+				            Unpivoted = Table.Unpivot(
+				                SelectedData,
+				                SelectedSeries,
+				                "SeriesColumn",
+				                "Value"
+				            ),
+				
+				            MergedMetadata = Table.NestedJoin(
+				                Unpivoted,
+				                {"SeriesColumn"},
+				                SelectedMetadata,
+				                {"SeriesColumn"},
+				                "Metadata",
+				                JoinKind.LeftOuter
+				            ),
+				
+				            ExpandedMetadata = Table.ExpandTableColumn(
+				                MergedMetadata,
+				                "Metadata",
+				                {"SeriesDescription"},
+				                {"SeriesDescription"}
+				            ),
+				
+				            RenamedDate = Table.RenameColumns(
+				                ExpandedMetadata,
+				                {{DateColumn, "Date"}}
+				            ),
+				
+				            AddedCategory = Table.AddColumn(
+				                RenamedDate,
+				                "CPI Category",
+				                each
+				                    let
+				                        Parts = List.Transform(
+				                            Text.Split([SeriesDescription], ";"),
+				                            each Text.Trim(_)
+				                        )
+				                    in
+				                        if List.Count(Parts) >= 3
+				                            and Parts{2} = "Australia"
+				                        then Parts{1}
+				                        else null,
+				                type text
+				            ),
+				
+				            AddedMeasure = Table.AddColumn(
+				                AddedCategory,
+				                "Measure",
+				                each
+				                    if Text.StartsWith(
+				                        [SeriesDescription],
+				                        "Index Numbers"
+				                    )
+				                    then "Index numbers IN"
+				                    else "Percentage change from previous year PCT",
+				                type text
+				            ),
+				
+				            Cleaned = Table.SelectRows(
+				                AddedMeasure,
+				                each
+				                    [CPI Category] <> null and
+				                    [Date] <> null and
+				                    [Value] <> null
+				            ),
+				
+				            FinalColumns = Table.SelectColumns(
+				                Cleaned,
+				                {"CPI Category", "Measure", "Date", "Value"}
+				            ),
+				
+				            ChangedTypes = Table.TransformColumnTypes(
+				                FinalColumns,
+				                {
+				                    {"CPI Category", type text},
+				                    {"Measure", type text},
+				                    {"Date", type date},
+				                    {"Value", type number}
+				                }
+				            )
+				        in
+				            ChangedTypes,
+				
+				    // Index numbers and annual changes from Data1.
+				    Data1CPI = TransformCPI("Data1", true),
+				
+				    // Additional annual changes from Data2.
+				    Data2CPI = TransformCPI("Data2", false),
+				
+				    CombinedCPI = Table.Combine(
+				        {Data1CPI, Data2CPI}
+				    ),
+				
+				    // Avoid duplicate observations if a series occurs in both sheets.
+				    UniqueCPI = Table.Distinct(
+				        CombinedCPI,
+				        {"CPI Category", "Measure", "Date"}
+				    ),
+				
+				    // Prepare the existing hierarchy mapping without duplicate keys.
+				    Mapping = #"CPI levelmaper",
+				
+				    GroupedMapping = Table.Group(
+				        Mapping,
+				        {"CPI Category"},
+				        {
+				            {
+				                "Level",
+				                each
+				                    let
+				                        Levels = List.Distinct(
+				                            List.RemoveNulls([Level])
+				                        )
+				                    in
+				                        if List.Count(Levels) = 1
+				                        then Levels{0}
+				                        else null,
+				                Int64.Type
+				            },
+				            {
+				                "Parent Category",
+				                each
+				                    let
+				                        Parents = List.Distinct(
+				                            List.RemoveNulls([Parent Category])
+				                        )
+				                    in
+				                        if List.Count(Parents) = 1
+				                        then Parents{0}
+				                        else null,
+				                type nullable text
+				            }
+				        }
+				    ),
+				
+				    MergedMapping = Table.NestedJoin(
+				        UniqueCPI,
+				        {"CPI Category"},
+				        GroupedMapping,
+				        {"CPI Category"},
+				        "CategoryMapping",
+				        JoinKind.LeftOuter
+				    ),
+				
+				    ExpandedMapping = Table.ExpandTableColumn(
+				        MergedMapping,
+				        "CategoryMapping",
+				        {"Level", "Parent Category"},
+				        {"Level", "Parent Category"}
+				    ),
+				
+				    ReorderedColumns = Table.ReorderColumns(
+				        ExpandedMapping,
+				        {
+				            "CPI Category",
+				            "Level",
+				            "Measure",
+				            "Date",
+				            "Value",
+				            "Parent Category"
+				        }
+				    )
 				in
-				    #"Renamed Columns3"
+				    ReorderedColumns
 
 	annotation PBI_NavigationStepName = Navigation
 

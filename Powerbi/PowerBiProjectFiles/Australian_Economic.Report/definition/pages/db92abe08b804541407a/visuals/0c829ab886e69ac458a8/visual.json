@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0c829ab886e69ac458a8",
   "position": {
     "x": 984,
@@ -204,6 +204,34 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "ff701fd825941dd3273e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "CPI Category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f03ed1c72624148f3599",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "CPI Category YoY %"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

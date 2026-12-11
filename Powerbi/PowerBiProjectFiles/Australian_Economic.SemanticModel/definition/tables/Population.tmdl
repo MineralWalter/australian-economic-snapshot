@@ -42,17 +42,17 @@ table Population
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\L\Documents\PowerBI\Australia\Population.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents(ProjectRoot & "\data\raw\ABS\2026-10\Population.xlsx"), null, true),
 				    Table_Sheet = Source{[Item="Table",Kind="Sheet"]}[Data],
 				    #"Promoted Headers" = Table.PromoteHeaders(Table_Sheet, [PromoteAllScalars=true]),
 				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Time Period", type text}, {"", type text}, {"_1", type number}}),
 				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Time Period", "Quarter"}, {"_1", "Population (000s)"}}),
 				    #"Added Custom" = Table.AddColumn(#"Renamed Columns", "Date", each let
-				    Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
-				    QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
-				    Month = (QuarterNumber - 1) * 3 + 1
-				in
-				    #date(Year, Month, 1)),
+				        Year = Number.FromText(Text.BeforeDelimiter([Quarter], "-")),
+				        QuarterNumber = Number.FromText(Text.AfterDelimiter([Quarter], "Q")),
+				        Month = (QuarterNumber - 1) * 3 + 1
+				    in
+				        #date(Year, Month, 1)),
 				    #"Changed Type1" = Table.TransformColumnTypes(#"Added Custom",{{"Date", type date}}),
 				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type1",{""})
 				in
