@@ -17,7 +17,7 @@ The current model reads the following workbooks from data/raw/ABS/2026-10/.
 | Dwellings | Dwellings.xlsx | Mean dwelling prices and number of residential dwellings by geography; September quarter 2026 | Quarterly |
 | Cash Rate | Cashflow.xlsx | RBA cash rate target, change and effective date; includes the decision effective 9 December 2026 | On each effective date |
 
-The folder name reflects the source-file snapshot batch. The workbook contents determine the actual reference period for each series. Cashflow.xlsx is the RBA cash-rate workbook, even though it is stored in the same folder as the ABS workbooks.
+The workbooks are currently grouped under this folder. The folder name does not mean every series refers to October 2026; use the reference period inside each workbook and its source release. Cashflow.xlsx is the RBA cash-rate workbook, even though it is stored in the same folder as the ABS workbooks.
 
 Population.xlsx is also present in the source folder and a Population table remains in the semantic model. Population is not a headline indicator or visual in the final five-page report.
 
@@ -65,7 +65,7 @@ The cash rate is event-based: a new observation appears when the target changes.
 
 ## 3. Data model
 
-The semantic model uses a shared DimDate calendar covering 1 January 2016 to 31 December 2026. The CPI, WPI, Labour Force, Population, Dwellings and Cash Rate tables are related to that calendar through their date fields.
+The semantic model uses a shared DimDate calendar covering 1 January 2016 to 31 December 2026. The monthly CPI, quarterly CPI index, WPI, Labour Force, Population, Dwellings and Cash Rate tables are related to that calendar through their date fields.
 
 The date table gives the report a consistent way to filter and display time-based data. It does not make the underlying series the same frequency. A quarterly observation remains quarterly even when it appears on a shared date axis.
 
