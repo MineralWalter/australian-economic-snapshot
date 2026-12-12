@@ -1,300 +1,128 @@
 # Australian Economic Snapshot
 
-An interactive Power BI dashboard exploring Australian economic indicators from 2016 onwards, using data from the Australian Bureau of Statistics (ABS) and Reserve Bank of Australia (RBA).
+An interactive Power BI report exploring prices, wages, the labour market, housing and interest rates in Australia.
 
-The project brings together population, employment, unemployment, inflation, wages, dwelling prices and cash rate data in a five-page report. I built it to practise working with multiple datasets, developing a shared data model and creating interactive reports using Power Query and DAX.
+I built this project because I wanted to work with real economic data rather than another small practice dataset. The ABS and RBA publish useful information, but it sits across different releases, spreadsheets and reporting periods. I wanted to bring several of those series into one report so a reader can start with the national picture, compare related indicators, and then look more closely at a particular part of the CPI.
 
-## Dashboard
+The report is descriptive. It helps make the data easier to explore; it does not forecast the economy or claim that one indicator causes another.
 
-The report is organised into five pages, moving from high-level economic snapshot into more focused labour-market, interactive metric and CPI analysis.
+## What I wanted the report to answer
+
+- How has consumer price inflation changed, and are some expenditure groups moving differently from the overall CPI?
+- How has wage growth compared with price growth?
+- What has been happening to employment, unemployment and labour-force participation?
+- How have dwelling prices and the number of dwellings changed over time?
+- How does the RBA cash rate fit into the wider picture?
+
+## The report
+
+The report has four main analysis pages and a fifth page used for CPI drillthrough.
 
 ### 1. Australia Now
 
-An overview of Australia's economy, bringing together five key indicators: unemployment, population, employment, CPI inflation and the cash rate target. Time-series charts provide additional context for employment and unemployment trends.
+A starting point for the latest national indicators: CPI inflation, wage growth, unemployment, employment and the cash rate target. The employment and unemployment charts add some history behind the headline figures.
 
 ![Australia Now](Screenshots/01-australia-now.jpg)
 
 ### 2. Prices & Cost of Living
 
-Compares CPI inflation, the CPI quarterly index, private- and public-sector wage growth, and mean dwelling prices.
+This page looks at prices from a few angles. It includes the All Groups CPI index over time, an annual wage-growth comparison for the private and public sectors against annual CPI inflation, and a ranking of the latest year-on-year inflation rates across CPI expenditure groups.
 
-The WPI chart compares quarter-on-quarter changes between the private and public sectors. A separate chart ranks the latest year-on-year CPI inflation rates across expenditure categories, with a benchmark showing the All Groups CPI rate.
+The wage-growth chart uses quarterly observations and compares annual rates of change. It is a comparison of two indicators, not a calculation of real wages.
 
-Users can drill through from the category comparison to explore individual CPI categories in more detail.
+Selecting an expenditure group opens the CPI Category Detail drillthrough page.
 
 ![Prices & Cost of Living](Screenshots/02-prices-cost-of-living.jpg)
 
 ### 3. Labour Market
 
-Explores employment and unemployment trends, with interactive filtering to compare male and female labour-market data while retaining the same report layout.
+This page follows employment, unemployment and participation over time. The Sex slicer lets the reader view the Persons, Males or Females series. Persons is kept as its own ABS series; it is not calculated by adding the male and female observations together.
 
 ![Labour Market](Screenshots/03-labour-market.jpg)
 
-### 4. Interactive Economic Metric
+### 4. Housing & Interest Rates
 
-Uses a Field Parameter to switch between population, the CPI quarterly index and the cash rate target within a single time-series chart. Users can also adjust the reporting period.
+This page brings together mean residential dwelling prices, the number of residential dwellings and the RBA cash rate target. A regional selection can be used to examine dwelling series outside the Australia total.
 
-The chart title and unit subtitle update according to the selected metric.
+The cash rate is shown as a policy target. It is not a mortgage-rate series.
 
-![Interactive Economic Metric](Screenshots/04-interactive-economic-metric.jpg)
+![Housing & Interest Rates](Screenshots/04-interactive-economic-metric.jpg)
 
 ### 5. CPI Category Detail
 
-Provides a closer look at CPI movements across individual expenditure categories. The page includes CPI inflation over time, category-level year-on-year changes, the latest selected CPI inflation rate and index value, and a matrix showing the CPI category hierarchy.
+This is a drillthrough page rather than a page readers need to visit from the main navigation. It takes the selected expenditure group from Page 2 and shows its latest inflation rate beside the All Groups CPI benchmark.
 
-The drillthrough page allows users to move from the broader category comparison into more detailed CPI analysis.
+The page also compares the selected group with the national CPI trend, ranks its Level 2 subcategories by their latest annual inflation rate, and lists each subcategory's inflation rate and CPI index. The dynamic heading makes it clear which expenditure group is being examined.
 
-![CPI Deep Dive](Screenshots/05-cpi-deep-dive.jpg)
+![CPI Category Detail](Screenshots/05-cpi-deep-dive.jpg)
 
-## Technical Implementation
+## A snapshot of the data
 
-### Data preparation and modelling
+The figures below are the latest observations included in this saved report snapshot. They do not all refer to the same month or quarter.
 
-The project combines multiple datasets with different structures, measures and reporting frequencies.
+| Indicator | Observation in the report | Reference period |
+|---|---:|---|
+| All Groups CPI inflation | 4.9% year-on-year | October 2026 |
+| Wage Price Index, private and public combined | 3.5% year-on-year | September quarter 2026 |
+| Employment, Persons, seasonally adjusted | 14.739 million | October 2026 |
+| Unemployment rate, Persons, seasonally adjusted | 4.9% | October 2026 |
+| Participation rate, Persons, seasonally adjusted | 66.6% | October 2026 |
+| Mean price of residential dwellings, Australia | $1,050,200 | September quarter 2026 |
+| Number of residential dwellings, Australia | 11.574 million | September quarter 2026 |
+| RBA cash rate target | 4.85% | Effective 9 December 2026 |
 
-The main tables in the Power BI model include:
+The different reference periods are intentional. CPI and labour-force indicators are monthly in this snapshot, WPI and dwelling data are quarterly, and the cash rate changes on its effective date. The report labels those periods rather than presenting the measures as if they were all released together.
 
-- DimDate
+## How I built it
 
-- Population
+I used Power Query to prepare the source workbooks and DAX to create measures for the report. A shared DimDate table connects the time-based datasets so the visuals can use a consistent date axis and date filtering.
 
-- Labour Force
+A few decisions took more care than simply adding fields to charts:
 
-- CPI_from2016
+- **Keeping different frequencies clear.** The model keeps the monthly CPI category data separate from the longer quarterly CPI index series. The wage-growth comparison uses quarterly observations and annual rates of change.
+- **Using the right labour-force total.** The ABS Persons series is used for the overall figures. Males and Females remain separate options in the slicer, rather than being added to create a total.
+- **Handling the cash rate by effective date.** The measure returns the latest cash-rate target that was in effect on or before the selected report date. This suits a series that only changes when the RBA makes a decision.
+- **Using the latest observation, not the largest value.** For KPI cards and the CPI subcategory ranking, the measure finds the latest date first and then retrieves the value for that date. This avoids displaying an earlier peak when the series has since fallen.
+- **Keeping CPI category levels.** The CPI category mapping distinguishes the main expenditure groups from their lower-level subcategories. That supports both the group comparison on Page 2 and the more detailed drillthrough on Page 5.
 
-- WPI
+The model and the Power Query steps are included in the Power BI Project file. More detail on the data preparation, measures and limitations is in [Data and Methodology](docs/data-and-methodology.md).
 
-- Dwellings
+## Data sources
 
-- Cash Rate
+The report uses official data from the Australian Bureau of Statistics and the Reserve Bank of Australia.
 
-A shared DimDate table supports consistent date filtering across the report.
+| Source | Data used | Release included in this snapshot |
+|---|---|---|
+| [ABS Consumer Price Index, Australia](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/oct-2026) | Monthly CPI and expenditure-group inflation; quarterly CPI index history | October 2026 |
+| [ABS Wage Price Index, Australia](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/wage-price-index-australia/sep-2026) | Seasonally adjusted WPI, including private and public sectors | September quarter 2026 |
+| [ABS Labour Force, Australia](https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/oct-2026) | Seasonally adjusted employment, unemployment and participation | October 2026 |
+| [ABS Total Value of Dwellings](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/sep-quarter-2026) | Mean dwelling price and number of residential dwellings | September quarter 2026 |
+| [RBA Cash Rate Target](https://www.rba.gov.au/statistics/cash-rate/) | Cash rate target and effective dates | Effective 9 December 2026 |
 
-Data preparation and modelling involved:
+The saved workbooks used by the model are in the data folder. The snapshot is not connected to a live feed, so the figures will not update automatically when a new ABS or RBA release becomes available.
 
-- Cleaning and transforming source data in Power Query.
+## Opening the report
 
-- Standardising dates and measures across datasets.
+There are two ways to view the project:
 
-- Separating CPI index values from inflation measures.
+- **Power BI report:** Open Powerbi/Australian_Economic.pbix for the saved report.
+- **Editable Power BI Project:** Open Powerbi/PowerBiProjectFiles/Australian_Economic.pbip to inspect the report and semantic model.
 
-- Handling the CPI category hierarchy and its different levels.
+If you open the PBIP project on another computer, update the ProjectRoot parameter in Power Query first. Set it to the local folder where you cloned this repository (the folder that contains the data directory), then refresh the model. The parameter currently contains a path from my own computer, so it will not work unchanged on another machine.
 
-- Creating DAX measures for employment, unemployment and other economic indicators.
+## What I learned
 
-- Validating calculations and filter behaviour across visuals.
+The part that took the most thought was getting datasets with different structures and reporting frequencies to work together without losing what made each one different. I had to pay attention to how the ABS labels its series, how quarterly dates are represented, when a KPI should ignore a date filter, and when it should respect one.
 
-- Accounting for differences in reporting frequency between datasets.
+I also learned that a measure can return a number that looks reasonable but still answer the wrong question. Using MAX on a value column, for example, can return a historical high rather than the latest observation. Checking the result against the time-series chart and the source release was an important part of building the report.
 
-For total employment, the calculation uses the ABS Persons series rather than adding it together with the separate Male and Female observations, avoiding double-counting.
+This project gave me practical experience with Power Query, DAX, data modelling, time-series analysis and designing a report that people can move through rather than just look at.
 
-The cash-rate calculation also accounts for its different reporting frequency by retrieving the latest available observation on or before the selected report date.
+## Project files
 
-### Interactive reporting and DAX
+- Powerbi/ contains the PBIX export and the editable PBIP project.
+- data/raw/ contains the source workbooks used by the model.
+- Screenshots/ contains the report page images and a PDF export.
+- docs/ contains the project brief and data/methodology notes.
 
-The report uses slicers, Field Parameters, drillthrough and navigation controls to let users explore the data rather than relying on static charts.
-
-Custom DAX measures support:
-
-- Employment and unemployment calculations.
-
-- Latest available values.
-
-- Cash rate selection based on the report date.
-
-- CPI inflation calculations and the All Groups CPI benchmark.
-
-- Dynamic chart titles and metric units.
-
-Field Parameters
-
-The Interactive Economic Metric page uses a Field Parameter to switch between three indicators without requiring separate charts.
-
-```
-Economic Metric = {
-    ("Population Over Time", NAMEOF('Population'[Population]), 0),
-    ("CPI Index Over Time", NAMEOF('CPI_from2016'[CPI Quarterly Index]), 1),
-    ("Cash Rate Target Over Time", NAMEOF('Cash Rate'[Cash Rate Target Measure]), 2)
-}
-```
-
-A separate DAX measure updates the chart subtitle to reflect the selected metric's unit:
-
-```
-Economic Metric Unit =
-VAR MetricOrder =
-    MAX('Economic Metric'[Economic Metric Order])
-RETURN
-    SWITCH(
-        MetricOrder,
-        0, "Unit: Millions of people",
-        1, "Unit: Index points",
-        2, "Unit: %",
-        BLANK()
-    )
-```
-
-### CPI Category Comparison
-
-The latest CPI inflation chart compares individual category inflation rates against the All Groups CPI benchmark.
-
-The benchmark is calculated using the latest available year-on-year inflation value for the All Groups CPI category. This provides a reference point for identifying categories experiencing inflation above or below the overall CPI rate.
-
-## Data Sources
-
-The dashboard combines Australian economic datasets from the **Australian Bureau of Statistics (ABS)** and the **Reserve Bank of Australia (RBA)**.
-
-### Australian Bureau of Statistics
-
-#### Consumer Price Index — June 2026
-
-The CPI publication was used for detailed CPI data, including Table 17, which provides the category-level information used in the CPI analysis.
-
-[ABS — Consumer Price Index, Australia, June 2026](https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/consumer-price-index-australia/jun-2026#data-downloads)
-
-#### Labour Force, Australia
-
-The Labour Force dataset was used for employment and unemployment analysis.
-
-[ABS — Labour Force, Australia](https://www.abs.gov.au/statistics/labour/employment-and-unemployment/labour-force-australia/latest-release)
-
-#### Population and components of change — national, states and territories
-
-**Dataset:** `ERP_COMP_Q`
-**Catalogue:** 3218.0
-**Measure used:** Estimated Resident Population
-
-[ABS Data Explorer — ERP_COMP_Q](https://dataexplorer.abs.gov.au/vis?tm=Population&pg=0&snb=239&df[ds]=PEOPLE_TOPICS&df[id]=ERP_COMP_Q&df[ag]=ABS&df[vs]=1.0.0&isAvailabilityDisabled=false&page=0)
-
-#### Consumer Price Index (CPI)
-
-**Dataset:** `CPI`
-**Catalogue:** 6401.0
-**Measure used:** CPI index and related CPI measures
-**Index:** All groups CPI
-
-[ABS Data Explorer — CPI](https://dataexplorer.abs.gov.au/vis?tm=Consumer%20Price%20Index%20%28CPI%29&pg=0&snb=7&df[ds]=ECONOMY_TOPICS&df[id]=CPI&df[ag]=ABS&df[vs]=2.0.0&isAvailabilityDisabled=false&page=0)
-
-#### Wage Price Index
-
-The Wage Price Index was used to compare changes in private-sector and public-sector wages over time.
-
-**Dataset:** `WPI`
-**Catalogue:** 6345.0
-**Measure used:** Quarterly Index
-
-[ABS Data Explorer — Wage Price Index](https://dataexplorer.abs.gov.au/vis?tm=Wage%20Price%20Index%20%28WPI%29&pg=0&snb=1&df[ds]=ECONOMY_TOPICS&df[id]=WPI&df[ag]=ABS&df[vs]=1.2.0&isAvailabilityDisabled=false&page=0)
-
-#### Residential Dwellings: Values, Mean Price and Number by State and Territories
-
-The dwelling-price dataset was used for mean residential dwelling prices.
-
-**Dataset:** `RES_DWELL_ST`
-**Catalogue:** 6416.0
-**Measure used:** Mean price of residential dwellings
-
-[ABS Data Explorer — Residential Dwellings](https://dataexplorer.abs.gov.au/vis?tm=Dwelling%20prices&pg=0&snb=27&df[ds]=ECONOMY_TOPICS&df[id]=RES_DWELL_ST&df[ag]=ABS&df[vs]=1.0.0&isAvailabilityDisabled=false&page=0)
-
-### Reserve Bank of Australia
-
-#### Cash Rate Target
-
-The RBA cash-rate series was used for the cash rate target indicator in the dashboard.
-
-[RBA — Cash Rate](https://www.rba.gov.au/statistics/cash-rate/)
-
-## Selected Analysis
-
-A few observations from the data used in the dashboard:
-
-### Labour market
-
-Total employment increased from approximately 11.91 million in 2016 to 14.81 million in 2026. The time-series charts also show the disruption around 2020 and the subsequent recovery in employment.
-
-### Inflation
-
-In the latest CPI category comparison used in the dashboard, All Groups CPI inflation was 3.50%.
-
-Housing recorded the highest category inflation at 5.0%, followed by clothing and footwear at 4.9%, education at 4.8% and alcohol and tobacco at 4.5%. In comparison, furnishings and transport were both at 1.6%.
-
-This highlights how inflation can vary considerably between expenditure categories, even when the overall CPI rate provides a single headline figure.
-
-### Wages and cash rate
-
-The WPI comparison allows quarter-on-quarter changes in private- and public-sector wages to be examined separately. The cash-rate series provides additional context when comparing monetary policy with inflation and labour-market trends.
-
-These observations describe the data included in the report rather than attempting to make economic forecasts.
-
-## Skills Demonstrated
-
-This project was built to develop and demonstrate practical skills in:
-
-* Power BI
-* Power Query
-* DAX
-* Data modelling
-* Data transformation
-* Time-series analysis
-* Interactive dashboard design
-* Field parameters
-* Dynamic titles
-* Drillthrough
-* Slicers and filtering
-* Data validation
-* Working with multiple datasets and reporting frequencies
-
-## What I Learned
-
-Building the dashboard provided practical experience beyond simply creating individual charts.
-
-The main areas of learning were:
-
-* Designing a multi-page report around a consistent analytical theme
-* Modelling multiple datasets in Power BI
-* Creating reusable DAX measures
-* Working with date-based calculations
-* Handling indicators reported at different frequencies
-* Using field parameters to make visuals more interactive
-* Creating dynamic titles based on user selections
-* Building drillthrough workflows
-* Balancing information density with dashboard readability
-
-## Project Structure
-
-```text
-australian-economic-snapshot/
-│
-├── README.md
-│
-├── screenshots/
-│   ├── 01-australia-now.png
-│   ├── 02-prices-cost-of-living.png
-│   ├── 03-labour-market.png
-│   ├── 04-interactive-economic-metric.png
-│   └── 05-cpi-deep-dive.png
-│
-└── powerbi/
-    └── Australian_Economic_Snapshot.pbix
-```
-
-## Project Status
-
-**Completed**
-
-## Future Improvements
-
-Potential future extensions could include:
-
-* Adding additional economic indicators
-* Expanding the time period as new data becomes available
-* Adding geographical analysis where suitable data is available
-* Introducing additional comparison and decomposition features
-* Improving report navigation and accessibility
-
----
-
-### About the Project
-
-This project was created as part of my transition from learning Power BI concepts to applying them in a complete data-analysis workflow.
-
-Rather than focusing only on individual Power BI features, the goal was to build a coherent report around a real-world dataset and practise the full process of preparing data, modelling it, creating measures, designing visuals and adding interactivity.
+The project is a saved, descriptive snapshot of official Australian data. It is not an automated reporting pipeline, economic forecast or substitute for the original ABS and RBA publications.
