@@ -226,48 +226,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "5acd7904245ec04936cd",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "CPI Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "d2c9cbc6e37a4c486496",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "Latest Subcategory Inflation %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "c3dd3474da699cb700f7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "Latest Subcategory CPI Index"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

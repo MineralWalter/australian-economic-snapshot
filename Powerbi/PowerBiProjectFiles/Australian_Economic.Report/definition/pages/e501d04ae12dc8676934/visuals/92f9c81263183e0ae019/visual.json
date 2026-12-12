@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "92f9c81263183e0ae019",
   "position": {
-    "x": 799.71195579816288,
+    "x": 758.5772680822422,
     "y": 155.66302755957932,
     "z": 1000,
     "height": 144,
@@ -23,11 +23,11 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Latest Unemployment Rate %"
+                  "Property": "Unemployment Rate"
                 }
               },
               "queryRef": "Labour Force.Latest Unemployment Rate %",
-              "nativeQueryRef": "Latest Unemployment Rate %"
+              "nativeQueryRef": "Unemployment Rate"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "Labour Force"
                   }
                 },
-                "Property": "Latest Unemployment Rate %"
+                "Property": "Unemployment Rate"
               }
             },
             "direction": "Descending"

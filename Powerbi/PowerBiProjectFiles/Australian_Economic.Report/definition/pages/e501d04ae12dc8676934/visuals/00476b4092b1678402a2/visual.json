@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "00476b4092b1678402a2",
   "position": {
-    "x": 411.28248568765821,
+    "x": 397.55494811272945,
     "y": 156.44255092530955,
     "z": 2000,
-    "height": 144,
-    "width": 360,
+    "height": 143.55904673146054,
+    "width": 277.91559046731464,
     "tabOrder": 2000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Cash Rate"
                     }
                   },
-                  "Property": "Latest Wage Growth %"
+                  "Property": "Wage Growth"
                 }
               },
               "queryRef": "Cash Rate.Latest Wage Growth %",
-              "nativeQueryRef": "Latest Wage Growth %"
+              "nativeQueryRef": "Wage Growth"
             }
           ]
         }

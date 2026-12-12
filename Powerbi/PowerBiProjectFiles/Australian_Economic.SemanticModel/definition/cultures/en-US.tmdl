@@ -3965,7 +3965,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "Labour Force",
-			          "ConceptualProperty": "Latest Unemployment Rate %"
+			          "ConceptualProperty": "Unemployment Rate"
 			        }
 			      },
 			      "State": "Generated",

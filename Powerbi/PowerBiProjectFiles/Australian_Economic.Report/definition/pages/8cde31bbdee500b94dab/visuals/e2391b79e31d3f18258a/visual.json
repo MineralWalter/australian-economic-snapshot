@@ -23,7 +23,7 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Latest Unemployment Rate %"
+                  "Property": "Unemployment Rate"
                 }
               },
               "queryRef": "Labour Force.Latest Unemployment Rate %",

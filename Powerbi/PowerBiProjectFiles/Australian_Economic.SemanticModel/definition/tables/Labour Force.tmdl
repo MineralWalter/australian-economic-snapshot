@@ -27,7 +27,7 @@ table 'Labour Force'
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 72d3b20b-9760-4f23-933f-1b12a757b72b
 
-	measure 'Latest Unemployment Rate %' =
+	measure 'Unemployment Rate' =
 			
 			VAR SelectedSex =
 			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
@@ -133,7 +133,7 @@ table 'Labour Force'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Latest Employment Persons (M)' =
+	measure 'Total Employment Count' =
 			
 			VAR LatestDate =
 			    CALCULATE(

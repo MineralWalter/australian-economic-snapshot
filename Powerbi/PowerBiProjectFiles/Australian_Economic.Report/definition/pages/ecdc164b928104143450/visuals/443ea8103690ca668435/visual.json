@@ -145,7 +145,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Australian CPI Price Level'"
+                  "Value": "'All Groups CPI Index'"
                 }
               }
             }

@@ -23,7 +23,7 @@
                       "Entity": "CPI"
                     }
                   },
-                  "Property": "Latest All Groups CPI Inflation"
+                  "Property": "Overall CPI Inflation"
                 }
               },
               "queryRef": "CPI.Latest All Groups CPI Inflation",

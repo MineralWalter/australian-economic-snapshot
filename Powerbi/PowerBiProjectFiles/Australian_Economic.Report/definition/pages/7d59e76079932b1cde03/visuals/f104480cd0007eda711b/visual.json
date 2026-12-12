@@ -112,23 +112,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "50a34cf12203b5fb96d8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dwellings"
-              }
-            },
-            "Property": "Mean Dwelling Price ($)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

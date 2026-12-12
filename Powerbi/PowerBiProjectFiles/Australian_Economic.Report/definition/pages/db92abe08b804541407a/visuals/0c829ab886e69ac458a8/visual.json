@@ -42,11 +42,11 @@
                       "Entity": "CPI"
                     }
                   },
-                  "Property": "CPI Category YoY %"
+                  "Property": "Latest Subcategory Inflation %"
                 }
               },
-              "queryRef": "CPI.CPI Category YoY %",
-              "nativeQueryRef": "CPI Category YoY %"
+              "queryRef": "CPI.Latest Subcategory Inflation %",
+              "nativeQueryRef": "Latest Subcategory Inflation %"
             }
           ]
         }
@@ -61,12 +61,13 @@
                     "Entity": "CPI"
                   }
                 },
-                "Property": "CPI Category YoY %"
+                "Property": "Latest Subcategory Inflation %"
               }
             },
             "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "objects": {

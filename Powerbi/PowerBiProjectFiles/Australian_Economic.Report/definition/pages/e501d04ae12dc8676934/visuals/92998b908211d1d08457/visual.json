@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "92998b908211d1d08457",
   "position": {
-    "x": 1188.1414259086675,
-    "y": 154.88350419384903,
+    "x": 1201.6839975844402,
+    "y": 155.35239371829826,
     "z": 3000,
-    "height": 143.55904673146054,
-    "width": 392.02662761283455,
+    "height": 142.25038460952612,
+    "width": 323.80679654536868,
     "tabOrder": 3000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Latest Employment Persons (M)"
+                  "Property": "Total Employment Count"
                 }
               },
               "queryRef": "Labour Force.Latest Employment Persons (M)",
-              "nativeQueryRef": "Latest Employment Persons (M)"
+              "nativeQueryRef": "Total Employment Count"
             }
           ]
         }

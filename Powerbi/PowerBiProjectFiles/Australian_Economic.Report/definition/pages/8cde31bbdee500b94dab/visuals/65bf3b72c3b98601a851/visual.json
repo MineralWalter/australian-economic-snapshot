@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "65bf3b72c3b98601a851",
   "position": {
     "x": 216,
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Employment and unemployment by sex | 2016-latest available",
+                    "value": "Employment, unemployment and participation rate by sex | 2016-latest available",
                     "textStyle": {
                       "fontSize": "24pt"
                     }

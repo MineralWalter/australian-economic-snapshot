@@ -144,7 +144,7 @@ table CPI
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'Latest All Groups CPI Inflation' =
+	measure 'Overall CPI Inflation' =
 			
 			VAR LatestDate =
 			    CALCULATE(
@@ -179,10 +179,11 @@ table CPI
 	measure 'Difference vs All Groups' =
 			
 			[Latest Selected CPI Inflation]
-			    - [Latest All Groups CPI Inflation]
+			    - [Overall CPI Inflation]
+		formatString: +0.0 "pp";-0.0 "pp";0.0 "pp"
 		lineageTag: 662e5854-b7d1-4458-b870-513a1112bba9
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	measure 'Selected Category CPI Inflation Trend' =
 			
