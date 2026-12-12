@@ -85,7 +85,7 @@ A few decisions took more care than simply adding fields to charts:
 - **Using the latest observation, not the largest value.** For KPI cards and the CPI subcategory ranking, the measure finds the latest date first and then retrieves the value for that date. This avoids displaying an earlier peak when the series has since fallen.
 - **Keeping CPI category levels.** The CPI category mapping distinguishes the main expenditure groups from their lower-level subcategories. That supports both the group comparison on Page 2 and the more detailed drillthrough on Page 5.
 
-The model and the Power Query steps are included in the Power BI Project file. More detail on the data preparation, measures and limitations is in [Data and Methodology](docs/data-and-methodology.md).
+The model and the Power Query steps are included in the Power BI Project file. The [project brief](docs/project-brief.md) sets out the questions and scope, while [Data and Methodology](docs/data-and-methodology.md) explains the source files, transformations, measures and limitations.
 
 ## Data sources
 
