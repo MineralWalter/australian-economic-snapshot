@@ -1,138 +1,84 @@
-\# Australian Economic Conditions: A Data Analysis and Power BI Project
+# Project Brief — Australian Economic Snapshot
 
+## Why I built it
 
+I wanted to build a Power BI report around a real question rather than make a collection of unrelated charts. The question was straightforward: what has been happening across Australia's prices, wages, labour market, housing and interest rates, and how can those indicators be explored together?
 
-\## 1. Project purpose
+The source data is publicly available, but it is spread across ABS and RBA releases. Each dataset has its own structure and reporting frequency. I wanted to bring the main series into one report without hiding those differences.
 
+## The problem this project addresses
 
+This project does not try to solve inflation, housing affordability or any other economic issue. It addresses a smaller analysis problem: it can take time to move between separate spreadsheets just to understand the latest position and the longer-term trend.
 
-This project brings together official Australian economic data from the Australian Bureau of Statistics (ABS) and the Reserve Bank of Australia (RBA) to examine changes in prices, wages, employment, monetary conditions and housing.
+The report provides one starting point for that exploration. It shows the latest available observations, gives each measure a visible reference period, and lets the reader move from an overall CPI comparison to a selected expenditure group and its subcategories.
 
+## Who the report is for
 
+The intended reader is someone who wants a clear overview of Australian economic indicators without having to work through several source workbooks first. That could be a general reader, a student, or someone doing entry-level business or economic analysis.
 
-The aim is to turn several separate economic datasets into a coherent, interactive report that helps readers understand how Australia's economic conditions have changed over time.
+The report is designed to be explored, but it should also make sense when viewed page by page.
 
+## Questions covered
 
+### Prices and wages
 
-\## 2. Intended audience
+- How has the All Groups CPI index changed over time?
+- How do annual CPI inflation rates differ between expenditure groups?
+- How have private- and public-sector wages changed over time?
+- How does annual wage growth compare with annual CPI inflation?
 
+### Labour market
 
+- How have employment, unemployment and participation changed?
+- How do the Persons, Males and Females series compare?
 
-Non-specialist readers and entry-level business or economic analysts who want a clear overview of Australian economic trends.
+### Housing and interest rates
 
+- How have mean dwelling prices and the number of dwellings changed?
+- How has the RBA cash rate target changed over the same broad period?
+- How does the selected region compare with the Australia total?
 
+### CPI detail
 
-\## 3. Key questions
+- How does a selected expenditure group compare with All Groups CPI?
+- Which subcategories have the highest latest year-on-year inflation?
+- What are the latest inflation and index values for those subcategories?
 
+## Scope and approach
 
+The report uses national-level ABS and RBA data from 2016 onwards where the relevant series provide that coverage. Some detailed monthly CPI category data has a shorter history than the quarterly CPI index series.
 
-\### Inflation and cost of living
+The finished report has five pages:
 
-\- How has overall consumer price inflation changed over time?
+1. Australia Now — a national overview.
+2. Prices & Cost of Living — CPI and wage-growth comparisons.
+3. Labour Market — employment, unemployment and participation.
+4. Housing & Interest Rates — dwelling prices, dwelling numbers and the RBA cash rate target.
+5. CPI Category Detail — a drillthrough page for an expenditure group selected on Page 2.
 
-\- Which CPI categories have experienced higher or lower rates of inflation?
+The data is prepared in Power Query, modelled in Power BI with a shared date table, and analysed using DAX measures. The source releases do not all have the same frequency, so the report keeps monthly and quarterly indicators distinct and labels their reference periods.
 
-\- How do category-level inflation trends compare with the overall CPI benchmark?
+## What is outside the scope
 
+- Forecasting inflation, employment, dwelling prices or interest rates.
+- Proving that movements in one indicator caused movements in another.
+- Estimating the cost of living for a particular household.
+- Measuring each CPI category's contribution to total inflation. The category chart shows inflation rates, not contribution weights.
+- Providing mortgage rates, individual wage outcomes or a full measure of housing affordability.
+- Replacing the original ABS and RBA releases.
 
+These boundaries matter. For example, WPI measures changes in the price of labour, not the take-home pay of every worker. Mean dwelling price is an average, not the price a typical buyer will pay. CPI is an economy-wide measure and will not match every household's spending pattern.
 
-\### Wages and purchasing power
+## Deliverables
 
-\- How has wage growth changed over time?
+- An interactive five-page Power BI report, including CPI drillthrough.
+- An editable PBIP project and a PBIX report export.
+- Source workbooks used by the model.
+- A README describing the project and its main findings.
+- Data and methodology notes covering transformations, measures and limitations.
 
-\- How does wage growth compare with consumer price inflation?
+## What I wanted to learn
 
-\- Has estimated real wage growth been positive or negative across different periods?
+I wanted practical experience bringing several official datasets into one model, working with monthly and quarterly observations, writing DAX measures that return the intended value, and building a report where the navigation and comparisons help the reader understand the data.
 
-
-
-\### Labour market
-
-\- How have employment and unemployment changed over time?
-
-\- Are there differences in employment and unemployment trends between males and females?
-
-
-
-\### Monetary conditions and housing
-
-\- How has the RBA cash rate changed over time?
-
-\- How have average dwelling prices changed over the same period?
-
-\- What patterns can be observed when comparing interest rates, inflation and dwelling prices?
-
-
-
-\## 4. Data scope
-
-
-
-The initial analysis will use the available national-level datasets:
-
-
-
-\- Consumer Price Index (CPI)
-
-\- Wage Price Index (WPI)
-
-\- Labour Force statistics
-
-\- RBA cash rate target
-
-\- Mean dwelling prices
-
-\- Australian population estimates
-
-
-
-The analysis will cover 2016 onwards where the available source data permits. The latest available date may differ between datasets.
-
-
-
-\## 5. Analysis objectives
-
-
-
-1\. Integrate the datasets into a consistent Power BI data model.
-
-2\. Validate data quality, date coverage, relationships and calculations.
-
-3\. Develop measures that accurately represent the economic indicators.
-
-4\. Compare related indicators using compatible reporting periods and clearly explained definitions.
-
-5\. Present the findings through an interactive dashboard with useful visual comparisons and concise explanations.
-
-
-
-\## 6. Scope limitations
-
-
-
-\- The project is descriptive and exploratory, not a forecasting model.
-
-\- Observed relationships between indicators should not be presented as proof of causation.
-
-\- National-level trends should not be generalised to every household, industry or region.
-
-\- Comparisons between wage growth and CPI are estimates and do not represent the experience of every household.
-
-\- Any additional analysis must be supported by the underlying data.
-
-
-
-\## 7. Deliverables
-
-
-
-\- An interactive Power BI report.
-
-\- A documented and validated data model.
-
-\- Clearly defined DAX measures and analysis.
-
-\- Documented data sources, transformations and limitations.
-
-\- A GitHub README explaining the project, key findings and technical implementation.
-
+The finished report is descriptive and exploratory. The aim is to make official data easier to inspect and compare, while being clear about what the data can and cannot tell us.
