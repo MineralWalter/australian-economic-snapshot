@@ -35,7 +35,7 @@ Population.xlsx is also in the source folder, and a Population table remains in 
 
 The monthly CPI query reads the source workbook sheets, skips publication metadata, keeps the observation fields and reshapes the data so each row represents a category, measure, date and value. It uses the ABS series description to identify the CPI category and distinguish index numbers from year-on-year percentage changes.
 
-The query combines the relevant CPI data and joins it to the CPI level mapping. The mapping assigns category levels and parent expenditure groups. This is what lets the report move from the main expenditure groups on Page 2 to their subcategories on the drillthrough page.
+The monthly CPI series in this report uses the ABS weighted average of eight capital cities, which is the national monthly measure. The query combines the relevant CPI data and joins it to the CPI level mapping. The mapping assigns category levels and parent expenditure groups. This is what lets the report move from the main expenditure groups on Page 2 to their subcategories on the drillthrough page.
 
 The longer quarterly All Groups CPI index is loaded separately into CPI_from2016. Keeping it separate preserves the distinction between the monthly category dataset and the quarterly index history.
 
