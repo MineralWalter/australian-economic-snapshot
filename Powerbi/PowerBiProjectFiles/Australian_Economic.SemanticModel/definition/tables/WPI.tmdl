@@ -28,6 +28,40 @@ table WPI
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'WPI YoY Growth %' =
+			
+			DIVIDE(
+			    MAX('WPI'[YoY Change %]),
+			    100
+			)
+		lineageTag: 67e52614-ff9c-42fc-8963-70c4957f6188
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'WPI Private YoY %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        MAX('WPI'[YoY Change %]),
+			        'WPI'[Sector] = "Private"
+			    ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b9a3e143-7919-4d9d-977c-bbd14d43c8c9
+
+	measure 'WPI Public YoY %' =
+			
+			DIVIDE(
+			    CALCULATE(
+			        MAX('WPI'[YoY Change %]),
+			        'WPI'[Sector] = "Public"
+			    ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: aa182663-a0db-4d0f-a793-ccb05b6320f6
+
 	column Quarter
 		dataType: string
 		lineageTag: a794ff59-124f-40c2-9df9-653259b695f3

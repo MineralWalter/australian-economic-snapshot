@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2b776d8008d40540154c",
   "position": {
-    "x": 1153.9902209770391,
-    "y": 152.19314709174921,
+    "x": 47.853015577153514,
+    "y": 157.66302755957929,
     "z": 4000,
-    "height": 144,
-    "width": 336,
+    "height": 140,
+    "width": 335,
     "tabOrder": 4000
   },
   "visual": {
@@ -20,34 +20,19 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CPI_from2016"
+                      "Entity": "CPI"
                     }
                   },
-                  "Property": "CPI Inflation"
+                  "Property": "Latest All Groups CPI Inflation"
                 }
               },
-              "queryRef": "CPI_from2016.Latest CPI YoY %",
-              "nativeQueryRef": "CPI Inflation"
+              "queryRef": "CPI.Latest All Groups CPI Inflation",
+              "nativeQueryRef": "Latest All Groups CPI Inflation"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "CPI_from2016"
-                  }
-                },
-                "Property": "CPI Inflation"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },
@@ -58,7 +43,23 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "35D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }

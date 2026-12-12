@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "e43175836c31b80a19c0",
+  "name": "443ea8103690ca668435",
   "position": {
-    "x": 96.000000000000014,
-    "y": 96.000000000000014,
-    "z": 1000,
-    "height": 288,
-    "width": 792,
-    "tabOrder": 1000
+    "x": 1140,
+    "y": 120,
+    "z": 4000,
+    "height": 285,
+    "width": 685,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "lineChart",
@@ -42,11 +42,11 @@
                       "Entity": "CPI_from2016"
                     }
                   },
-                  "Property": "CPI YoY %"
+                  "Property": "CPI Quarterly Index"
                 }
               },
-              "queryRef": "CPI_from2016.CPI YoY %",
-              "nativeQueryRef": "CPI YoY %"
+              "queryRef": "CPI_from2016.CPI Quarterly Index",
+              "nativeQueryRef": "CPI Quarterly Index"
             }
           ]
         }
@@ -71,47 +71,6 @@
       }
     },
     "objects": {
-      "valueAxis": [
-        {
-          "properties": {
-            "showAxisTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Inflation (%)'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
-                }
-              }
-            },
-            "roundRange": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -125,7 +84,53 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year'"
+                  "Value": "'Quarter'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Index points'"
+                }
+              }
+            },
+            "gridlineTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.1
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
                 }
               }
             }
@@ -134,26 +139,26 @@
       ]
     },
     "visualContainerObjects": {
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI Inflation Over Time'"
+                  "Value": "'Australian CPI Price Level'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'All Groups CPI, Australia | Quarterly, 2016 - September 2026'"
                 }
               }
             }
@@ -162,37 +167,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c174174c1a19723750d2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI_from2016"
-              }
-            },
-            "Property": "CPI YoY %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "a5399ee8f92076ba8635",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8a4894cbc01451d30cc2",
+  "position": {
+    "x": 839.78202614966813,
+    "y": 148.06683092638886,
+    "z": 8000,
+    "height": 198.89574303544771,
+    "width": 282.87394565041456,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Labour Force"
+                    }
+                  },
+                  "Property": "Latest Participation Rate %"
+                }
+              },
+              "queryRef": "Labour Force.Latest Participation Rate %",
+              "nativeQueryRef": "Latest Participation Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

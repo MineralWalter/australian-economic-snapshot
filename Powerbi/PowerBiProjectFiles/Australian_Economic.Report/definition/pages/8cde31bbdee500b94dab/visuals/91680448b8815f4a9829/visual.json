@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "d45c549f7c70ce107ee3",
+  "name": "91680448b8815f4a9829",
   "position": {
-    "x": 992,
-    "y": 96,
-    "z": 2000,
-    "height": 320,
-    "width": 832,
-    "tabOrder": 2000
+    "x": 1173.4848839091414,
+    "y": 563.53793860043515,
+    "z": 5000,
+    "height": 444.20049277916655,
+    "width": 698.34505332446088,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "lineChart",
@@ -39,14 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "CPI_from2016"
+                      "Entity": "Labour Force"
                     }
                   },
-                  "Property": "CPI Quarterly Index"
+                  "Property": "Participation Rate %"
                 }
               },
-              "queryRef": "CPI_from2016.CPI Quarterly Index",
-              "nativeQueryRef": "CPI Quarterly Index"
+              "queryRef": "Labour Force.Participation Rate %",
+              "nativeQueryRef": "Participation Rate %"
             }
           ]
         }
@@ -84,7 +84,7 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year'"
+                  "Value": "'Month'"
                 }
               }
             }
@@ -100,32 +100,64 @@
                   "Value": "true"
                 }
               }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Participation rate (%)'"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D97706'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "gridlineTransparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
             }
           }
         }
       ]
     },
     "visualContainerObjects": {
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "title": [
         {
           "properties": {
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI Index Over Time'"
+                  "Value": "'\tLabour Force Participation Rate'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seasonally adjusted, monthly | Australia'"
                 }
               }
             }
@@ -134,37 +166,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "53f479406264b2d23b8f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI_from2016"
-              }
-            },
-            "Property": "CPI Quarterly Index"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "7deee58eadd3df8f03db",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

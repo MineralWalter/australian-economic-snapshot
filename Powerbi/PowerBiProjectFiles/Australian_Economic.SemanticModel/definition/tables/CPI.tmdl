@@ -76,24 +76,27 @@ table CPI
 
 		annotation PBI_FormatHint = {"isCustom":true}
 
-	measure 'Latest Selected CPI Index' =
+	measure 'Latest Subcategory CPI Index' =
 			
 			VAR LatestDate =
 			    CALCULATE(
 			        MAX('CPI'[Date]),
+			        REMOVEFILTERS('DimDate'),
 			        REMOVEFILTERS('CPI'[Date]),
-			        'CPI'[Level] = 1
+			        'CPI'[Measure] = "Index numbers IN",
+			        'CPI'[Level] = 2
 			    )
 			RETURN
 			    CALCULATE(
 			        MAX('CPI'[Value]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('CPI'[Date]),
 			        'CPI'[Measure] = "Index numbers IN",
-			        'CPI'[Level] = 1,
+			        'CPI'[Level] = 2,
 			        'CPI'[Date] = LatestDate
 			    )
+		formatString: 0.0
 		lineageTag: 72e16261-7ad1-44f9-ad70-218bfab4ed97
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Measure 2'
 		lineageTag: 487ffbee-1e63-4d5b-9de7-d4fe5a074a6a
@@ -140,6 +143,108 @@ table CPI
 		lineageTag: 98de4f91-c0d8-42c5-92d0-7211dac8106b
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest All Groups CPI Inflation' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('CPI'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('CPI'[Date]),
+			        REMOVEFILTERS('CPI'[CPI Category]),
+			        REMOVEFILTERS('CPI'[Parent Category]),
+			        REMOVEFILTERS('CPI'[Level]),
+			        'CPI'[Measure] = "Percentage change from previous year PCT",
+			        'CPI'[CPI Category] = "All groups CPI",
+			        'CPI'[Level] = 0
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('CPI'[Value]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('CPI'[Date]),
+			        REMOVEFILTERS('CPI'[CPI Category]),
+			        REMOVEFILTERS('CPI'[Parent Category]),
+			        REMOVEFILTERS('CPI'[Level]),
+			        'CPI'[Measure] = "Percentage change from previous year PCT",
+			        'CPI'[CPI Category] = "All groups CPI",
+			        'CPI'[Level] = 0,
+			        'CPI'[Date] = LatestDate
+			    )
+		formatString: 0.0"%"
+		lineageTag: f1a917ee-dca0-4f7a-899d-60117eacb188
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Difference vs All Groups' =
+			
+			[Latest Selected CPI Inflation]
+			    - [Latest All Groups CPI Inflation]
+		lineageTag: 662e5854-b7d1-4458-b870-513a1112bba9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Selected Category CPI Inflation Trend' =
+			
+			CALCULATE(
+			    MAX('CPI'[Value]),
+			    'CPI'[Measure] = "Percentage change from previous year PCT",
+			    'CPI'[Level] = 1
+			)
+		lineageTag: 8c36c7f4-e553-4556-98f0-d130f33363d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'All Groups CPI Inflation Trend' =
+			
+			CALCULATE(
+			    MAX('CPI'[Value]),
+			    REMOVEFILTERS('CPI'[CPI Category]),
+			    REMOVEFILTERS('CPI'[Parent Category]),
+			    REMOVEFILTERS('CPI'[Level]),
+			    'CPI'[CPI Category] = "All groups CPI",
+			    'CPI'[Level] = 0,
+			    'CPI'[Measure] = "Percentage change from previous year PCT"
+			)
+		lineageTag: e0556ea2-d635-4dc8-ad94-a6dba1fb06cc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Latest Subcategory Inflation %' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('CPI'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('CPI'[Date]),
+			        'CPI'[Measure] = "Percentage change from previous year PCT",
+			        'CPI'[Level] = 2
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('CPI'[Value]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('CPI'[Date]),
+			        'CPI'[Measure] = "Percentage change from previous year PCT",
+			        'CPI'[Level] = 2,
+			        'CPI'[Date] = LatestDate
+			    )
+		formatString: 0.0"%"
+		lineageTag: 970bdead-2d09-47e5-96ce-389d22c39f74
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'CPI Detail Page Title' =
+			
+			VAR SelectedCategory =
+			    SELECTEDVALUE('CPI'[Parent Category])
+			RETURN
+			    IF(
+			        NOT ISBLANK(SelectedCategory),
+			        SelectedCategory & " — CPI Detail",
+			        "CPI Category Detail"
+			    )
+		lineageTag: d7ddb1c3-c06e-41da-b87d-e2953e68c761
 
 	column Value
 		dataType: double

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bfb0a8336a981d01ba26",
   "position": {
-    "x": 960,
-    "y": 360,
+    "x": 953.37931034482767,
+    "y": 357.05711622953004,
     "z": 7000,
-    "height": 600,
-    "width": 936,
+    "height": 603.99993896484375,
+    "width": 935,
     "tabOrder": 7000
   },
   "visual": {
@@ -42,11 +42,11 @@
                       "Entity": "Labour Force"
                     }
                   },
-                  "Property": "Employment (M)"
+                  "Property": "Employment by Sex (M)"
                 }
               },
-              "queryRef": "Labour Force.Employment (M)",
-              "nativeQueryRef": "Employment (M)"
+              "queryRef": "Labour Force.Employment by Sex (M)",
+              "nativeQueryRef": "Employment by Sex (M)"
             }
           ]
         }
@@ -107,6 +107,25 @@
                   "Value": "'Employment (millions)'"
                 }
               }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -119,7 +138,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seasonally adjusted | Persons | Monthly, 2016 - October 2026'"
                 }
               }
             }
@@ -132,7 +158,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total Employment Over Time'"
+                  "Value": "'Employment Over Time'"
                 }
               }
             }
@@ -197,34 +223,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "e3570e0d197202253e4b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b26d1ce50de8a7f80e1d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Labour Force"
-              }
-            },
-            "Property": "Employment (M)"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

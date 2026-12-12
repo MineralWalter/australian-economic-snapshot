@@ -32,6 +32,26 @@ table 'Cash Rate'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Latest Wage Growth %' =
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('WPI'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('WPI'[Date]),
+			        'WPI'[Sector] = "Private and public"
+			    )
+			RETURN
+			    CALCULATE(
+			        MAX('WPI'[YoY Change %]) / 100,
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('WPI'[Date]),
+			        'WPI'[Sector] = "Private and public",
+			        'WPI'[Date] = LatestDate
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1a311146-f316-4748-95a7-f9f72133989a
+
 	column Date
 		dataType: dateTime
 		formatString: Long Date

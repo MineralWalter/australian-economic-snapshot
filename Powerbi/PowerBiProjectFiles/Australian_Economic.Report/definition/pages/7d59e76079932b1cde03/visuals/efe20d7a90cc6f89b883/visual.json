@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
-  "name": "c57fef77326ad779a895",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "efe20d7a90cc6f89b883",
   "position": {
-    "x": 192.00000000000003,
-    "y": 336,
-    "z": 1000,
-    "height": 672,
-    "width": 1512,
-    "tabOrder": 1000
+    "x": 1155,
+    "y": 560,
+    "z": 7000,
+    "height": 427.5,
+    "width": 722.5,
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "lineChart",
@@ -39,31 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Population"
+                      "Entity": "Cash Rate"
                     }
                   },
-                  "Property": "Population"
+                  "Property": "Cash Rate Target"
                 }
               },
-              "queryRef": "Population.Population",
-              "nativeQueryRef": "Population Over Time",
-              "displayName": "Population Over Time"
-            }
-          ],
-          "fieldParameters": [
-            {
-              "parameterExpr": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Economic Metric"
-                    }
-                  },
-                  "Property": "Economic Metric"
-                }
-              },
-              "index": 0,
-              "length": 1
+              "queryRef": "Cash Rate.Cash Rate Target",
+              "nativeQueryRef": "Cash Rate Target"
             }
           ]
         }
@@ -88,19 +71,6 @@
       }
     },
     "objects": {
-      "legend": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
       "categoryAxis": [
         {
           "properties": {
@@ -130,6 +100,32 @@
                   "Value": "true"
                 }
               }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cash rate target (%)'"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -141,18 +137,8 @@
           "properties": {
             "text": {
               "expr": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Economic Metric"
-                        }
-                      },
-                      "Property": "Economic Metric"
-                    }
-                  },
-                  "Function": 3
+                "Literal": {
+                  "Value": "'RBA Cash Rate Target'"
                 }
               }
             }
@@ -162,22 +148,10 @@
       "subTitle": [
         {
           "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Economic Metric"
-                    }
-                  },
-                  "Property": "Economic Metric Unit"
+                "Literal": {
+                  "Value": "'Official cash rate target | Australia'"
                 }
               }
             }

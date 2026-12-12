@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f6987c95991b67cbc92d",
   "position": {
-    "x": 48.000000000000007,
-    "y": 216,
+    "x": 1097.40822743595,
+    "y": 146.32109699146,
     "z": 1000,
-    "height": 456,
-    "width": 840,
+    "height": 416.10061956946436,
+    "width": 749.89562208123243,
     "tabOrder": 1000
   },
   "visual": {
@@ -42,11 +42,25 @@
                       "Entity": "CPI"
                     }
                   },
-                  "Property": "CPI Category YoY %"
+                  "Property": "Selected Category CPI Inflation Trend"
                 }
               },
-              "queryRef": "CPI.CPI Category YoY %",
-              "nativeQueryRef": "CPI Category YoY %"
+              "queryRef": "CPI.Selected Category CPI Inflation Trend",
+              "nativeQueryRef": "Selected Category CPI Inflation Trend"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "All Groups CPI Inflation Trend"
+                }
+              },
+              "queryRef": "CPI.All Groups CPI Inflation Trend",
+              "nativeQueryRef": "All Groups CPI Inflation Trend"
             }
           ]
         }
@@ -85,6 +99,25 @@
               "expr": {
                 "Literal": {
                   "Value": "'CPI Inflation (% YoY)'"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
                 }
               }
             }
@@ -185,34 +218,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "634a215fd557340eeadc",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e62cfc8a5b0fffb471db",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "CPI Category YoY %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "54e6e9c16ab102e2ccd3",
   "position": {
-    "x": 552,
-    "y": 696,
-    "z": 6000,
-    "height": 216,
-    "width": 312,
-    "tabOrder": 6000
+    "x": 691.56793128575634,
+    "y": 192.41972743763469,
+    "z": 4000,
+    "height": 116.2138947890665,
+    "width": 228.61749794570457,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,78 @@
                       "Entity": "CPI"
                     }
                   },
-                  "Property": "Latest Selected CPI Index"
+                  "Property": "Difference vs All Groups"
                 }
               },
-              "queryRef": "CPI.Latest Selected CPI Index",
-              "nativeQueryRef": "Latest Selected CPI Index"
+              "queryRef": "CPI.CPI Inflation Difference (pp)",
+              "nativeQueryRef": "Difference vs All Groups"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "CPI"
-                  }
-                },
-                "Property": "Latest Selected CPI Index"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
+    },
+    "objects": {
+      "label": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "''"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

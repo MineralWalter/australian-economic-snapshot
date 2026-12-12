@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "bd07de40a13e5892ae13",
   "position": {
-    "x": 984,
-    "y": 696,
-    "z": 7000,
-    "height": 336,
-    "width": 840,
-    "tabOrder": 7000
+    "x": 36.580274247865,
+    "y": 400.09674958602341,
+    "z": 5000,
+    "height": 610.43332651124717,
+    "width": 1042.5378160641524,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -36,19 +36,17 @@
           "projections": [
             {
               "field": {
-                "NativeVisualCalculation": {
-                  "Language": "dax",
-                  "Expression": "IF(ISATLEVEL([CPI Category]), [CPI Category YoY %_Base], BLANK())",
-                  "Name": "CPI Category YoY %"
-                },
-                "Annotations": {
-                  "customTotalMetadata": {
-                    "baseQueryName": "CPI.CPI Category YoY %"
-                  }
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Latest Subcategory Inflation %"
                 }
               },
-              "queryRef": "select",
-              "nativeQueryRef": "CPI Category YoY %"
+              "queryRef": "CPI.Latest Subcategory Inflation %",
+              "nativeQueryRef": "Latest Subcategory Inflation %"
             },
             {
               "field": {
@@ -58,13 +56,11 @@
                       "Entity": "CPI"
                     }
                   },
-                  "Property": "CPI Category YoY %"
+                  "Property": "Latest Subcategory CPI Index"
                 }
               },
-              "queryRef": "CPI.CPI Category YoY %",
-              "nativeQueryRef": "CPI Category YoY %_Base",
-              "hidden": true,
-              "displayName": "CPI Category YoY %_Base"
+              "queryRef": "CPI.Latest Subcategory CPI Index",
+              "nativeQueryRef": "Latest Subcategory CPI Index"
             }
           ]
         }
@@ -73,15 +69,13 @@
         "sort": [
           {
             "field": {
-              "NativeVisualCalculation": {
-                "Language": "dax",
-                "Expression": "IF(ISATLEVEL([CPI Category]), [CPI Category YoY %_Base], BLANK())",
-                "Name": "CPI Category YoY %"
-              },
-              "Annotations": {
-                "customTotalMetadata": {
-                  "baseQueryName": "CPI.CPI Category YoY %"
-                }
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "CPI"
+                  }
+                },
+                "Property": "Latest Subcategory Inflation %"
               }
             },
             "direction": "Descending"
@@ -157,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI Category Breakdown'"
+                  "Value": "'Subcategory Breakdown'"
                 }
               }
             }
@@ -217,6 +211,63 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "5b784becde28c2eb61c4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "CPI Category YoY %"
+          }
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      },
+      {
+        "name": "5acd7904245ec04936cd",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "CPI Category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d2c9cbc6e37a4c486496",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "Latest Subcategory Inflation %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "c3dd3474da699cb700f7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "CPI"
+              }
+            },
+            "Property": "Latest Subcategory CPI Index"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

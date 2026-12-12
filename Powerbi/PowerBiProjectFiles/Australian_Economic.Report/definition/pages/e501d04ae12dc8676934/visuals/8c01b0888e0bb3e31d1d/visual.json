@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8c01b0888e0bb3e31d1d",
+  "position": {
+    "x": 49.0471146317874,
+    "y": 299.94197024823836,
+    "z": 9000,
+    "height": 32.069267259245613,
+    "width": 1407.274904435131,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Monthly indicators: October 2026 | Wage data: September quarter 2026 | Cash rate: effective 4 November 2026",
+                    "textStyle": {
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

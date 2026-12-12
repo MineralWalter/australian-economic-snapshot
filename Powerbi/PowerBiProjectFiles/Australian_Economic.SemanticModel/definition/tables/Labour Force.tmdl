@@ -156,6 +156,48 @@ table 'Labour Force'
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Participation Rate %' =
+			
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			RETURN
+			    DIVIDE(
+			        CALCULATE(
+			            MAX('Labour Force'[Value]),
+			            'Labour Force'[Measure] = "Participation rate",
+			            'Labour Force'[Sex] = SelectedSex
+			        ),
+			        100
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5b2979db-7f97-4df2-87f6-79001d681603
+
+	measure 'Latest Participation Rate %' =
+			
+			VAR SelectedSex =
+			    SELECTEDVALUE('Labour Force'[Sex], "Persons")
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Labour Force'[Date]),
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Participation rate",
+			        'Labour Force'[Sex] = SelectedSex
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        MAX('Labour Force'[Value]) / 100,
+			        REMOVEFILTERS('DimDate'),
+			        REMOVEFILTERS('Labour Force'[Date]),
+			        'Labour Force'[Measure] = "Participation rate",
+			        'Labour Force'[Sex] = SelectedSex,
+			        'Labour Force'[Date] = LatestDate
+			    )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 6842592f-690c-47b0-99de-d8953449ea5d
+
 	column Measure
 		dataType: string
 		lineageTag: 572e01e8-148a-4564-b453-4f385d3ab3dd

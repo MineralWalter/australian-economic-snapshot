@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "2d76a59239bdd959008d",
   "position": {
-    "x": 984,
-    "y": 432,
-    "z": 5000,
-    "height": 552,
-    "width": 840,
-    "tabOrder": 5000
+    "x": 1140,
+    "y": 432.5,
+    "z": 1000,
+    "height": 552.5,
+    "width": 685,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -247,34 +247,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "719c014b72e08a551d7e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "Parent Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "473beea1fa449d6ccd6c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "Latest CPI Category YoY %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

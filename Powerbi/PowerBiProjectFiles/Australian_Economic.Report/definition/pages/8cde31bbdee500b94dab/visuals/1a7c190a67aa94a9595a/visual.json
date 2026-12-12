@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "1a7c190a67aa94a9595a",
+  "position": {
+    "x": 46.409006708271136,
+    "y": 148.06683092638886,
+    "z": 6000,
+    "height": 198.89574303544771,
+    "width": 280.66399295002066,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Labour Force"
+                    }
+                  },
+                  "Property": "Latest Employment by Sex (M)"
+                }
+              },
+              "queryRef": "Labour Force.Latest Employment by Sex (M)",
+              "nativeQueryRef": "Latest Employment by Sex (M)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

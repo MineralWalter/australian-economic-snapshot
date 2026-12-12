@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5969cbf1beaeb3e80a26",
   "position": {
-    "x": 1008.0000000000001,
-    "y": 168,
+    "x": 46.409006708271136,
+    "y": 422.10096577522796,
     "z": 1000,
-    "height": 408,
-    "width": 864,
+    "height": 585.6374656043738,
+    "width": 1074.0370123914176,
     "tabOrder": 1000
   },
   "visual": {
@@ -29,24 +29,6 @@
               "queryRef": "DimDate.Date",
               "nativeQueryRef": "Date",
               "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Labour Force"
-                    }
-                  },
-                  "Property": "Sex"
-                }
-              },
-              "queryRef": "Labour Force.Sex",
-              "nativeQueryRef": "Sex"
             }
           ]
         },
@@ -125,6 +107,24 @@
                   "Value": "'Employment (millions)'"
                 }
               }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D97706'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
             }
           }
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Employment by Sex Over Time'"
+                  "Value": "'Employment Over Time'"
                 }
               }
             }
@@ -150,7 +150,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Seasonally adjusted monthly employment'"
                 }
               }
             }
@@ -220,7 +227,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       },
       {
         "name": "1f17b33a2256624ed304",

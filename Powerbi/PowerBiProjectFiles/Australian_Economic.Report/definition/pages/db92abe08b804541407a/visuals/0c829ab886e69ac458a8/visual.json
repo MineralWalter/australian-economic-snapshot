@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0c829ab886e69ac458a8",
   "position": {
-    "x": 984,
-    "y": 216,
+    "x": 1097.40822743595,
+    "y": 596.71572366829776,
     "z": 2000,
-    "height": 456,
-    "width": 840,
+    "height": 413.81435242897277,
+    "width": 749.89562208123243,
     "tabOrder": 2000
   },
   "visual": {
@@ -131,7 +131,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Latest year-on-year change | October 2026'"
                 }
               }
             }
@@ -144,7 +151,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CPI Inflation by Category'"
+                  "Value": "'Annual Inflation by Subcategory'"
                 }
               }
             }
@@ -204,34 +211,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "ff701fd825941dd3273e",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "CPI Category"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f03ed1c72624148f3599",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "CPI"
-              }
-            },
-            "Property": "CPI Category YoY %"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

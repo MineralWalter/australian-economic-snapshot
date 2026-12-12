@@ -12,6 +12,54 @@ table Dwellings
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Mean Dwelling Price ($)' =
+			
+			VAR SelectedRegion =
+			    SELECTEDVALUE('Dwellings'[Region], "Australia")
+			
+			VAR LatestDate =
+			    CALCULATE(
+			        MAX('Dwellings'[Date]),
+			        'Dwellings'[Measure] =
+			            "Mean price of residential dwellings",
+			        'Dwellings'[Region] = SelectedRegion
+			    )
+			
+			RETURN
+			    CALCULATE(
+			        MAX('Dwellings'[Value]) * 1000,
+			        'Dwellings'[Measure] =
+			            "Mean price of residential dwellings",
+			        'Dwellings'[Region] = SelectedRegion,
+			        'Dwellings'[Date] = LatestDate
+			    )
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4d468341-2a0b-4bca-8056-6bc4ec7e1d5b
+
+	measure 'Number of Residential Dwellings (000s)' =
+			
+			VAR SelectedRegion =
+			    SELECTEDVALUE('Dwellings'[Region], "Australia")
+			RETURN
+			    CALCULATE(
+			        MAX('Dwellings'[Value]),
+			        'Dwellings'[Measure] = "Number of residential dwellings",
+			        'Dwellings'[Region] = SelectedRegion
+			    )
+		formatString: #,0
+		lineageTag: 687f4484-4946-4e38-8cd6-a4b60d0e8694
+
+	measure 'Residential Dwellings (M)' =
+			
+			DIVIDE(
+			    [Number of Residential Dwellings (000s)],
+			    1000
+			)
+		formatString: 0.0"M"
+		lineageTag: d7935ffe-11c2-46de-be09-db350e9af011
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
 	column Measure
 		dataType: string
 		lineageTag: c8dec585-23f9-4132-8941-e0fec9b6e571

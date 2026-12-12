@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f1b5fa100a30a1a8da3a",
   "position": {
-    "x": 48.000000000000007,
-    "y": 168,
+    "x": 1173.4848839091414,
+    "y": 148.06683092638886,
     "z": 2000,
-    "height": 408,
-    "width": 864,
+    "height": 364.6421955649875,
+    "width": 698.34505332446088,
     "tabOrder": 2000
   },
   "visual": {
@@ -29,24 +29,6 @@
               "queryRef": "DimDate.Date",
               "nativeQueryRef": "Date",
               "active": true
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Labour Force"
-                    }
-                  },
-                  "Property": "Sex"
-                }
-              },
-              "queryRef": "Labour Force.Sex",
-              "nativeQueryRef": "Sex"
             }
           ]
         },
@@ -105,6 +87,24 @@
                   "Value": "'Unemployment Rate (%)'"
                 }
               }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D97706'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
             }
           }
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Unemployment Rate Over Time'"
+                  "Value": "'Unemployment Rate'"
                 }
               }
             }
@@ -150,7 +150,14 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Unemployed people as a share of the labour force'"
                 }
               }
             }
@@ -291,7 +298,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       },
       {
         "name": "f2d6d0ff36a958091a52",

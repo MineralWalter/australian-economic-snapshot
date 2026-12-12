@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "92f9c81263183e0ae019",
   "position": {
-    "x": 17.385353646627287,
-    "y": 152.19314709174921,
+    "x": 799.71195579816288,
+    "y": 155.66302755957932,
     "z": 1000,
     "height": 144,
     "width": 360,
@@ -58,7 +58,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "35D"
                 }
               }
             }
@@ -76,6 +76,22 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]

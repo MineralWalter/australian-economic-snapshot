@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "77a447f1b7f2399dfd01",
+  "position": {
+    "x": 368.77275104912405,
+    "y": 192.55090595984734,
+    "z": 6000,
+    "height": 118.1190406052807,
+    "width": 262.91012263756028,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CPI"
+                    }
+                  },
+                  "Property": "Latest All Groups CPI Inflation"
+                }
+              },
+              "queryRef": "CPI.Latest All Groups CPI Inflation",
+              "nativeQueryRef": "Latest All Groups CPI Inflation"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

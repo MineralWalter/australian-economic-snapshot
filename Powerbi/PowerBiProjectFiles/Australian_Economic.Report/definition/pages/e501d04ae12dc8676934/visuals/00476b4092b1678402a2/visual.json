@@ -1,9 +1,9 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "00476b4092b1678402a2",
   "position": {
-    "x": 404.25364275676452,
-    "y": 152.19314709174921,
+    "x": 411.28248568765821,
+    "y": 156.44255092530955,
     "z": 2000,
     "height": 144,
     "width": 360,
@@ -20,34 +20,19 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Population"
+                      "Entity": "Cash Rate"
                     }
                   },
-                  "Property": "Population"
+                  "Property": "Latest Wage Growth %"
                 }
               },
-              "queryRef": "Population.Population (M)",
-              "nativeQueryRef": "Population"
+              "queryRef": "Cash Rate.Latest Wage Growth %",
+              "nativeQueryRef": "Latest Wage Growth %"
             }
           ]
         }
       },
       "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Population"
-                  }
-                },
-                "Property": "Population"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
         "isDefaultSort": true
       }
     },
@@ -58,7 +43,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "42D"
+                  "Value": "35D"
                 }
               }
             }
@@ -102,6 +87,13 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
                 }
               }
             }

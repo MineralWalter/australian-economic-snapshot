@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "4993b5737da5e7396720",
   "position": {
     "x": 0,
     "y": 0,
-    "z": 2000,
+    "z": 0,
     "height": 168,
     "width": 1920,
-    "tabOrder": 2000
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Economic Explorer",
+                    "value": "Housing & Interest Rates",
                     "textStyle": {
                       "fontSize": "36pt"
                     }
@@ -30,7 +30,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Explore major Australian economic indicators over time",
+                    "value": "How have Australian dwelling prices and monetary policy changed?",
                     "textStyle": {
                       "fontSize": "24pt"
                     }

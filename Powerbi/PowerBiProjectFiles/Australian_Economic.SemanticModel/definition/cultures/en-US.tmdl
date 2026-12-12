@@ -3849,7 +3849,7 @@ cultureInfo en-US
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "CPI",
-			          "ConceptualProperty": "Latest Selected CPI Index"
+			          "ConceptualProperty": "Latest Subcategory CPI Index"
 			        }
 			      },
 			      "State": "Generated",

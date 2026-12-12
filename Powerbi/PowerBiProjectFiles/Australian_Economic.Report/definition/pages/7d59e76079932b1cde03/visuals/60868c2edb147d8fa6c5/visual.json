@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "2f5a3ee1d728aca10b9a",
+  "name": "60868c2edb147d8fa6c5",
   "position": {
-    "x": 96.000000000000014,
-    "y": 768,
-    "z": 4000,
-    "height": 288,
-    "width": 792,
-    "tabOrder": 4000
+    "x": 90,
+    "y": 375,
+    "z": 8000,
+    "height": 612.5,
+    "width": 987.5,
+    "tabOrder": 8000
   },
   "visual": {
     "visualType": "lineChart",
@@ -42,11 +42,11 @@
                       "Entity": "Dwellings"
                     }
                   },
-                  "Property": "Mean Dwelling Price"
+                  "Property": "Mean Dwelling Price ($)"
                 }
               },
-              "queryRef": "Dwellings.Mean Dwelling Price",
-              "nativeQueryRef": "Mean Dwelling Price"
+              "queryRef": "Dwellings.Mean Dwelling Price ($)",
+              "nativeQueryRef": "Mean Dwelling Price ($)"
             }
           ]
         }
@@ -84,7 +84,26 @@
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean dwelling price ($''000)'"
+                  "Value": "'Mean dwelling price (AUD)'"
+                }
+              }
+            },
+            "gridlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "'dotted'"
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
                 }
               }
             }
@@ -119,14 +138,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Mean Dwelling Price Over Time'"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+                  "Value": "'Mean Residential Dwelling Price'"
                 }
               }
             }
@@ -136,10 +148,10 @@
       "subTitle": [
         {
           "properties": {
-            "show": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Average dwelling price . selected region | Quarterly'"
                 }
               }
             }
@@ -148,37 +160,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "a14b5c550e15ba570805",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "20de01531ded4b61038f",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dwellings"
-              }
-            },
-            "Property": "Mean Dwelling Price"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "2fa6d0516475b0408530",
+  "name": "b14cc870c25b82d2afa7",
   "position": {
-    "x": 96.000000000000014,
-    "y": 432,
+    "x": 1155,
+    "y": 165,
     "z": 3000,
-    "height": 288,
-    "width": 792,
+    "height": 375,
+    "width": 722.5,
     "tabOrder": 3000
   },
   "visual": {
@@ -39,28 +39,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "WPI"
+                      "Entity": "Dwellings"
                     }
                   },
-                  "Property": "WPI Public QoQ %"
+                  "Property": "Residential Dwellings (M)"
                 }
               },
-              "queryRef": "WPI.WPI Public QoQ %",
-              "nativeQueryRef": "WPI Public QoQ %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "WPI"
-                    }
-                  },
-                  "Property": "WPI Private QoQ %"
-                }
-              },
-              "queryRef": "WPI.WPI Private QoQ %",
-              "nativeQueryRef": "WPI Private QoQ %"
+              "queryRef": "Dwellings.Residential Dwellings (M)",
+              "nativeQueryRef": "Residential Dwellings (M)"
             }
           ]
         }
@@ -115,37 +101,22 @@
                 }
               }
             },
-            "titleText": {
+            "gridlineStyle": {
               "expr": {
                 "Literal": {
-                  "Value": "'QoQ change (%)'"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "legend": [
-        {
-          "properties": {
-            "showTitle": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
+                  "Value": "'dotted'"
                 }
               }
             },
-            "titleText": {
-              "expr": {
-                "Literal": {
-                  "Value": "''"
-                }
-              }
-            },
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
                 }
               }
             }
@@ -160,7 +131,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quarterly WPI Change: Private vs Public'"
+                  "Value": "'Number of Residential Dwellings'"
                 }
               }
             }
@@ -170,10 +141,10 @@
       "subTitle": [
         {
           "properties": {
-            "show": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "'Residential dwelling stock, selected region | Quarterly'"
                 }
               }
             }
@@ -182,51 +153,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "de4eb828139481d832de",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Date"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "33f8793225d40a23b479",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "WPI"
-              }
-            },
-            "Property": "WPI Public QoQ %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "638da27a63cdea3a3445",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "WPI"
-              }
-            },
-            "Property": "WPI Private QoQ %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }
